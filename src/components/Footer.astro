@@ -2,15 +2,14 @@
 import Photo from './Photo.astro';
 import Button from './Button.astro';
 import Ridge from './Ridge.astro';
-import Recognised from './Recognised.astro';
-import { activities, camps, site } from '../data/site';
+import Film from './Film.astro';
+import Foot from './Foot.astro';
 import { to } from '../lib/paths';
-const lists: { title: string; links: [string, string][] }[] = [
-  { title: 'Journeys', links: [...Object.values(activities).map((a): [string, string] => [a.nav, `/${a.slug}/`]), [camps.title, `/${camps.slug}/`]] },
-  { title: 'Up North', links: [['Who we are', '/about/'], ['Meet the team', '/about/#team'], ['Safety', '/safety/'], ['Base camp', '/base-camp/'], ['Reaching us', '/reach/']] },
-];
+/** Home closes on the film, every other page on the glacier camp. The black grid after it is the same. */
+const { home = false } = Astro.props as { home?: boolean };
 ---
 <footer>
+  {home ? <Film><Foot /></Film> : <Fragment>
   <div class="foot-quote over">
     <Photo name="glacier-camp-wide" class="fill shade" drift decorative />
     <p class="quote" data-in>“…going to the mountains is going home…”</p>
@@ -18,20 +17,5 @@ const lists: { title: string; links: [string, string][] }[] = [
     <div><Button href={to('/plan/')} look="white" text="Plan with us" /></div>
     <Ridge seed={28} fill="var(--ink)" stroke="rgb(255 255 255 / 0.5)" />
   </div>
-  <div class="foot">
-    <div class="cols foot-main">
-      <div class="c6 foot-talk">
-        <h2 class="title">Talk to us</h2>
-        <ul class="sub">{site.phones.map((p) => <li><a href={`tel:${p.replaceAll(' ', '')}`}>{p}</a></li>)}<li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a></li></ul>
-      </div>
-      <nav class="foot-nav" aria-label="Footer">
-        {lists.map((l) => <div><h3 class="item">{l.title}</h3><ul>{l.links.map(([text, path]) => <li><a href={to(path)}>{text}</a></li>)}</ul></div>)}
-      </nav>
-    </div>
-    <div class="cols foot-place">
-      <div class="c6 foot-home"><img class="logo" src={to('/logos/up-north-white.png')} alt="Up North, The Himalayan Experience" width="852" height="314" loading="lazy" /><address>{site.address.slice(1).map((l) => <span>{l}</span>)}</address></div>
-      <Recognised />
-    </div>
-    <div class="foot-end"><p>© {new Date().getFullYear()} Up North</p><ul><li><a href={to('/terms/')}>Terms and policies</a></li></ul></div>
-  </div>
+  <Foot /></Fragment>}
 </footer>

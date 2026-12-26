@@ -11,6 +11,7 @@ const site = fs.readFileSync('src/data/site.ts', 'utf8');
 say('Safety facts to come', [...site.matchAll(/title: '([^']+)', text: null/g)].map((m) => m[1]));
 say('3D routes that are drawings, not surveyed ground', fs.globSync('public/terrain/*.json').filter((f) => JSON.parse(fs.readFileSync(f, 'utf8')).status === 'schematic').map((f) => f.split(/[\\/]/).pop()));
 const small = []; for (const f of fs.globSync('src/assets/photos/*').sort()) { const m = await sharp(f).metadata(); if (Math.max(m.width, m.height) < 1200) small.push(`${f.split(/[\\/]/).pop()} ${m.width} x ${m.height}`); } say('Photos that need a larger original', small);
+say('Stock film clips to replace with Up North\'s own', [...fs.readFileSync('src/data/film.ts', 'utf8').matchAll(/what: '([^']+)', by: '([^']+)'/g)].map((m) => `${m[1]} (${m[2]}, Pexels)`));
 
 // design rules
 const bad = [];

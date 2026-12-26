@@ -23,6 +23,7 @@ When one is approved, set `"status": "confirmed"` and the label goes. On the liv
 - Guide qualifications, guide-to-guest ratio, evacuation plan, groups served (`safetyToCome` in `src/data/site.ts`).
 - Press quotes.
 - The Instagram account name, for the photo row on Home (`instagram` in `src/data/site.ts`). The current site links to none.
+- Our own film for the end of Home. The six clips there now are stock from Pexels (free for business use, no credit asked), some of them filmed in Nepal, and they play from Pexels' own address. Before launch replace them with Up North footage, stored with the site: level, 1920 px wide or more, six to ten seconds each, no sound needed. The list with sources is in `src/data/film.ts`; set `stock` to false there and the preview label goes.
 - Terms: shortened from the current site, needs approval.
 - Prices: the site shows none. The current site's tariff is from 2021-22.
 - Vector logo.

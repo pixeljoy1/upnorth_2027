@@ -182,6 +182,34 @@ $$<SVGSVGElement>('[data-ridge]').forEach((svg) => {
   });
 });
 
+/* ---- the film before the footer on Home: two players take turns, one shows while the other gets the next clip ready ---- */
+type Clip = { wide: string; small: string; from: number; play: number; rate: number; focus: string };
+const film = $('[data-film]');
+const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+if (film && !calm && !saving) {
+  const clips = JSON.parse(film.dataset.film!) as Clip[], players = $$<HTMLVideoElement>('video', film), button = $<HTMLButtonElement>('[data-film-pause]', film)!;
+  const dead = new Set<number>(); let live = 0, now = 0, begun = false, near = false, held = false, turning = false;
+  const after = (n: number) => { for (let i = 1; i <= clips.length; i++) { const k = (n + i) % clips.length; if (!dead.has(k)) return k; } return -1; };
+  const load = (v: HTMLVideoElement, n: number) => {
+    if (n < 0) return; const c = clips[n]; v.dataset.clip = String(n); v.style.objectPosition = c.focus; v.preload = 'auto';
+    v.src = `${wide.matches ? c.wide : c.small}#t=${c.from}`; v.defaultPlaybackRate = v.playbackRate = c.rate;
+  };
+  const run = () => { const v = players[live]; if (near && !held && v.src) v.play().catch(() => {}); else v.pause(); }; // refused, as in low power mode: the photograph stays
+  const turn = () => {
+    const next = players[1 - live]; if (turning || next.readyState < 3 || !next.dataset.clip) return; // not ready yet: this clip plays on
+    turning = true; now = Number(next.dataset.clip); live = 1 - live; run();
+  };
+  players.forEach((v, i) => {
+    v.muted = true;
+    v.addEventListener('playing', () => { if (i !== live || v.classList.contains('on')) return; const old = players[1 - i]; v.classList.add('on'); old.classList.remove('on'); button.hidden = false; setTimeout(() => { old.pause(); load(old, after(now)); turning = false; }, 1500); });
+    v.addEventListener('timeupdate', () => { const c = clips[now]; if (i === live && v.classList.contains('on') && v.currentTime > c.from + c.play - 1.2 * c.rate) turn(); });
+    v.addEventListener('ended', () => { if (i !== live) return; turn(); if (i === live) { v.currentTime = clips[now].from; run(); } });
+    v.addEventListener('error', () => { dead.add(Number(v.dataset.clip)); const n = after(now); if (n < 0) return; if (i === live) now = n; load(v, n); if (i === live) run(); });
+  });
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !begun) { begun = true; load(players[0], 0); } run(); }, { rootMargin: '60% 0px' }).observe(film);
+  button.addEventListener('click', () => { held = !held; button.textContent = held ? 'Play film' : 'Pause film'; run(); });
+}
+
 /* ---- the way to base camp: the map moves along the road while the steps are read ---- */
 $$('[data-way]').forEach((way) => {
   const W = 148, H = 94; // the size of the drawing, in its own units

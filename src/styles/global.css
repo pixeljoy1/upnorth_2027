@@ -480,6 +480,27 @@ li:target h3 { text-decoration: underline; text-decoration-color: var(--orange);
 .form-send { display: flex; flex-wrap: wrap; gap: 12px; }
 .form-error { color: #8c2f12; margin-top: 6px; font-size: 0.9375rem; }
 
+/* ---------- the film before the footer on Home: it stays, the logo passes, the footer rises over it ---------- */
+.film { position: relative; background: var(--ink); color: #fff; }
+.film-back { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.film-back .ph img { filter: saturate(0.8); }
+.film-back video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: saturate(0.62) contrast(1.04); transition: opacity 1.4s ease; }
+.film-back video.on { opacity: 1; }
+.film-back::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgb(19 19 19 / 0.46), rgb(19 19 19 / 0.3) 45%, rgb(19 19 19 / 0.16) 75%), linear-gradient(rgb(19 19 19 / 0.4), transparent 30%, transparent 62%, rgb(19 19 19 / 0.6)); }
+.film-front { position: relative; margin-top: -100vh; margin-top: -100lvh; }
+.film-hold { height: 170vh; height: 170svh; }
+.film-mark { position: sticky; top: 0; height: 100vh; height: 100svh; padding: calc(var(--head) + 16px) var(--margin) 84px; display: grid; align-content: center; justify-items: center; gap: clamp(28px, 5svh, 52px); text-align: center; }
+.film-mark img { width: clamp(250px, 30vw, 420px); } .film-mark .label, .film-facts { color: #fff; }
+.film-mark figure { display: grid; gap: 14px; } .film-mark blockquote { max-width: 24ch; margin-inline: auto; text-wrap: balance; }
+.film-foot { position: absolute; inset: auto var(--margin) 20px; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; }
+.film-foot button { margin-left: auto; min-height: 44px; padding: 0; background: none; border: 0; white-space: nowrap; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+/* dusk: the picture darkens under the facts and stays faintly alive behind the footer */
+.film-facts { margin-top: -34svh; padding: 34svh var(--margin) 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gutter); background: linear-gradient(transparent, rgb(19 19 19 / 0.84)); pointer-events: none; }
+.film-facts li { position: relative; padding: 22px 0 22px 20px; border-top: 1px solid rgb(255 255 255 / 0.4); }
+.film-facts li::before { content: ''; position: absolute; left: 0; top: 28px; width: 7px; height: 7px; background: var(--orange); }
+.film .foot { background: rgb(19 19 19 / 0.84); } .film .foot-place, .film .foot-end, .film .foot-talk li { border-color: rgb(255 255 255 / 0.28); }
+.film .foot-nav li a, .film .foot-home address, .film .recog p, .film .foot-end { color: #dedcd5; }
+@media (min-width: 900px) { .film-facts { grid-template-columns: repeat(4, 1fr); } }
 /* ---------- footer ---------- */
 .foot-quote { position: relative; color: #fff; min-height: 92svh; padding: 96px var(--margin) 120px; isolation: isolate; display: grid; align-content: start; gap: 28px; }
 .foot-quote .ph { z-index: -1; background: var(--night); }

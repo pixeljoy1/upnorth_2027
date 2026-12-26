@@ -162,6 +162,24 @@ const tests = {
     }
     const p = await open({ ...phone, reducedMotion: 'reduce' }, ''); assert.equal(await p.locator('.opening.live').count(), 0); assert.ok(await p.getByText('The Himalaya, with people who call it home.').isVisible());
   },
+  'film before the footer changes, pauses, and falls back to the photograph': async () => {
+    const clip = fs.readFileSync('tests/clip.webm');
+    for (const o of [desk, phone]) {
+      const c = await browser.newContext(o), p = await c.newPage(); await p.route('https://videos.pexels.com/**', (r) => r.fulfill({ contentType: 'video/webm', body: clip }));
+      await p.goto(at); assert.equal(await p.$eval('.film video', (v) => v.src), '', 'nothing loads before it is near');
+      await p.$eval('.film', (e) => scrollTo(0, scrollY + e.getBoundingClientRect().top)); await p.waitForSelector('.film video.on', { state: 'attached', timeout: 20000 });
+      const first = await p.$eval('.film video.on', (v) => v.dataset.clip); await p.waitForFunction((f) => { const v = document.querySelector('.film video.on'); return v && v.dataset.clip !== f; }, first, { timeout: 30000 });
+      const mark = await p.locator('.film-mark img').boundingBox(); assert.ok(Math.abs(mark.x + mark.width / 2 - o.viewport.width / 2) < 2, 'the logo is centred');
+      await p.click('[data-film-pause]'); assert.equal(await p.$eval('.film video.on', (v) => v.paused), true); assert.equal(await p.textContent('[data-film-pause]'), 'Play film');
+      await p.evaluate(() => scrollTo(0, 1e6)); await p.waitForTimeout(400); assert.ok(Math.abs(await p.$eval('.film-back', (e) => e.getBoundingClientRect().bottom - innerHeight)) < 2, 'the picture stays behind the footer');
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), o.viewport.width); await c.close();
+    }
+    for (const reducedMotion of ['reduce', 'no-preference']) {
+      const c = await browser.newContext({ ...desk, reducedMotion }), p = await c.newPage(); await p.route('https://videos.pexels.com/**', (r) => r.abort()); await p.goto(at);
+      await p.$eval('.film', (e) => scrollTo(0, scrollY + e.getBoundingClientRect().top)); await p.waitForTimeout(1500);
+      assert.equal(await p.locator('.film video.on').count(), 0); assert.ok(await p.locator('.film-back img').isVisible()); assert.ok(await p.locator('[data-film-pause]').isHidden()); await c.close();
+    }
+  },
   'header stays black down the page': async () => {
     for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }
   },

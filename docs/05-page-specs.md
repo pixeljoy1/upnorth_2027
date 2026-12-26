@@ -14,6 +14,7 @@ Every segment in order, with the brochure page it carries (images in `reference/
 | Your group, your programme | half photograph, half text | 26 |
 | In other people's words | real quotes only, two for now | 6 |
 | Photo row | six equal portrait photographs in one row, a heading at the left and the Instagram account at the right; swiped sideways on a phone. "Join us on Instagram" appears once the account name is in `site.instagram` | none |
+| Film and footer | full screen of changing film, white logo in the centre, Muir quote under it, four facts, then the footer over the same film. It takes the place of the glacier camp closing used on every other page | none |
 
 ## Lists: treks, cycling, climbing, jeep
 Opener ("On foot", "On wheels", "On peaks", "By jeep"), one lead sentence, the list, then "Your group, your programme".

@@ -15,6 +15,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || 
 const run = async (size, name) => {
   const ctx = await browser.newContext({ viewport: size, isMobile: name === 'phone', hasTouch: name === 'phone' });
   await ctx.route((u) => !u.href.startsWith(at), (r) => r.abort());
+  await ctx.route('https://videos.pexels.com/**', (r) => r.fulfill({ contentType: 'video/webm', path: 'tests/clip.webm' })); // the stock film on Home, the only outside address allowed
   const queue = [...pages];
   await Promise.all(Array.from({ length: 4 }, async () => {
     const page = await ctx.newPage(); let where = '';

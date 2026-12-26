@@ -29,6 +29,7 @@ Long, soft landings. Things arrive once, from below, and stay. Neighbours step b
 | Segmented gauges for difficulty and time of year | Grade in four steps, season in twelve months, filling in turn | Gauge |
 | Accordions for the small print | Included, not included, what to bring | `details.acc` |
 | Tall section that scrolls sideways, with whole and stacked panels | Five ways to go. Pinned from 900 px; a swipe strip on phones | Run |
+| Full-screen film before the footer: the scene changes, the logo stays in the middle, facts and the footer rise over the same picture | Home only. Six clips take turns, about six seconds each, with a soft change. The logo and the Muir line hold for most of a screen, then four facts, then the footer over the darkened film. Loads only when near, stops out of sight, has a pause button. Our glacier camp photograph shows first, and instead of the film for reduced motion, data saving or a failed clip | Film, `src/data/film.ts` |
 | Chapters: titles left, text at the foot, photograph wiping up | Base camp, Safety, Schools on Home; huts and tents on Base camp. Titles are buttons too. Stacked on phones | Chapters |
 | Photos drift slower than the page | Up to 6% | `data-drift` |
 
