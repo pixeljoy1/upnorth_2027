@@ -87,3 +87,6 @@ Photos that need a larger original (17)
   trek-parkoon.jpg 446 x 251
   trek-rani-sui.jpg 444 x 253
 ```
+
+## Treetops Cottage wording
+Joydeep, 26 December 2026: present it as exclusive, fully serviced luxury apartments in Naggar with a family feel, listed on Airbnb. The homes (studio to three-bedroom penthouse) are from its own website; daily housekeeping, meals to order and valley views are from its Airbnb page for the Bangloo. Do not call it "highest grade", star rated or award winning unless Up North supplies the certificate. It stays one small panel on the base camp page and one line in the director's profile.

@@ -13,7 +13,8 @@ export const site = {
   baseAltitude: 1650,
   /** Replace the file in public/ to publish a new edition, and correct the size here. */
   brochure: { file: '/up-north-brochure-2027.pdf', saveAs: 'Up North brochure 2027.pdf', size: '7 MB' },
-  treetops: 'https://treetopscottage.com',
+  /** The Bangloo, one of the homes at Treetops. treetopscottage.com carries casino spam (seen 26 December 2026): link to it again once it is clean. */
+  treetops: 'https://www.airbnb.com/rooms/23896455',
 };
 
 /**
@@ -95,7 +96,7 @@ export const team: { name: string; role: string; photo: string | null; text: str
   { name: 'Chandan Sharma', role: 'Director, Up North and Treetops', photo: 'chandan-sharma', text: 'Mountaineer, entrepreneur and founder of Up North. He has worked in the Himalaya since 1998.', more: [
     'Chandan is from Naggar. His ground is trekking, mountaineering, cycling and outdoor learning, and each programme is built around the group that asked for it: friends, a school, an institution or a company.',
     'In every one, the weight is on safety, personal attention and an honest experience of the place.',
-    'He also runs Treetops Cottage, a family homestay in Naggar.',
+    'He also runs Treetops Cottage, a private address in Naggar: fully serviced luxury apartments, made for families.',
   ] },
 ];
 
