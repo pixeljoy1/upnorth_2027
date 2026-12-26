@@ -201,7 +201,7 @@ if (film && !calm && !saving) {
   };
   players.forEach((v, i) => {
     v.muted = true;
-    v.addEventListener('playing', () => { if (i !== live || v.classList.contains('on')) return; const old = players[1 - i]; v.classList.add('on'); old.classList.remove('on'); button.hidden = false; setTimeout(() => { old.pause(); load(old, after(now)); turning = false; }, 1500); });
+    v.addEventListener('playing', () => { if (i !== live || v.classList.contains('on')) return; const old = players[1 - i]; v.classList.add('on'); old.classList.replace('on', 'under'); button.hidden = false; setTimeout(() => { old.classList.remove('under'); old.pause(); load(old, after(now)); turning = false; }, 1500); });
     v.addEventListener('timeupdate', () => { const c = clips[now]; if (i === live && v.classList.contains('on') && v.currentTime > c.from + c.play - 1.2 * c.rate) turn(); });
     v.addEventListener('ended', () => { if (i !== live) return; turn(); if (i === live) { v.currentTime = clips[now].from; run(); } });
     v.addEventListener('error', () => { dead.add(Number(v.dataset.clip)); const n = after(now); if (n < 0) return; if (i === live) now = n; load(v, n); if (i === live) run(); });
