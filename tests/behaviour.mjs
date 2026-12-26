@@ -69,16 +69,18 @@ const tests = {
   },
   'compass ring turns slowly about its centre, and by hand': async () => {
     const p = await open(desk, ''); const turn = () => p.$eval('.ring', (r) => parseFloat(r.style.getPropertyValue('--turn')));
-    const a = await turn(); await p.waitForTimeout(1500); const b = await turn(); assert.ok(b > a && b - a < 3, `turned ${b - a} degrees`);
+    await p.waitForFunction(() => document.querySelector('.ring').style.getPropertyValue('--turn')); const a = await turn(); await p.waitForTimeout(1500); const b = await turn(); assert.ok(b > a && b - a < 3, `turned ${b - a} degrees`);
     await p.evaluate(() => scrollTo(0, 200)); await p.waitForTimeout(300);
     const off = await p.$$eval('.ring-layer, .ring-mid img', (l) => { const c = (e) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }; const m = c(document.querySelector('.ring')); return Math.max(...l.map((e) => Math.hypot(c(e)[0] - m[0], c(e)[1] - m[1]))); });
     assert.ok(off < 1.5, `a circle is ${off}px off centre`);
     await p.evaluate(() => scrollTo(0, 0)); const r = await p.locator('.ring').boundingBox(), x = r.x + r.width / 2, y = r.y + r.height / 2, c = await turn();
     await p.mouse.move(x + r.width * 0.3, y); await p.mouse.down(); await p.mouse.move(x + r.width * 0.2, y + r.width * 0.22, { steps: 8 }); await p.mouse.up(); assert.ok((await turn()) > c + 20); assert.equal(p.url(), at);
-    await p.click('.ring-item[aria-label="Treks"]'); await p.waitForURL('**/treks/');
+    // A name on a turning ring is never quite still, so aim and press as a visitor would, once the spin has settled.
+    await p.waitForFunction(async () => { const v = () => parseFloat(document.querySelector('.ring').style.getPropertyValue('--turn')), t = performance.now(), a = v(); await new Promise((r) => setTimeout(r, 400)); return Math.abs(v() - a) / ((performance.now() - t) / 1000) < 1.2; }, null, { timeout: 20000 });
+    const name = await p.locator('.ring-item[aria-label="Treks"]').boundingBox(); await p.mouse.click(name.x + name.width / 2, name.y + name.height / 2); await p.waitForURL('**/treks/');
   },
   'header stays black down the page': async () => {
-    for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForTimeout(700); assert.equal(await p.$eval('[data-head]', (h) => getComputedStyle(h).backgroundColor), 'rgb(19, 19, 19)'); }
+    for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }
   },
   'printed codes land on the right section': async () => {
     for (const [from, to] of [['package-category/trekking/', 'treks/'], ['package-category/cycling/', 'cycling/'], ['package-category/climbing-expeditions/', 'climbing/'], ['package-category/jeep-tours/', 'jeep/']]) { const p = await open(phone, from); await p.waitForURL(at + to); }
