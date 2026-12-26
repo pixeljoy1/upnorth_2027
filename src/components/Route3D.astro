@@ -3,12 +3,13 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import type { CollectionEntry } from 'astro:content';
 import { metres, to } from '../lib/paths';
+import RoadDash, { type Ride } from './RoadDash.astro';
 /** Scroll through the route day by day. Data: public/terrain/<name>.json. Drawing: src/scripts/route3d.ts. */
 interface Props { journey: CollectionEntry<'journeys'> }
 const { journey: j } = Astro.props;
 const { days, dayWord } = j.data.itinerary;
 const file = fs.readFileSync(`public/terrain/${j.data.terrain}.json`, 'utf8'), stamp = createHash('sha1').update(file).digest('hex').slice(0, 8); // a changed route gets a new address, so no phone keeps an old one
-const land = JSON.parse(file) as { status: 'schematic' | 'surveyed' | 'mapped' | 'indicative'; times?: number; note: string; route: number[][]; places: { id?: string; name: string; alt: number | null; at: number; pass?: boolean }[] };
+const land = JSON.parse(file) as { status: 'schematic' | 'surveyed' | 'mapped' | 'indicative'; times?: number; note: string; route: number[][]; ride?: Ride; places: { id?: string; name: string; alt: number | null; at: number; pass?: boolean }[] };
 const note = {
   schematic: 'Schematic drawing. Not for navigation.',
   surveyed: 'Real ground, recorded track. Not for navigation.',
@@ -30,13 +31,14 @@ const cards = (j.data.story ?? days.map((_, i) => ({ days: [i + 1], path: '', ti
   return { path: c.path, day: many ? `${dayWord}s ${a} ${b - a > 1 ? 'to' : 'and'} ${b}` : `${dayWord} ${a}`, title: c.title ?? d.title, text: c.text ?? d.text, effort: many ? null : d.effort, high };
 });
 ---
-<section class="route3d dark" data-route3d={`${to(`/terrain/${j.data.terrain}.json`)}?v=${stamp}`} aria-label={`The route of ${j.data.name}, day by day`}>
-  <div class="route3d-pin" aria-hidden="true">
+<section class:list={['route3d dark', land.ride && 'has-dash']} data-route3d={`${to(`/terrain/${j.data.terrain}.json`)}?v=${stamp}`} aria-label={`The route of ${j.data.name}, day by day`}>
+  <div class="route3d-pin" aria-hidden={land.ride ? undefined : 'true'}>
     <img class="route3d-flat" src={to(`/drawings/${j.data.terrain}-route.svg`)} alt="" loading="lazy" />
     <canvas></canvas>
     <div class="route3d-tags"></div>
     <div class="route3d-hud"><span class="label" data-hud-day>Start</span><strong data-hud-alt>{metres(j.data.profile.points[0].altitude)}</strong>{climb && <span class="label" data-hud-gain>0 m above the start</span>}</div>
     {climb && <ol class="height" style="--at:0">{marks.map((m) => <li data-stop={m.id} class:list={[m.pass && 'top']} style={`--h:${m.at.toFixed(3)};--l:${m.label.toFixed(3)}`}><span>{m.name}{m.alt && <small>{metres(m.alt)}</small>}</span></li>)}</ol>}
+    {land.ride && <RoadDash kind={j.data.activity === 'jeep' ? 'jeep' : 'bike'} ride={land.ride} places={land.places} />}
     <p class="route3d-note label">{note}</p>
   </div>
   <div class="route3d-steps">

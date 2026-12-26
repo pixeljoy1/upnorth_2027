@@ -5,6 +5,8 @@
  */
 import { AmbientLight, BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, Fog, InstancedMesh, LineBasicMaterial, LineSegments, Matrix4, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Scene, SphereGeometry, TubeGeometry, Vector3, WebGLRenderer } from 'three';
 
+import { startDash } from './dash';
+
 interface Place { id?: string; name: string; alt: number | null; v?: number; at?: number; pass?: boolean }
 interface Terrain { status: string; cols: number; rows: number; tall?: number; base?: number; size?: [number, number]; u: [number, number]; v: [number, number]; heights: number[][]; route: [number, number, number, number?][]; places: Place[] }
 
@@ -44,24 +46,24 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   for (let r = 0; r < data.rows; r++) for (let c = 0; c < data.cols; c++) { const p = at(uAt(c), vAt(r), data.heights[r][c]); pos.setXYZ(r * data.cols + c, p.x, p.y, p.z); }
   const ground = new MeshBasicMaterial({ color: NIGHT, side: 2, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 });
   // on a climb, height is the story: a faint contour every 500 m, and a bright one that rises with the climber
-  const climb = data.status === 'indicative', level = { value: 0 };
+  const climb = data.status === 'indicative', level = { value: 0 }, rule = { value: 0.27 }, dash = startDash(box), bike = dash && box.querySelector('[data-dash=bike]');
   // the land ends softly, never as a cut-out tile
   const rim = (s: { uniforms: object; vertexShader: string; fragmentShader: string }) => {
     Object.assign(s.uniforms, { uRim: { value: [WIDE / 2, DEEP / 2] } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vRim; uniform vec2 uRim;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvec2 inner = uRim - abs(position.xz); vRim = smoothstep(0.0, 2.6, min(inner.x, inner.y));');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vRim;');
   };
-  if (climb) ground.onBeforeCompile = (s) => {
-    rim(s); Object.assign(s.uniforms, { uLevel: level, uBase: { value: base }, uTall: { value: TALL } });
+  if (long) ground.onBeforeCompile = (s) => {
+    rim(s); Object.assign(s.uniforms, { uLevel: level, uBase: { value: base }, uTall: { value: TALL }, uStep: { value: climb ? 500 : 1000 }, uOwn: { value: climb ? 1 : 0 }, uRule: rule });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vUp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvUp = position.y;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vUp; uniform float uLevel, uBase, uTall;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vUp; uniform float uLevel, uBase, uTall, uStep, uOwn, uRule;')
       .replace('#include <color_fragment>', `#include <color_fragment>
         float metre = vUp / uTall + uBase, px = max(fwidth(metre), 0.0001);
-        float step500 = abs(fract(metre / 500.0 - 0.5) - 0.5) * 500.0;
+        float step500 = abs(fract(metre / uStep - 0.5) - 0.5) * uStep;
         float rule = 1.0 - smoothstep(0.6, 1.7, step500 / px);
         float under = (1.0 - smoothstep(-60.0, 0.0, metre - uLevel)) * 0.02; // ground already climbed stays a little lighter
         float now = abs(metre - uLevel), lit = 1.0 - smoothstep(1.0, 2.4, now / px), glow = exp(-now / 38.0) * 0.2;
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.90, 0.88, 0.83), clamp(rule * 0.27 + lit * 0.95 + glow + under, 0.0, 1.0) * vRim);`);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.90, 0.88, 0.83), clamp(rule * uRule + (lit * 0.95 + glow + under) * uOwn, 0.0, 1.0) * vRim);`);
   };
   scene.add(new Mesh(land, ground));
 
@@ -71,7 +73,7 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   const lift = new Float32Array(pos.array as Float32Array); for (let i = 1; i < lift.length; i += 3) lift[i] += 0.006;
   const rows = new BufferGeometry(); rows.setAttribute('position', new BufferAttribute(lift, 3)); rows.setIndex(pairs);
   const threads = new LineBasicMaterial({ color: PALE, transparent: true, opacity: climb ? 0.34 : long ? 0.42 : 0.62 });
-  if (climb) threads.onBeforeCompile = (s) => { rim(s); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= vRim;'); };
+  if (long) threads.onBeforeCompile = (s) => { rim(s); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= vRim;'); };
   scene.add(new LineSegments(rows, threads));
 
   // route: a faint full line, and a bright one that grows. Lifted to clear the land between rows.
@@ -100,6 +102,13 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   const faint = long && new Mesh(new TubeGeometry(curve, SEG, dotted ? 0.022 : 0.04, 4), new MeshBasicMaterial({ color: ORANGE, transparent: true, opacity: 0.45, depthTest: false, fog: false }));
   if (faint) scene.add(faint);
   if (long && !dotted) { const ghost = new Mesh(tube, new MeshBasicMaterial({ color: ORANGE, transparent: true, opacity: 0.3, depthTest: false, fog: false })); ghost.renderOrder = 2; scene.add(ghost); }
+  // kilometres of road at a share of the line
+  const kmAt = (s: number) => { if (!dash) return 0; const x = curve.getUtoTmapping(Math.min(1, Math.max(0, s)), 0) * (line.length - 1), i = Math.min(line.length - 2, Math.floor(x)); return mix(dash.ride.at[i], dash.ride.at[i + 1], x - i); };
+  if (bike && dash && !dotted) { // the road takes the colour of its gradient, as in the profile
+    const steps = ['#a5a298', PALE, '#f3cf97', ORANGE, '#dc6a1f', '#cf3f14'].map((c) => new Color(c)), g = dash.ride.g;
+    for (const [shape, sides] of [[tube, RAD], [broad!, RAD]] as const) { const colors = new Float32Array((SEG + 1) * (sides + 1) * 3); for (let i = 0; i <= SEG; i++) { const v = g[Math.min(g.length - 1, Math.round(kmAt(i / SEG) / dash.ride.step))], c = steps[v < 0 ? 0 : v < 2 ? 1 : v < 4 ? 2 : v < 6 ? 3 : v < 8 ? 4 : 5]; for (let k = 0; k <= sides; k++) c.toArray(colors, (i * (sides + 1) + k) * 3); } shape.setAttribute('color', new BufferAttribute(colors, 3)); }
+    paint.vertexColors = true; paint.color.set('#ffffff');
+  }
   const grow = (share: number) => { if (dots) dots.count = Math.floor(DOTS * share + 0.001) + 1; else { tube.setDrawRange(0, Math.floor(SEG * share) * RAD * 6); broad?.setDrawRange(0, Math.floor(SEG * share) * RAD * 6); } };
   const walker = new Mesh(new SphereGeometry(long ? 0.065 : 0.085, 20, 14), new MeshBasicMaterial({ color: '#ffffff', fog: false, depthTest: !long, transparent: long }));
   walker.renderOrder = 3; scene.add(walker);
@@ -115,13 +124,14 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   const tags = box.querySelector('.route3d-tags')!;
   const share = (i: number) => { const d = curve.arcLengthDivisions, l = curve.getLengths(); return l[Math.round((i / (line.length - 1)) * d)] / l[d]; };
   const seen: Vector3[] = [], pins: Mesh[] = [];
+  const pinPaint = new MeshBasicMaterial({ color: ORANGE, fog: false });
   const places = data.places.map((p) => {
     const s = p.at !== undefined ? share(p.at) : p.v! <= v0 ? 0 : p.v! >= v1 ? 1 : along(p.v!);
     const w = curve.getPointAt(s), again = seen.some((q) => q.distanceTo(w) < 0.02); seen.push(w); // a road may come back to a town
     const el = document.createElement('div'); el.className = `route3d-tag${p.pass ? ' pass' : ''}`;
     const b = document.createElement('b'); b.textContent = p.name; el.append(b);
     if (p.alt) { const m = document.createElement('small'); m.textContent = `${p.alt.toLocaleString('en-IN')} m`; el.append(m); }
-    if (!again) { tags.append(el); const pin = new Mesh(new SphereGeometry(long && !p.pass ? 0.042 : 0.05, 14, 10), paint); pin.position.copy(w); scene.add(pin); pins.push(pin); }
+    if (!again) { tags.append(el); const pin = new Mesh(new SphereGeometry(long && !p.pass ? 0.042 : 0.05, 14, 10), pinPaint); pin.position.copy(w); scene.add(pin); pins.push(pin); }
     return { ...p, s, el, w, again, wide: 0 };
   });
   for (const p of places) p.wide = p.el.offsetWidth;
@@ -139,6 +149,8 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
     return t.map(([w, s, p]) => [now ? w / now : 0, s, p] as [number, number, number]);
   });
   const furthest = lines.map((_, n) => Math.max(...lines.slice(0, n).flat().map((q) => q[1]), 0));
+  // the distance covered before each card, and within it
+  const legs = lines.map((l) => l.slice(1).map((q, i) => Math.abs(kmAt(q[1]) - kmAt(l[i][1])))), before = legs.map((_, n) => legs.slice(0, n).flat().reduce((a, b) => a + b, 0)), journey = legs.flat().reduce((a, b) => a + b, 0);
   const hudDay = box.querySelector('[data-hud-day]')!, hudAlt = box.querySelector('[data-hud-alt]')!;
   const altitude = (s: number) => {
     if (long) { const x = curve.getUtoTmapping(s, 0) * (line.length - 1), i = Math.min(line.length - 2, Math.floor(x)); return mix(data.route[i][3]!, data.route[i + 1][3]!, x - i); }
@@ -180,7 +192,7 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
       if (p.again) continue;
       const q = p.w.clone().project(camera), x = (q.x * 0.5 + 0.5) * w, y = (-q.y * 0.5 + 0.5) * h, half = p.wide / 2 + 8;
       const room = [x - half, y - 62, x + half, y - 10], card = !small && near > 0.5 && x - half < 470 && y > h * 0.25 && y < h * 0.8;
-      const inside = q.z < 1 && x > half + 12 && x < w - half - 12 && y > (!small ? 176 : near < 0.4 ? 290 : 200) && y < h - 40 && !card && !(climb && !small && x + half > w - 250) && !(y < 250 && x + half > w - (small ? 200 : 330)) && (near < 0.4 || p.w.distanceTo(walker.position) < 5.5)
+      const inside = q.z < 1 && x > half + 12 && x < w - half - 12 && y > (!small ? 176 : near < 0.4 ? 290 : 200) && y < h - 40 && !card && !(climb && !small && x + half > w - 250) && !(dash && (small ? y < 390 : x + half > w - 350 || y > h - 250)) && !(y < 250 && x + half > w - (small ? 200 : 330)) && (near < 0.4 || p.w.distanceTo(walker.position) < 5.5)
         && !boxes.some((b) => room[0] < b[2] && b[0] < room[2] && room[1] < b[3] && b[1] < room[3]);
       if (inside) boxes.push(room);
       p.el.style.opacity = inside ? '1' : '0';
@@ -191,7 +203,7 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   // the opening view: stand just far enough back for the whole route to fit beside the title and above the enquiry bar
   const HIGH = dotted ? 0.22 : 0.72, whole = { x: 0, z: 0, dist: 20, for: 0 };
   const fit = (small: boolean) => {
-    const [l, r, b, t] = small ? [-0.84, dotted ? 0.56 : 0.84, -0.5, 0.14] : [-0.24, dotted ? 0.36 : 0.72, -0.56, dotted ? 0.44 : 0.56], some = line.filter((_, i) => i % 12 === 0).concat(line[line.length - 1]);
+    const [l, r, b, t] = small ? (dash ? [-0.8, 0.8, -0.7, bike ? -0.28 : -0.33] : [-0.84, dotted ? 0.56 : 0.84, -0.5, 0.14]) : dash ? [-0.24, 0.42, -0.34, 0.56] : [-0.24, dotted ? 0.36 : 0.72, -0.56, dotted ? 0.44 : 0.56], some = line.filter((_, i) => i % 12 === 0).concat(line[line.length - 1]);
     whole.x = whole.z = 0; whole.dist = 20;
     for (let i = 0; i < 30; i++) {
       const d = whole.dist, a = 0.12; camera.position.set(whole.x + Math.sin(a) * Math.cos(HIGH) * d, 0.4 + Math.sin(HIGH) * d, whole.z + Math.cos(a) * Math.cos(HIGH) * d); camera.lookAt(whole.x, 0.4, whole.z); camera.updateMatrixWorld();
@@ -203,6 +215,7 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
     whole.for = camera.aspect;
   };
 
+  const shift = (near: number, small: boolean) => { camera.setViewOffset(w, h, 0, h * (small ? mix(-0.09, 0.09, near) : 0.06), w, h); };
   let close = 0;
   const eye = new Vector3(), look = new Vector3(), spot = new Vector3();
   box.classList.add('live');
@@ -237,11 +250,15 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
       if (hudGain) { const gain = Math.max(0, tall - lowest), round = about || !startKnown ? 100 : 10; hudGain.textContent = `${(Math.round(gain / round) * round).toLocaleString('en-IN')} m above the start`; }
       scale?.querySelectorAll<HTMLElement>('li').forEach((li) => li.classList.toggle('on', li.dataset.stop === here?.id));
     }
+    if (dash) { const km = kmAt(s), i = Math.max(1, Math.min(q, story.length - 1)), done = story.length > 1 ? legs[n].slice(0, i - 1).reduce((a, b) => a + b, 0) + Math.abs(km - kmAt(s0)) : 0; dash.set({ km, ridden: before[n] + done, total: journey, stage: done, far: kmAt(Math.max(furthest[n], ...story.filter((x) => x[0] <= k).map((x) => x[1]), s)), back: s1 < s0, moving: s1 !== s0 && rest < 0 }); }
     hudDay.textContent = here?.pass ? here.name : steps[n].dataset.day ?? (n === 0 ? 'Start' : `Day ${n}`);
 
     // overview first, then close behind the walker, then back out for the way down
     const near = n === 0 ? 0 : n === 1 ? k : last ? 1 - (summit ? ease(Math.max(0, (go - 0.6) / 0.4)) : k) * 0.85 : 1;
     const small = w < 900;
+    if (!climb) rule.value = 0.17 * near;
+    if (dash && whole.for !== camera.aspect) { shift(0, small); fit(small); } // instruments take the top of a phone and the foot of a wide screen
+    if (dash) shift(near, small);
     if (long) {
       const side = small ? 0 : -1.1 * near;
       if (whole.for !== camera.aspect) fit(small);

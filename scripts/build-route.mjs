@@ -5,7 +5,7 @@ import fs from 'node:fs'; import sharp from 'sharp';
 const name = process.argv[2], file = `scripts/tracks/${name}.json`;
 const stop = (t) => { console.error(t); process.exit(1); };
 if (!/^[a-z0-9-]+$/.test(name ?? '') || !fs.existsSync(file)) stop('Usage: npm run route -- <name of a file in scripts/tracks>');
-const { title, line, source, view, stops, track } = JSON.parse(fs.readFileSync(file, 'utf8'));
+const { title, line, source, view, stops, track, surface, roads } = JSON.parse(fs.readFileSync(file, 'utf8'));
 // Terrain Tiles on AWS (Mapzen terrarium format), open data. Credit: github.com/tilezen/joerd/blob/master/docs/attribution.md
 const tiles = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium', road = line === 'mapped';
 
@@ -41,8 +41,38 @@ const alt = points.map((q, i) => { let a = known[0], b = known.at(-1); for (cons
 const uv = ([x, y]) => [+((x - x0) / W - 0.5).toFixed(5), +((y - y0) / D).toFixed(5)];
 const route = points.map((q, i) => [...uv(q.p), Math.round(q.ground), Math.round(alt[i])]);
 const places = points.map((q, i) => q.stop && { id: q.stop.id, name: q.stop.name, alt: q.stop.alt, at: i, ...(q.stop.pass && { pass: true }) }).filter(Boolean);
+// what a rider or a driver wants to know, worked out from the road and the ground under it, every 500 m of road
+let ride;
+if (road) {
+  const every = 0.1, N = Math.floor(total / every), at = [], raw = []; let q = 0;
+  for (let i = 0; i <= N; i++) { const d = i * every; while (q < run.length - 2 && run[q + 1] < d) q++; const k = (d - run[q]) / (run[q + 1] - run[q] || 1); at.push([path[q][0] + (path[q + 1][0] - path[q][0]) * k, path[q][1] + (path[q + 1][1] - path[q][1]) * k]); }
+  for (const p of at) raw.push(await height(lonlat(p), 12));
+  // the height data is 30 m wide and a road is not, so heights are averaged along about a kilometre before any gradient is read from them
+  const sigma = 6, w = Array.from({ length: 37 }, (_, i) => Math.exp(-((i - 18) ** 2) / (2 * sigma ** 2))), ground = raw.map((_, i) => { let a = 0, b = 0; w.forEach((x, k) => { const h = raw[Math.min(N, Math.max(0, i + k - 18))]; a += h * x; b += x; }); return a / b; });
+  const slope = (i, half = 5) => { const a = Math.max(0, i - half), b = Math.min(N, i + half); return (ground[b] - ground[a]) / ((b - a) * every * 10); };
+  let up = 0, down = 0, low = ground[0], high = ground[0]; const climbed = ground.map((h) => { if (h > low + 15) { up += h - low; low = h; } else if (h < low) low = h; if (h < high - 15) { down += high - h; high = h; } else if (h > high) high = h; return up; });
+  const compass = (i) => { const a = lonlat(at[Math.max(0, i - 4)]), b = lonlat(at[Math.min(N, i + 4)]); return Math.round(((Math.atan2((b[0] - a[0]) * kx, (b[1] - a[1]) * ky) / rad) + 360) % 360); };
+  const keep = Array.from({ length: Math.floor(N / 5) + 1 }, (_, i) => i * 5), one = (n) => +n.toFixed(1);
+  // each pass as a climb: from the place where the road starts to rise in earnest (at least 2.5% on average to the top)
+  const climbs = stops.map((s, n) => ({ s, n })).filter(({ s }) => s.pass).map(({ s, n }) => {
+    const top = Math.min(N, Math.round(run[s.at] / every)), before = stops.slice(0, n).filter((p) => p.pass).at(-1), from = before ? Math.round(run[before.at] / every) : 0; let foot = top, best = 0;
+    for (let i = top; i >= from; i--) { const score = ground[top] - ground[i] - (top - i) * every * 25; if (score > best) { best = score; foot = i; } }
+    const km = (top - foot) * every, gain = ground[top] - ground[foot]; let max = 0; for (let i = foot + 5; i <= top - 5; i++) max = Math.max(max, slope(i));
+    const points = gain * 100; // length in metres times average gradient, the usual measure of a climb
+    return { id: s.id, name: s.name, alt: s.alt, from: one(foot * every), to: one(top * every), km: one(km), gain: Math.round(gain / 10) * 10, avg: one(gain / (km * 10)), max: one(max), cat: points >= 80000 ? 'HC' : points >= 64000 ? '1' : points >= 32000 ? '2' : points >= 16000 ? '3' : '4' };
+  });
+  let steep = 5; for (let i = 5; i <= N - 5; i++) if (slope(i) > slope(steep)) steep = i;
+  // each stop as a roadbook would draw it: the road 3 km before and after, turned so that you always drive in from below
+  const tulips = Object.fromEntries(stops.map((s) => {
+    const i = Math.min(N, Math.round(run[s.at] / every)), a = Math.max(0, i - 30), b = Math.min(N, i + 30), o = at[i], q = at[i > a ? Math.max(a, i - 15) : i], r = i > a ? [o[0] - q[0], o[1] - q[1]] : [at[Math.min(N, i + 15)][0] - o[0], at[Math.min(N, i + 15)][1] - o[1]], L = Math.hypot(...r) || 1, cs = r[1] / L, sn = r[0] / L;
+    const pts = []; for (let k = a; k <= b; k++) { const x = at[k][0] - o[0], y = at[k][1] - o[1]; pts.push([x * cs - y * sn, -(x * sn + y * cs)]); }
+    const X = pts.map((p) => p[0]), Y = pts.map((p) => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), f = 56 / Math.max(x1 - x0, y1 - y0), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, P = pts.map(([x, y]) => [(x - mx) * f, (y - my) * f]), end = P.at(-1), prev = P.at(-4), dir = Math.atan2(end[1] - prev[1], end[0] - prev[0]), barb = (t) => `${(end[0] - 7 * Math.cos(dir + t)).toFixed(1)} ${(end[1] - 7 * Math.sin(dir + t)).toFixed(1)}`;
+    return [s.id, { x: +(-mx * f).toFixed(1), y: +(-my * f).toFixed(1), d: `M${P.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L')}${b > i ? `M${barb(0.5)}L${end.map((v) => v.toFixed(1)).join(' ')}L${barb(-0.5)}` : ''}` }];
+  }));
+  ride = { km: one(total), up: Math.round(up / 100) * 100, down: Math.round(down / 100) * 100, step: 0.5, h: keep.map((i) => Math.round(ground[i])), g: keep.map((i) => one(slope(i))), b: keep.map(compass), c: keep.map((i) => Math.round(climbed[i])), at: marks.map((m) => one(m.d)), steepest: { g: one(slope(steep)), km: one(steep * every) }, climbs, tulips };
+}
 const tall = view.times / (view.unit * 1000), all = heights.flat(), base = Math.min(...route.map((p) => p[2]));
-fs.writeFileSync(`public/terrain/${name}.json`, JSON.stringify({ name: title, status: line, note: `${source} Heights: Terrain Tiles on AWS.`, times: view.times, size: size.map((n) => +n.toFixed(3)), base, tall, cols: COLS, rows: ROWS, u: [-0.5, 0.5], v: [0, 1], minAlt: Math.min(...all), maxAlt: Math.max(...all), heights, route, places }));
+fs.writeFileSync(`public/terrain/${name}.json`, JSON.stringify({ name: title, status: line, note: `${source} Heights: Terrain Tiles on AWS.`, times: view.times, size: size.map((n) => +n.toFixed(3)), base, tall, cols: COLS, rows: ROWS, u: [-0.5, 0.5], v: [0, 1], minAlt: Math.min(...all), maxAlt: Math.max(...all), heights, route, places, ...(ride && { ride: { ...ride, surface, roads } }) }));
 
 // flat drawing, for less motion and for devices without WebGL
 const BW = 740, scale = (BW - 20) / size[0], lean = 0.62, up = tall * scale * 1.5;

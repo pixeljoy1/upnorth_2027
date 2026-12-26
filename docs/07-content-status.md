@@ -40,6 +40,8 @@ Ask people who are recognisable, and the parents or school for children, before 
 Raised while placing the climbs on real ground:
 - Jagatsukh Peak: coordinates or a GPS track are needed, and its height (the page says 5,050 m; other sources say 4,892 and 5,350 m).
 - Hanuman Tibba: the page says 5,982 m; most published figures are 5,928 to 5,932 m.
+- Manali to Leh: the page puts Rohtang at 62 km, its own day distances add up to 48 km and the mapped road is 46 km. The mapped road to Leh is 458 km against 478 km. Rumtse is given as 3,940 m, the ground there is about 4,240 m.
+- Spellings in real use that UpNorth may prefer: Chandertaal (state government: Chandertal; also Chandratal), Futasor (Phutasor), Hundar (Hunder), Bakerthatch (Bakarthach), Dhana Kunnu (Dhanna Kunnu), Shelaa Ghoru (Shea Goru), Bhalu ka Ghera (Balu ka Ghera), Parkoon (Parkuni), Tenta (Tainta), Taglang La (Tanglang La).
 - Hanuman Tibba, Deo Tibba and Manirang: a GPS track from an UpNorth climb would replace the worked-out parts of the lines.
 
 ```

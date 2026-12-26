@@ -1,0 +1,66 @@
+---
+import { metres } from '../lib/paths';
+/**
+ * The instruments over a real road. Every figure comes from the road on the map and the ground under it (`ride` in the route file, made by scripts/build-route.mjs).
+ * bike: a ride computer, the profile coloured by gradient, and each pass as a categorised climb. jeep: trip meters, a heading tape and a rally roadbook.
+ * Kept in step with the 3D by src/scripts/dash.ts.
+ */
+export interface Climb { id: string; name: string; alt: number; from: number; to: number; km: number; gain: number; avg: number; max: number; cat: string }
+export interface Ride { km: number; up: number; down: number; step: number; h: number[]; g: number[]; b: number[]; c: number[]; at: number[]; steepest: { g: number; km: number }; climbs: Climb[]; tulips: Record<string, { x: number; y: number; d: string }>; surface: [number, string | null][]; roads: [number, string | null][] }
+interface Props { kind: 'bike' | 'jeep'; ride: Ride; places: { id?: string; name: string; alt: number | null; at: number; pass?: boolean }[] }
+const { kind, ride, places } = Astro.props;
+const bike = kind === 'bike';
+const grade = (g: number) => (g < 0 ? 0 : g < 2 ? 1 : g < 4 ? 2 : g < 6 ? 3 : g < 8 ? 4 : 5);
+const lo = Math.min(...ride.h) - 500, hi = Math.max(...ride.h) + 150, y = (h: number) => +(100 - ((h - lo) / (hi - lo)) * 100).toFixed(1);
+/** Bars of road between two points, one path for each step of gradient. */
+const bars = (from: number, to: number, bin: number, base: (h: number) => number) => {
+  const out = ['', '', '', '', '', ''], a0 = Math.round(from / ride.step), b0 = Math.min(ride.h.length - 1, Math.round(to / ride.step));
+  for (let i = a0; i < b0; i += bin) { const j = Math.min(b0, i + bin), rise = ((ride.h[j] - ride.h[i]) / ((j - i) * ride.step * 1000)) * 100, x0 = +(i * ride.step - from).toFixed(1), x1 = +(j * ride.step - from + 0.02).toFixed(2); out[grade(rise)] += `M${x0} 100V${base(ride.h[i])}L${x1} ${base(ride.h[j])}V100Z`; }
+  return out;
+};
+const whole = bike ? bars(0, ride.km, 3, y) : [];
+const legend = ['Down', '0-2%', '2-4%', '4-6%', '6-8%', 'Over 8%'];
+const n = (v: number) => v.toLocaleString('en-IN');
+const km = places.map((p) => ride.at[p.at]);
+---
+<div class={`dash dash-${kind}`} data-dash={kind}>
+  <script type="application/json" data-ride set:html={JSON.stringify({ ...ride, tulips: undefined })} />
+  <div class="dash-side">
+    {bike ? <>
+      <dl class="dash-cells">
+        <div><dt>Ridden</dt><dd><b data-d="ridden">0</b> km</dd></div><div><dt>To go</dt><dd><b data-d="togo">{Math.round(ride.km)}</b> km</dd></div>
+        <div><dt>Climbed</dt><dd><b data-d="climbed">0</b> m</dd></div><div><dt>Gradient</dt><dd><b data-d="grade">0.0</b>%</dd></div>
+      </dl>
+      <div class="dash-climbs">
+        {ride.climbs.map((c) => <div class="dash-climb" data-climb={c.id}>
+          <p class="dash-climb-top"><span class="cat">{c.cat}</span><span class="name">{c.name}</span><span class="m">{metres(c.alt)}</span></p>
+          <div class="dash-climb-pic"><svg viewBox={`0 0 ${c.km} 100`} preserveAspectRatio="none" aria-hidden="true">{bars(c.from, c.to, 2, (h) => +(92 - ((h - ride.h[Math.round(c.from / ride.step)]) / c.gain) * 88).toFixed(1)).map((d, i) => d && <path class={`g${i}`} d={d} />)}</svg><i class="dash-now"></i></div>
+          <p class="dash-climb-facts"><span>{c.km} km</span><span>{c.avg}% average</span><span>{c.max}% steepest</span></p>
+          <p class="dash-climb-left" data-d="left"></p>
+        </div>)}
+      </div>
+    </> : <>
+      <dl class="dash-trips"><div><dt>Trip</dt><dd><b data-d="trip">000.0</b> km</dd></div><div><dt>Stage</dt><dd><b data-d="stage">000.0</b> km</dd></div></dl>
+      <div class="dash-tape"><div class="dash-tape-roll" data-d="roll">{Array.from({ length: 73 }, (_, i) => { const a = (i * 10) % 360, name = ({ 0: 'N', 90: 'E', 180: 'S', 270: 'W' } as Record<number, string>)[a]; return <span class={name ? 'main' : ''} style={`left:${i * 10 * 2.4}px`}>{name ?? (a % 30 ? '' : String(a).padStart(3, '0'))}</span>; })}</div><i></i></div>
+      <dl class="dash-cells">
+        <div><dt>Heading</dt><dd><b data-d="heading">000</b>°</dd></div>
+        <div class="tilt"><dt>Slope</dt><dd><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 10H38" /><path class="lean" data-d="lean" d="M6 10H34" /></svg><b data-d="grade">0.0</b>%</dd></div>
+        <div><dt>Road</dt><dd data-d="road">{ride.roads[0][1] ?? 'No number'}</dd></div>
+        <div><dt>Surface</dt><dd data-d="surface">Not recorded</dd></div>
+      </dl>
+    </>}
+  </div>
+  {bike ? <div class="dash-strip">
+    <p class="dash-legend">{legend.map((t, i) => <span><i class={`g${i}`}></i>{t}</span>)}</p>
+    <div class="dash-profile">
+      <svg viewBox={`0 0 ${ride.km} 100`} preserveAspectRatio="none" role="img" aria-label={`Height profile, ${Math.round(ride.km)} km of road with about ${n(ride.up)} m of climbing. ${ride.climbs.map((c) => `${c.name}: ${c.km} km at ${c.avg}%`).join('. ')}.`}>{whole.map((d, i) => d && <path class={`g${i}`} d={d} />)}</svg>
+      <span class="dash-ahead"></span><i class="dash-now"></i>
+      {ride.climbs.map((c) => <span class:list={['dash-pass', c.to > ride.km * 0.9 && 'end']} style={`left:${((c.to / ride.km) * 100).toFixed(1)}%;bottom:${(100 - y(c.alt)).toFixed(0)}%`}><b class="cat">{c.cat}</b><span>{c.name}</span></span>)}
+    </div>
+    <p class="dash-sum"><span>{Math.round(ride.km)} km of road</span><span>About {n(ride.up)} m of climbing</span><span>Steepest kilometre about {ride.steepest.g}%</span></p>
+  </div> : <div class="dash-strip"><ol class="dash-book">
+    {places.map((p, i) => <li data-km={km[i]}><p class="dash-kms"><b>{km[i].toFixed(1)}</b><span>{(i ? km[i] - km[i - 1] : 0).toFixed(1)}</span></p>
+      <svg viewBox="-34 -34 68 68" aria-hidden="true"><path class="way" d={ride.tulips[p.id!].d} /><circle cx={ride.tulips[p.id!].x} cy={ride.tulips[p.id!].y} r="3.6" /></svg>
+      <p class="dash-box-name"><span>{p.name}</span>{p.alt && <small>{metres(p.alt)}</small>}</p></li>)}
+  </ol></div>}
+</div>

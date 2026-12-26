@@ -46,7 +46,7 @@
     {"days": [3], "path": "sarahan sangla chitkul sangla2"},
     {"days": [4], "path": "sangla2 nako"},
     {"days": [5], "path": "nako tabo kungri mud"},
-    {"days": [6], "path": "mud ki kibber kaza"},
+    {"days": [6], "path": "mud key kibber kaza"},
     {"days": [7], "path": "kaza langza hikkim komic kaza2"},
     {"days": [8], "path": "kaza2 kunzum rohtang manali"},
     {"days": [9], "path": "manali"}
@@ -66,7 +66,7 @@
         "title": "Shimla to Sarahan",
         "altitude": 1920,
         "effort": "175 km",
-        "text": "An evening visit to the Bhimakali temple."
+        "text": "An evening visit to the Bhimakali Temple."
       },
       {
         "title": "Sarahan to Sangla",
@@ -78,19 +78,19 @@
         "title": "Sangla to Nako",
         "altitude": 3662,
         "effort": "128 km",
-        "text": "Kamru fort in the morning, then a village beside a small lake."
+        "text": "Kamru Fort in the morning, then a village beside a small lake."
       },
       {
         "title": "Nako to Mud",
         "altitude": null,
         "effort": "127 km",
-        "text": "By Tabo monastery and Kungri gompa into the Pin valley."
+        "text": "By Tabo Monastery and Kungri Gompa into the Pin valley."
       },
       {
         "title": "Mud to Kaza",
         "altitude": 3600,
         "effort": "86 km",
-        "text": "With Ki monastery and the village of Kibber (4,205 m)."
+        "text": "With Key Monastery and the village of Kibber (4,205 m)."
       },
       {
         "title": "Around Kaza",

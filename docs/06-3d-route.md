@@ -24,7 +24,7 @@ The lead journey of each type has a 3D route (Joydeep, 26 December 2026): Chande
 | Journey | The line | How close |
 |---|---|---|
 | Manali to Leh and Khardung La | the mapped road, over Rohtang and not through the tunnel | 470 km to Leh on the map, 478 km on the page. Zing-Zing Bar and Whisky Nalla are camp spots, placed by distance and by the stream |
-| Trans Himalayan | the mapped road by Sangla, Chitkul, Nako, Tabo, Mud, Ki, Kibber, Komic, Kunzum La and Rohtang | day distances agree with the page to within about 15 percent, except the first (154 km against 175 km) |
+| Trans Himalayan | the mapped road by Sangla, Chitkul, Nako, Tabo, Mud, Key, Kibber, Komic, Kunzum La and Rohtang | day distances agree with the page to within about 15 percent, except the first (154 km against 175 km) |
 | Manirang | **indicative**, drawn as dots | worked out from the shape of the ground between Mane, the lake, Manirang Pass and the summit, following published accounts. Camps are approximate. Manirang Pass is marked at its published 5,550 m (5,552 m on the ground data). Replace it when UpNorth has a track from its own climb |
 | Friendship Peak | **indicative**, dots | trail mapped on OpenStreetMap all the way from Dhundi to the top. Camps at the page's heights |
 | Yunam Peak | **indicative**, dots | trail mapped on OpenStreetMap from Bharatpur to the top. Camp 1 and summit camp are approximate |
@@ -34,6 +34,16 @@ The lead journey of each type has a 3D route (Joydeep, 26 December 2026): Chande
 | Jagatsukh Peak | none | no reliable location: published heights differ and none comes with coordinates. Needs a track or coordinates from UpNorth |
 
 `npm run route` also makes the picture for the climbing list (`public/drawings/<name>-peak.svg`, `src/data/peaks.json`): the real summit seen from the side of the approach, with the same line, broken where a nearer ridge hides it.
+
+## Instruments on a real road
+
+Joydeep, 26 December 2026: the ride should speak to serious cyclists, the jeep journey should look automotive. `RoadDash.astro` draws them, `dash.ts` keeps them in step, and every figure comes from `ride` in the route file:
+
+- **Ride (Manali to Leh):** distance ridden and to go, metres climbed, gradient, the profile and the road itself coloured by gradient, and each pass as a categorised climb.
+- **Jeep (Trans Himalayan):** trip and stage meters, a heading tape, slope, road number and surface, and a rally roadbook whose small drawings are the real shape of the road 3 km either side of each stop.
+- **Distances** are measured along the mapped road, so they differ from the page's day distances. **Gradients** are averages over a kilometre, read from heights smoothed along the road, because the height data is coarser than a road. They are approximate.
+- **Climb categories** follow length in metres times average gradient: 80,000 and up is HC, 64,000 is 1, 32,000 is 2, 16,000 is 3.
+- **Surface and road number** are what OpenStreetMap records. Where it records nothing, the panel says so. Never add speed, power or heart rate: nobody measured them.
 
 Ground heights are real on all of them. Roads come from OpenStreetMap by way of Overture Maps (open data, credit required: it is on the last card). The height that counts up follows the real ground, eased so that every named stop reads exactly what the journey's page says. Manirang's camps have no height on the page, so none is printed beside them, and the counter is rounded to 100 m.
 

@@ -41,4 +41,4 @@ Fresh ground, Safety, Knowledge, Relationships, Experience. Exact words are in `
 - Quotes and press words are about UpNorth in general, not only safety. They must be real.
 
 ## Names
-UpNorth (two words in text; the logo joins them). Chanderkhani Pass. Hampta Pass (the old site writes Hamta). Chandertaal. Naggar. Ghurdaur. Bijli Mahadev. Khardung La. Treetops Cottage.
+UpNorth (one word). Key Monastery, and Key for the village (not Ki). Diskit. Chanderkhani Pass. Hampta Pass (the old site writes Hamta). Chandertaal. Naggar. Ghurdaur. Bijli Mahadev. Khardung La. Treetops Cottage.

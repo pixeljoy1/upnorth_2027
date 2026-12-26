@@ -47,7 +47,7 @@
         "title": "Arrive in Naggar",
         "altitude": 1650,
         "effort": null,
-        "text": "The castle, the Roerich gallery and the old temples."
+        "text": "The castle, the Roerich Art Gallery and the old temples."
       },
       {
         "title": "Naggar to Keylong or Jispa",
@@ -65,10 +65,10 @@
         "title": "Around Leh",
         "altitude": 3500,
         "effort": null,
-        "text": "Leh palace, Shey and the monasteries."
+        "text": "Leh Palace, Shey and the monasteries."
       },
       {
-        "title": "To Pangong lake and back",
+        "title": "To Pangong Lake and back",
         "altitude": 4267,
         "effort": "154 km each way",
         "text": "Over Chang La to the long blue lake."
@@ -77,7 +77,7 @@
         "title": "Leh to Nubra",
         "altitude": 5359,
         "effort": "150 km, 5-6 hours",
-        "text": "Over Khardung La to Deskit and the dunes at Hundar."
+        "text": "Over Khardung La to Diskit and the dunes at Hundar."
       },
       {
         "title": "Nubra to Leh",
@@ -130,7 +130,7 @@
         "altitude": 3500
       },
       {
-        "label": "To Pangong lake and back",
+        "label": "To Pangong Lake and back",
         "at": 44.4,
         "altitude": 4267
       },

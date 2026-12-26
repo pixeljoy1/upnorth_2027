@@ -94,6 +94,13 @@ const tests = {
     const drawn = rows.filter((r) => r.line); assert.equal(rows.length, 7); assert.equal(drawn.length, 6);
     for (const r of drawn) { await p.goto(r.href); assert.equal((await p.locator('.height li.top small').last().textContent()).trim(), r.alt, r.href); }
   },
+  'ride computer and roadbook keep step with the road': async () => {
+    const at = (p, n) => p.evaluate((v) => scrollTo({ top: document.querySelector('[data-route3d]').getBoundingClientRect().top + scrollY + (v - 0.45) * innerHeight, behavior: 'instant' }), n), num = (p, k) => p.$eval(`[data-d="${k}"]`, (e) => parseFloat(e.textContent.replace(/,/g, '')));
+    let p = await open(desk, 'cycling/manali-to-leh/'); await at(p, 0.4); await p.waitForSelector('.route3d.live', { timeout: 20000 }); await at(p, 2.5); await p.waitForSelector('.dash-climb.on[data-climb=rohtang]');
+    assert.ok((await num(p, 'ridden')) > 5); await at(p, 13.3); await p.waitForFunction(() => document.querySelector('[data-d=togo]').textContent === '0'); assert.ok((await num(p, 'climbed')) > 8000); assert.equal(await p.locator('.dash-climb.on').count(), 0); await p.close();
+    p = await open(phone, 'jeep/trans-himalayan/'); await at(p, 0.4); await p.waitForSelector('.route3d.live', { timeout: 20000 }); await at(p, 8.5); await p.waitForFunction(() => parseFloat(document.querySelector('[data-d=trip]').textContent) > 660);
+    assert.equal(await p.locator('.dash-book li.on').count(), 1); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  },
   'long 3D routes stop at their passes and top': async () => {
     for (const [path, card, name, height] of [['cycling/manali-to-leh/', 11.4, 'Khardung La', '5,359 m'], ['climbing/manirang/', 7.9, 'Manirang', '6,593 m'], ['jeep/trans-himalayan/', 0.4, 'Start', '2,250 m']]) {
       const p = await open(desk, path); const go = (n) => p.evaluate((v) => scrollTo({ top: document.querySelector('[data-route3d]').getBoundingClientRect().top + scrollY + (v - 0.45) * innerHeight, behavior: 'instant' }), n);
