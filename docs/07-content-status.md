@@ -18,7 +18,8 @@ Four places do not follow the website, because its own figures are inconsistent 
 When one is approved, set `"status": "confirmed"` and the label goes. On the live site an unconfirmed plan is introduced as a typical plan, not a promise. It is better to confirm than to rely on that.
 
 ## Missing
-- Meet the team: portrait and a few lines for Chandan Sharma, then about six more people.
+- Meet the team: a portrait of Chandan Sharma, then about six more people. Chandan's two lines come from the family's own page, treetopscottage.com/about; Chandan should read them before launch. That page gives 1998 as the year the company began, which has to agree with "27 years".
+- Reaching us: the four steps of the last stretch are worded from the brochure map (page 27). Up North to check them.
 - Guide qualifications, guide-to-guest ratio, evacuation plan, groups served (`safetyToCome` in `src/data/site.ts`).
 - Press quotes and a quote from a school principal.
 - Permission for the two guest quotes, taken from the current home page (`quotes`, `permission: false`).
