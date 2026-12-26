@@ -340,7 +340,7 @@ if (form) {
   if (wanted && [...pick.options].some((o) => o.value === wanted)) pick.value = wanted;
   const message = () => {
     const v = (n: string) => String(new FormData(form).get(n) ?? '').trim();
-    return [`Namaste Up North,`, ``, `Group: ${v('kind')}${v('org') ? `, ${v('org')}` : ''}`, `People: ${v('people')}`, `When: ${v('when') || 'Not decided'}`, `Journey: ${pick.selectedOptions[0].text}`, ...(v('note') ? ['', v('note')] : []), '', v('name')].join('\n');
+    return [`Namaste UpNorth,`, ``, `Group: ${v('kind')}${v('org') ? `, ${v('org')}` : ''}`, `People: ${v('people')}`, `When: ${v('when') || 'Not decided'}`, `Journey: ${pick.selectedOptions[0].text}`, ...(v('note') ? ['', v('note')] : []), '', v('name')].join('\n');
   };
   form.addEventListener('submit', (e) => {
     e.preventDefault();

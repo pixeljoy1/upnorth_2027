@@ -21,7 +21,7 @@ const links = [['/base-camp/', 'Base camp'], ['/safety/', 'Safety'], ['/about/',
 <header class="head" data-head>
   <div class="head-row">
     <button class="menu-btn" data-menu-open aria-label="Open menu"><span class="icon"><svg viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.2"><path d="M3 9h22M3 15h22M3 21h13" /></svg></span></button><div class="head-side"><span class="head-place">Private group journeys</span></div>
-    <a class="head-logo" href={to('/')} aria-label="Up North, home"><img src={to('/logos/up-north-white.png')} alt="" width="852" height="314" /></a>
+    <a class="head-logo" href={to('/')} aria-label="UpNorth, home"><img src={to('/logos/up-north-white.png')} alt="" width="852" height="314" /></a>
     <div class="head-tools"><a class="brochure" {...brochure}><Icon name="download-simple" /><span>Brochure</span></a><a href={`tel:${site.phones[0].replaceAll(' ', '')}`} aria-label="Call us"><Icon name="phone" /></a><a href={to('/reach/')} aria-label="How to reach us"><Icon name="signpost" /></a></div>
   </div>
   <nav class="head-nav" aria-label="Main">
@@ -40,7 +40,7 @@ const links = [['/base-camp/', 'Base camp'], ['/safety/', 'Safety'], ['/about/',
 </header>
 <div class="dim" data-dim></div>
 <dialog class="sheet" data-sheet aria-label="Menu">
-  <div class="sheet-top"><img src={to('/logos/up-north-white.png')} alt="Up North" width="852" height="314" /><button data-menu-close aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path d="M4 4l16 16M20 4 4 20" /></svg></button></div>
+  <div class="sheet-top"><img src={to('/logos/up-north-white.png')} alt="UpNorth" width="852" height="314" /><button data-menu-close aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path d="M4 4l16 16M20 4 4 20" /></svg></button></div>
   <ul>
     {keys.map((k) => <li><a href={to(`/${k}/`)}><Icon name={activities[k].icon} />{activities[k].title}<small>{activities[k].count}</small></a></li>)}
     <li><a href={to('/camps/')}><Icon name={camps.icon} />{camps.title}</a></li>
@@ -50,5 +50,5 @@ const links = [['/base-camp/', 'Base camp'], ['/safety/', 'Safety'], ['/about/',
     <li><a href={to('/reach/')}><Icon name="signpost" />Reaching us</a></li>
     <li><a {...brochure}><Icon name="download-simple" />Brochure</a></li>
   </ul>
-  <div class="sheet-foot"><Button href={to('/plan/')} look="white" text="Plan with us" /></div>
+  <div class="sheet-foot"><Button href={to('/plan/')} look="white" text="Plan with us" />{site.instagram && <a class="sheet-insta" href={`https://www.instagram.com/${site.instagram}/`} rel="noopener">Instagram</a>}</div>
 </dialog>

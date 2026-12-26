@@ -8,7 +8,7 @@ It is in `src/scripts/route3d.ts`, loads only when near, and falls back to the f
 The four stages and their heights (from the current website; the pass height too). The shape of the land is **drawn**: it was made by formula for the brochure. The page says "Schematic drawing. Not for navigation." Keep that line for as long as `status` is `schematic`.
 
 ## Making it real
-1. Get a GPS track as `.gpx`. Best source: an Up North guide records the walk. Tracks on public sites belong to whoever made them; use one only with permission.
+1. Get a GPS track as `.gpx`. Best source: an UpNorth guide records the walk. Tracks on public sites belong to whoever made them; use one only with permission.
 2. Add a named waypoint for the start, each camp, and the highest point last. gpx.studio does this in a browser.
 3. Run `npm run terrain -- chanderkhani.gpx chanderkhani "Chanderkhani Pass"`.
    It fetches ground heights from Terrain Tiles on AWS, which is open data and needs no key, and writes `public/terrain/chanderkhani.json`.

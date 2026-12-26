@@ -1,6 +1,6 @@
-# Up North website
+# UpNorth website
 
-Up North takes groups into the Himalaya from its own base camp near Naggar, Kullu valley. This repository is their new website: a working starter, the design rules behind it, and all content known so far. The site should feel like shackleton.com in behaviour and restraint, and look like Up North's 2027 brochure.
+UpNorth takes groups into the Himalaya from its own base camp near Naggar, Kullu valley. This repository is their new website: a working starter, the design rules behind it, and all content known so far. The site should feel like shackleton.com in behaviour and restraint, and look like UpNorth's 2027 brochure.
 
 ## Read before you change anything
 1. `docs/02-design-system.md` before any visual work.
@@ -24,6 +24,7 @@ Look at the matching brochure page in `reference/brochure/pages/` too. When this
 - Take nothing from the current site's database or server.
 
 ## Voice
+The name is always written UpNorth: one word, capital U and N. The words "up north" appear only as a direction, in "Bring your people up north."
 Plain, warm, short. Sentence case. A fact beats an adjective. No long dashes, no exclamation marks, no slogans. See `docs/01-brand-and-voice.md`.
 
 ## Commands
@@ -32,7 +33,7 @@ npm install
 npm run dev               http://localhost:4321
 npm run build
 npm run check             types
-npm run check:content     what Up North still has to confirm, and the design rules
+npm run check:content     what UpNorth still has to confirm, and the design rules
 npm test                  every page, desktop and phone (first time: npx playwright install chromium)
 npm run test:behaviour    menus, filter, form, keyboard, 3D route, printed codes
 npm run photos:fetch      copies the photos from the current site

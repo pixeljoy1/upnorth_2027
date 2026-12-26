@@ -1,4 +1,4 @@
-// Copies the photographs from the current Up North website into photos-from-old-site/, sorted by page.
+// Copies the photographs from the current UpNorth website into photos-from-old-site/, sorted by page.
 // Run on your own computer:  npm run photos:fetch
 // Then choose the good ones and bring them in with:  npm run photo -- <file> <name>
 import fs from 'node:fs'; import path from 'node:path';

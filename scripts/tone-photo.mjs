@@ -1,4 +1,4 @@
-// Brings a photograph into the site with the Up North look: quieter colour, slightly cool, and no violet anywhere.
+// Brings a photograph into the site with the UpNorth look: quieter colour, slightly cool, and no violet anywhere.
 // Usage: npm run photo -- <file> <name> [--focus "50% 60%"] [--alt "What it shows"]
 import sharp from 'sharp'; import fs from 'node:fs';
 const [src, name, ...rest] = process.argv.slice(2);

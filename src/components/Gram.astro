@@ -1,13 +1,13 @@
 ---
 import Photo from './Photo.astro';
 import { isLive, site } from '../data/site';
-/** One row of six equal photographs. It leads to Instagram once `site.instagram` holds Up North's own account name. */
+/** One row of six equal photographs. It leads to Instagram once `site.instagram` holds UpNorth's own account name. */
 const photos = ['glacier-camp-tall', 'rope-net', 'team-high-camp', 'base-camp-dusk', 'forest-walk', 'huts-garden'];
 const name = site.instagram, link = name && `https://www.instagram.com/${name}/`;
 const sizes = '(min-width: 900px) 15vw, 44vw';
 ---
 <section class="section wrap gram">
-  <div class="gram-head"><h2 class="title">{name ? 'Join us on Instagram' : 'Out with Up North'}</h2>
+  <div class="gram-head"><h2 class="title">{name ? 'Join us on Instagram' : 'Out with UpNorth'}</h2>
     {link ? <a href={link} rel="noopener">@{name}</a> : !isLive && <span class="label">Instagram account to come</span>}
   </div>
   <ul class="gram-row">

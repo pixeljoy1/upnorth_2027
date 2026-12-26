@@ -52,7 +52,8 @@ const tests = {
     for (const o of [desk, phone]) {
       const p = await open(o, 'safety/'); const links = await p.$$eval('a.ring-item', (l) => l.map((a) => a.getAttribute('href'))); assert.equal(links.length, 6); assert.equal(new Set(links).size, 6);
       for (const h of links) {
-        assert.equal(await p.locator(h).count(), 1, h); await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+        assert.equal(await p.locator(h).count(), 1, h); await p.evaluate(() => new Promise((done) => { let y = -1, still = 0; const look = () => { still = scrollY === y ? still + 1 : 0; y = scrollY; if (still > 12) done(); else requestAnimationFrame(look); }; look(); })); // let the last glide finish first
+        await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
         await p.locator(`a.ring-item[href="${h}"]`).click({ force: true });
         await p.waitForFunction((q) => { const r = document.querySelector(q).getBoundingClientRect(); return location.hash === q && r.top > -4 && r.top < innerHeight * 0.8; }, h, { timeout: 15000 });
       }
@@ -98,7 +99,7 @@ const tests = {
   'brochure downloads from the header, even far down the page': async () => {
     for (const [opts, link] of [[desk, '.brochure'], [phone, '.brochure']]) {
       const p = await open({ ...opts, acceptDownloads: true }, 'safety/'); await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(500);
-      const [d] = await Promise.all([p.waitForEvent('download'), p.click(link)]); assert.equal(d.suggestedFilename(), 'Up North brochure 2027.pdf');
+      const [d] = await Promise.all([p.waitForEvent('download'), p.click(link)]); assert.equal(d.suggestedFilename(), 'UpNorth brochure 2027.pdf');
       assert.equal(fs.readFileSync(await d.path()).subarray(0, 5).toString(), '%PDF-');
     }
   },
@@ -180,6 +181,11 @@ const tests = {
       assert.equal(await p.locator('.film video.on').count(), 0); assert.ok(await p.locator('.film-back img').isVisible()); assert.ok(await p.locator('[data-film-pause]').isHidden()); await c.close();
     }
   },
+  'Instagram can be reached from every page': async () => {
+    const link = 'https://www.instagram.com/upnorthhimalaya/';
+    for (const path of ['', 'treks/', 'plan/', 'terms/']) { const p = await open(phone, path); assert.ok(await p.locator(`.foot a[href="${link}"]`).isVisible(), path); await p.tap('[data-menu-open]'); assert.ok(await p.locator(`[data-sheet] a[href="${link}"]`).isVisible(), path); await p.context().close(); }
+    const p = await open(desk, ''); assert.equal(await p.locator(`.gram a[href="${link}"]`).count(), 7);
+  },
   'header stays black down the page': async () => {
     for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }
   },
@@ -188,5 +194,7 @@ const tests = {
   },
 };
 let failed = 0;
-await Promise.all(Object.entries(tests).map(async ([name, t]) => { try { await t(); console.log(`ok    ${name}`); } catch (e) { failed++; console.log(`FAIL  ${name}\n      ${String(e.message).split('\n').slice(0, 3).join(' ')}`); } }));
+// Four at a time, so that a small machine keeps up.
+const queue = Object.entries(tests);
+await Promise.all(Array.from({ length: 4 }, async () => { for (let job; (job = queue.shift());) { const [name, t] = job; try { await t(); console.log(`ok    ${name}`); } catch (e) { failed++; console.log(`FAIL  ${name}\n      ${String(e.message).split('\n').slice(0, 3).join(' ')}`); } } }));
 await browser.close(); server.kill(); process.exit(failed ? 1 : 0);

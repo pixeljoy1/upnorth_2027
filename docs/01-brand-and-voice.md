@@ -3,7 +3,7 @@
 ## Who we are talking to
 First: the head of a school or college programme who holds the budget and answers for other people's children. They want to know, in this order: is it safe, do these people know the ground, where will they sleep, what will they learn. Then trekking clubs, companies, private groups and families, and tour agents who need a ground partner.
 
-## What Up North is
+## What UpNorth is
 - 27 years taking groups into the high country around the Kullu valley: on foot, on wheels, on ropes and by jeep.
 - A ground team. It plans, guides, cooks and pitches the tents, and one team is with the group from start to finish.
 - It works only with groups, and only where it has full knowledge and control.
@@ -17,7 +17,7 @@ Fresh ground, Safety, Knowledge, Relationships, Experience. Exact words are in `
 |---|---|
 | Home opener | Bring your people up north. |
 | Home, after the opener | Fresh trails, wide open skies. / Arrive as a group. Leave as a team. / Mountains kept as wild as we found them. / The Himalaya, with people who call it home. |
-| Welcome | Namaste. We are Up North, and these are our home mountains. |
+| Welcome | Namaste. We are UpNorth, and these are our home mountains. |
 | Safety | Safety first. / Safety decides everything else. |
 | Base camp | Everything runs from one base. |
 | Groups | Your group, your programme. |
@@ -37,7 +37,7 @@ Fresh ground, Safety, Knowledge, Relationships, Experience. Exact words are in `
 - Buttons say what happens: "Walk the route", "See base camp", "Ask about this". Never "Learn more" or "Click here".
 - Metres with a comma and a space: 3,600 m. Money as INR.
 - Avoid: unforgettable, breathtaking, bucket list, nestled, curated, elevate, embark, "not just X but Y", threes for rhythm, exclamation marks, long dashes.
-- Quotes and press words are about Up North in general, not only safety. They must be real.
+- Quotes and press words are about UpNorth in general, not only safety. They must be real.
 
 ## Names
-Up North (two words in text; the logo joins them). Chanderkhani Pass. Hampta Pass (the old site writes Hamta). Chandertaal. Naggar. Ghurdaur. Bijli Mahadev. Khardung La. Treetops Cottage.
+UpNorth (two words in text; the logo joins them). Chanderkhani Pass. Hampta Pass (the old site writes Hamta). Chandertaal. Naggar. Ghurdaur. Bijli Mahadev. Khardung La. Treetops Cottage.

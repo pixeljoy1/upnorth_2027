@@ -13,7 +13,7 @@ Every segment in order, with the brochure page it carries (images in `reference/
 | Five things we hold to | rows with seals | 5 |
 | Your group, your programme | half photograph, half text | 26 |
 | In other people's words | real quotes only, two for now | 6 |
-| Photo row | six equal portrait photographs in one row, a heading at the left and the Instagram account at the right; swiped sideways on a phone. "Join us on Instagram" appears once the account name is in `site.instagram` | none |
+| Photo row | six equal portrait photographs in one row, a heading at the left and the Instagram account at the right; swiped sideways on a phone. The account is `site.instagram`, also linked in the footer and the phone menu of every page | none |
 | Film and footer | full screen of changing film, white logo in the centre, Muir quote under it, four facts, then the footer over the same film. It takes the place of the glacier camp closing used on every other page | none |
 
 ## Lists: treks, cycling, climbing, jeep
@@ -35,7 +35,7 @@ Opener ("On foot", "On wheels", "On peaks", "By jeep"), one lead sentence, the l
 
 Big journeys: Chanderkhani (15, 16), Manali to Leh and Khardung La (19, dark, passes named on the profile), Friendship Peak (21, own drawing, on paper). Kullu Valley day rides lists six rides instead of days. Jeep journeys also show their stages as a line of stops (23).
 
-To make a journey page richer, in this order: its own large photographs (one opener, three to five along the way), a real 3D route, a note from a guide who walks it, what the ground is like underfoot, water and signal, how to stop early. All from Up North, none guessed.
+To make a journey page richer, in this order: its own large photographs (one opener, three to five along the way), a real 3D route, a note from a guide who walks it, what the ground is like underfoot, water and signal, how to stop early. All from UpNorth, none guessed.
 
 ## Base camp
 Opener at dusk (9). Ready the day you arrive, with three large numbers and the lawn (9, 11). Everything runs from one base: hub and ten facilities, on stone (10). The court full of people, and the climbing wall. Chapters: huts, inside, tents (11, 12). Where you sleep: table with bed icons (12). Treetops: one line, one link (12). A good day before the trail: six places nearby with distances (13). Buttons: ask about a stay, and Reaching us.
@@ -57,7 +57,7 @@ Opener (26), four steps, then the form on stone with phone and email beside it (
 The last stretch on night (27): the map stays put while four short steps are read, and the orange road draws itself from Kullu to base camp. On a phone the map sits above the steps, on desktop beside them. Then by road, rail and air, and the address. Link to Google Maps at the last step.
 
 ## Terms
-Plain page: booking, cancelling, base camp rules, trail, your details. Shortened from the current site; needs a yes from Up North.
+Plain page: booking, cancelling, base camp rules, trail, your details. Shortened from the current site; needs a yes from UpNorth.
 
 ## Not found
 "Off the path." One button back.

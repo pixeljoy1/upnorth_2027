@@ -6,7 +6,7 @@
 3. Leave the variable `SITE_STAGE` empty. Labels show and search engines are told to stay out. A preview link is still open to anyone who has it.
 
 ## Before launch
-- [ ] `npm run check:content` read through with Up North, wrong facts fixed
+- [ ] `npm run check:content` read through with UpNorth, wrong facts fixed
 - [ ] openers and trek photos replaced
 - [ ] terms approved
 - [ ] the page tried on a cheap Android phone on mobile data

@@ -18,12 +18,11 @@ Four places do not follow the website, because its own figures are inconsistent 
 When one is approved, set `"status": "confirmed"` and the label goes. On the live site an unconfirmed plan is introduced as a typical plan, not a promise. It is better to confirm than to rely on that.
 
 ## Missing
-- Meet the team: about six more people. Chandan's portrait was supplied on 26 December 2026. Chandan's profile is edited from text supplied on 26 December 2026. It says over 28 years, since 1998; the rest of the site and the brochure say 27 years. Up North to choose one figure.
-- Reaching us: the four steps of the last stretch are worded from the brochure map (page 27). Up North to check them.
+- Meet the team: about six more people. Chandan's portrait (replaced on 26 December 2026) comes from a file only 272 px wide, so it is shown small on a plain dark ground: a larger original is wanted. Chandan's profile is edited from text supplied on 26 December 2026. It says over 28 years, since 1998; the rest of the site and the brochure say 27 years. UpNorth to choose one figure.
+- Reaching us: the four steps of the last stretch are worded from the brochure map (page 27). UpNorth to check them.
 - Guide qualifications, guide-to-guest ratio, evacuation plan, groups served (`safetyToCome` in `src/data/site.ts`).
 - Press quotes.
-- The Instagram account name, for the photo row on Home (`instagram` in `src/data/site.ts`). The current site links to none.
-- Our own film for the end of Home. The six clips there now are stock from Pexels (free for business use, no credit asked), some of them filmed in Nepal, and they play from Pexels' own address. Before launch replace them with Up North footage, stored with the site: level, 1920 px wide or more, six to ten seconds each, no sound needed. The list with sources is in `src/data/film.ts`; set `stock` to false there and the preview label goes.
+- Our own film for the end of Home. The six clips there now are stock from Pexels (free for business use, no credit asked), some of them filmed in Nepal, and they play from Pexels' own address. Before launch replace them with UpNorth footage, stored with the site: level, 1920 px wide or more, six to ten seconds each, no sound needed. The list with sources is in `src/data/film.ts`. Joydeep (26 December 2026): no label on the film, UpNorth's own copyrighted footage is on its way.
 - Terms: shortened from the current site, needs approval.
 - Prices: the site shows none. The current site's tariff is from 2021-22.
 - Vector logo.
@@ -32,7 +31,7 @@ When one is approved, set `"status": "confirmed"` and the label goes. On the liv
 All come from the 2023 brochure PDF. `cover-*` and `range-*` are one photograph, in colour and in grey, so it returns on several pages. A second large mountain photograph is the first thing to find. The eight trek photos are 250 to 450 px wide and look soft on any screen.
 
 Sources, best first:
-1. Up North's own originals, from phones, cameras and drives.
+1. UpNorth's own originals, from phones, cameras and drives.
 2. The current site: `npm run photos:fetch` copies 218 pictures, mostly 1,024 to 2,000 px wide. The addresses were read from the pages; the download could not be tried from where this package was made.
 3. `reference/photos-uncropped`, the originals inside the 2023 PDF.
 Ask people who are recognisable, and the parents or school for children, before using a picture.
@@ -87,7 +86,7 @@ Photos that need a larger original (17)
 ```
 
 ## Treetops Cottage wording
-Joydeep, 26 December 2026: present it as exclusive, fully serviced luxury apartments in Naggar with a family feel, listed on Airbnb. The homes (studio to three-bedroom penthouse) are from its own website; daily housekeeping, meals to order and valley views are from its Airbnb page for the Bangloo. Do not call it "highest grade", star rated or award winning unless Up North supplies the certificate. It stays one small panel on the base camp page and one line in the director's profile.
+Joydeep, 26 December 2026: present it as exclusive, fully serviced luxury apartments in Naggar with a family feel, listed on Airbnb. The homes (studio to three-bedroom penthouse) are from its own website; daily housekeeping, meals to order and valley views are from its Airbnb page for the Bangloo. Do not call it "highest grade", star rated or award winning unless UpNorth supplies the certificate. It stays one small panel on the base camp page and one line in the director's profile.
 
 ## Photos that need a better original
 `two-guests-ridge` is out of use since 26 December 2026: only a 1,280 px cut-out exists and it breaks up on a wide screen. `road`, `cycling` and `climbers-snow` had the same cut-out edge; their skylines were redrawn at twice the size, so they are clean but still soft. Wanted at 2,400 px or wider: climbers, road, cycling, team at high camp, forest walk, base camp at dusk, camp lawn.

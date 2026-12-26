@@ -1,6 +1,6 @@
 /** One place for facts used on many pages. */
 export const site = {
-  name: 'Up North',
+  name: 'UpNorth',
   line: 'The Himalayan Experience',
   cover: 'Bring your people up north.',
   /** These follow the cover line on Home, in the same place and the same shape, as the page is scrolled. They greet a prospect: an invitation first, the people last. */
@@ -8,12 +8,12 @@ export const site = {
   phones: ['+91 98160 53370', '+91 70182 66645'],
   whatsapp: '919816053370',
   email: 'contact@upnorth.co.in',
-  address: ['Up North', 'Ghurdaur, Naggar', 'Kullu 175130', 'Himachal Pradesh, India'],
+  address: ['UpNorth', 'Ghurdaur, Naggar', 'Kullu 175130', 'Himachal Pradesh, India'],
   baseAltitude: 1650,
   /** Replace the file in public/ to publish a new edition, and correct the size here. */
-  /** Account name only, without the @. Null until Up North confirms it: never guess. */
-  instagram: null as string | null,
-  brochure: { file: '/up-north-brochure-2027.pdf', saveAs: 'Up North brochure 2027.pdf' },
+  /** Account name only, without the @. Given by UpNorth on 26 December 2026. It leads the photo row on Home and stands in the footer and phone menu on every page. */
+  instagram: 'upnorthhimalaya' as string | null,
+  brochure: { file: '/up-north-brochure-2027.pdf', saveAs: 'UpNorth brochure 2027.pdf' },
   /** The Bangloo, one of the homes at Treetops. treetopscottage.com carries casino spam (seen 26 December 2026): link to it again once it is clean. */
   treetops: 'https://www.airbnb.com/rooms/23896455',
 };
@@ -48,7 +48,7 @@ export const safety = [
   { icon: 'van', title: 'Support vehicle', text: 'A backup vehicle follows the Manali to Leh ride.' },
   { icon: 'cooking-pot', title: 'Full field crew', text: 'Guides, a cook, a kitchen helper and mules on trek.' },
 ];
-/** Facts Up North still has to supply. Fill `text` and the panel becomes a normal fact. Never guess. */
+/** Facts UpNorth still has to supply. Fill `text` and the panel becomes a normal fact. Never guess. */
 export const safetyToCome: { icon: string; title: string; text: string | null }[] = [
   { icon: 'seal-check', title: 'Guide qualifications', text: null },
   { icon: 'users-three', title: 'Guide-to-guest ratio', text: null },
@@ -92,9 +92,9 @@ export const steps = [
 ];
 
 /** Meet the team, in order. Portraits go in with `npm run photo`. Never write a line about a person that they have not supplied or published themselves.
- * Chandan's profile is edited from the text Up North supplied on 26 December 2026. */
+ * Chandan's profile is edited from the text UpNorth supplied on 26 December 2026. */
 export const team: { name: string; role: string; photo: string | null; text: string | null; more?: string[] }[] = [
-  { name: 'Chandan Sharma', role: 'Director, Up North and Treetops', photo: 'chandan-sharma', text: 'Mountaineer, entrepreneur and founder of Up North. He has worked in the Himalaya since 1998.', more: [
+  { name: 'Chandan Sharma', role: 'Director, UpNorth and Treetops', photo: 'chandan-sharma', text: 'Mountaineer, entrepreneur and founder of UpNorth. He has worked in the Himalaya since 1998.', more: [
     'Chandan is from Naggar. His ground is trekking, mountaineering, cycling and outdoor learning, and each programme is built around the group that asked for it: friends, a school, an institution or a company.',
     'In every one, the weight is on safety, personal attention and an honest experience of the place.',
     'He also runs Treetops Cottage, a private address in Naggar: fully serviced luxury apartments, made for families.',
@@ -116,7 +116,7 @@ export const reach = [
   { by: 'By air', text: 'To Bhuntar airport, then about 45 minutes by road', far: '30 km' },
 ];
 
-/** From the current website, shortened. Up North to confirm before launch. */
+/** From the current website, shortened. UpNorth to confirm before launch. */
 export const included: Record<Activity, { yes: string[]; no: string[]; bring: string[] }> = {
   treks: {
     yes: ['Stay at base camp, as in the day plan', 'Alpine tents on the trek, 3 to 4 people each, with a separate toilet tent', 'Sleeping bags and mats', 'Fresh vegetarian meals', 'Transfers named in the day plan', 'Guide, cook, kitchen helper, and mules for the camp', 'First aid kit, with oxygen and a portable altitude chamber on high-altitude treks'],

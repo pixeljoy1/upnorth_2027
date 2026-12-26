@@ -16,7 +16,7 @@ const fact = (icon: string) => { const s = safety.find((x) => x.icon === icon)!;
 const ring = [{ icon: 'compass', label: 'The plan', href: '#the-plan' }, { icon: 'carabiner', label: 'Wall and ropes', href: '#wall-and-ropes' }, ...['van', 'cooking-pot', 'first-aid-kit', 'gauge'].map(fact)];
 const known = safetyToCome.filter((s) => s.text), waiting = safetyToCome.filter((s) => !s.text);
 ---
-<Base title="Safety" description="Safety shapes the route, the season and the pace of every Up North trip." image="climbing-wall">
+<Base title="Safety" description="Safety shapes the route, the season and the pace of every UpNorth trip." image="climbing-wall">
   <section class="hero dark" style="background:var(--night)">
     <div class="split" style="min-height:100%"><Photo name="climbing-wall" eager sizes="(min-width:900px) 50vw, 100vw" />
       <div class="split-text" style="padding-top:calc(var(--head) + var(--nav) + 40px)"><Ring size="min(70vw, 380px)" items={ring}><Icon name="shield-check" size="34%" /></Ring><p class="label ring-hint">Choose an icon to read more</p><Trail here="Safety" /><h1 class="opener">Safety first</h1><p class="sub" style="max-width:26ch;padding-bottom:40px">It is where every plan starts: the ground, the season, the team and what travels with it.</p></div></div>

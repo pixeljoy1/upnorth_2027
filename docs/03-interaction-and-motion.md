@@ -1,6 +1,6 @@
 # Interaction and motion
 
-What Shackleton's site does, measured in a browser on 26 December 2026, and how Up North carries it. We take the behaviour. The code, pictures, words and fonts are our own.
+What Shackleton's site does, measured in a browser on 26 December 2026, and how UpNorth carries it. We take the behaviour. The code, pictures, words and fonts are our own.
 
 ## The character of it
 Long, soft landings. Things arrive once, from below, and stay. Neighbours step back rather than the chosen thing jumping forward. Nothing bounces, spins, glows or loops, except the compass ring, which turns very slowly at the owner's request. The page never waits for an animation.
@@ -12,7 +12,7 @@ Long, soft landings. Things arrive once, from below, and stay. Neighbours step b
 - Without scripts every page still reads from top to bottom.
 
 ## Pattern by pattern
-| Shackleton | Up North | Where |
+| Shackleton | UpNorth | Where |
 |---|---|---|
 | Black announcement bar, then a header that lies clear over the hero with white text and hairlines | Same. Bar says "Planning for a group?" | Header |
 | Header becomes shorter and solid once the hero has passed; the large logo gives way to a small mark | Always on black, never white, as the owner asked: clear over the photograph at the very top, ink with the white logo from the first scroll. On phones the menu is in the top left corner with the logo beside it, and brochure, phone and directions are together on the right. On Home the header logo is absent until the ring has scrolled away | `[data-head]` in main.ts |
@@ -44,7 +44,7 @@ Long, soft landings. Things arrive once, from below, and stay. Neighbours step b
 `data-in` fades and lifts an element 28 px, once, when it is 12% inside the screen. `--d-in: 1, 2, 3` staggers neighbours by 80 ms. `data-wipe` uncovers a photograph from below. Use them on heads, lead text and rows, not on every paragraph.
 
 ## Forms
-No server. The form writes a WhatsApp message or an email that the visitor reads and sends. Arriving from a journey page fills in the journey. If Up North later wants an inbox or a CRM, add it behind the same form, with a privacy note.
+No server. The form writes a WhatsApp message or an email that the visitor reads and sends. Arriving from a journey page fills in the journey. If UpNorth later wants an inbox or a CRM, add it behind the same form, with a privacy note.
 
 ## Standards
 Keyboard reaches everything, focus ring is orange, touch targets are at least 44 px, text contrast is 4.5 to 1, one `h1` a page. No sound, no autoplay video, no pop-ups, no chat bubble, no cookie banner (there are no cookies).

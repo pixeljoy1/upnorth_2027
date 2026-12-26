@@ -20,7 +20,7 @@ const journeys = defineCollection({
     region: z.string(),
     summary: z.string(),
     intro: z.string(),
-    /** Values printed in the 2027 brochure. The site must show these unless Up North changes both. */
+    /** Values printed in the 2027 brochure. The site must show these unless UpNorth changes both. */
     facts: z.object({
       days: z.string(),
       altitude: z.number(),
@@ -36,7 +36,7 @@ const journeys = defineCollection({
     terrain: z.string().optional(),
     stops: z.array(z.string()).optional(),
     itinerary: z.object({
-      /** confirmed: signed off by Up North. Everything else shows a "to be confirmed" label. */
+      /** confirmed: signed off by UpNorth. Everything else shows a "to be confirmed" label. */
       status: z.enum(['confirmed', 'website', 'suggested', 'missing']),
       note: z.string(),
       dayWord: z.string(),
