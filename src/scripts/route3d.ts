@@ -45,16 +45,23 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   const ground = new MeshBasicMaterial({ color: NIGHT, side: 2, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 });
   // on a climb, height is the story: a faint contour every 500 m, and a bright one that rises with the climber
   const climb = data.status === 'indicative', level = { value: 0 };
+  // the land ends softly, never as a cut-out tile
+  const rim = (s: { uniforms: object; vertexShader: string; fragmentShader: string }) => {
+    Object.assign(s.uniforms, { uRim: { value: [WIDE / 2, DEEP / 2] } });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vRim; uniform vec2 uRim;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvec2 inner = uRim - abs(position.xz); vRim = smoothstep(0.0, 2.6, min(inner.x, inner.y));');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vRim;');
+  };
   if (climb) ground.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uLevel: level, uBase: { value: base }, uTall: { value: TALL } });
+    rim(s); Object.assign(s.uniforms, { uLevel: level, uBase: { value: base }, uTall: { value: TALL } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vUp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvUp = position.y;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vUp; uniform float uLevel, uBase, uTall;')
       .replace('#include <color_fragment>', `#include <color_fragment>
         float metre = vUp / uTall + uBase, px = max(fwidth(metre), 0.0001);
         float step500 = abs(fract(metre / 500.0 - 0.5) - 0.5) * 500.0;
         float rule = 1.0 - smoothstep(0.6, 1.7, step500 / px);
+        float under = (1.0 - smoothstep(-60.0, 0.0, metre - uLevel)) * 0.02; // ground already climbed stays a little lighter
         float now = abs(metre - uLevel), lit = 1.0 - smoothstep(1.0, 2.4, now / px), glow = exp(-now / 38.0) * 0.2;
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.90, 0.88, 0.83), clamp(rule * 0.27 + lit * 0.95 + glow, 0.0, 1.0));`);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.90, 0.88, 0.83), clamp(rule * 0.27 + lit * 0.95 + glow + under, 0.0, 1.0) * vRim);`);
   };
   scene.add(new Mesh(land, ground));
 
@@ -63,7 +70,9 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   for (let r = 0; r < data.rows; r++) for (let c = 1; c < data.cols; c++) pairs.push(r * data.cols + c - 1, r * data.cols + c);
   const lift = new Float32Array(pos.array as Float32Array); for (let i = 1; i < lift.length; i += 3) lift[i] += 0.006;
   const rows = new BufferGeometry(); rows.setAttribute('position', new BufferAttribute(lift, 3)); rows.setIndex(pairs);
-  scene.add(new LineSegments(rows, new LineBasicMaterial({ color: PALE, transparent: true, opacity: climb ? 0.3 : long ? 0.42 : 0.62 })));
+  const threads = new LineBasicMaterial({ color: PALE, transparent: true, opacity: climb ? 0.34 : long ? 0.42 : 0.62 });
+  if (climb) threads.onBeforeCompile = (s) => { rim(s); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= vRim;'); };
+  scene.add(new LineSegments(rows, threads));
 
   // route: a faint full line, and a bright one that grows. Lifted to clear the land between rows.
   const landAt = (u: number, v: number) => {
@@ -143,6 +152,15 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   const LEAN = 120, lean = Array.from({ length: LEAN + 1 }, (_, i) => { const a = curve.getPointAt(Math.max(0, i / LEAN - 0.05)), b = curve.getPointAt(Math.min(1, i / LEAN + 0.05)); return (b.x - a.x) / (Math.hypot(b.x - a.x, b.z - a.z) || 1); });
   const leanAt = (s: number) => { const x = Math.min(LEAN - 0.001, s * LEAN), i = Math.floor(x); return mix(lean[i], lean[i + 1], x - i); };
 
+  // on a climb the view swings until the summit stands ahead, stays low, and never dips into a hillside
+  const summitAt = line[line.length - 1];
+  const AIM = 120, aim = Array.from({ length: AIM + 1 }, (_, i) => { const p = curve.getPointAt(i / AIM), x = summitAt.x - p.x, z = summitAt.z - p.z, far = Math.hypot(x, z); return { a: Math.max(-1.25, Math.min(1.25, Math.atan2(-x, Math.max(0.35, -z)))), k: Math.min(1, far / 2.5) }; });
+  for (let i = AIM - 1; i >= 0; i--) if (aim[i].k < 1 && i > AIM * 0.5) aim[i].a = aim[i].a * aim[i].k + aim[i + 1].a * (1 - aim[i].k);
+  const calm = aim.map((_, i) => { let sum = 0, n = 0; for (let k = -10; k <= 10; k++) { const q = aim[Math.min(AIM, Math.max(0, i + k))]; sum += q.a; n++; } return sum / n; });
+  const aimAt = (s: number) => { const x = Math.min(AIM - 0.001, s * AIM), i = Math.floor(x); return mix(calm[i], calm[i + 1], x - i); };
+  const inland = (x: number, z: number) => { const u = x / WIDE, v = 0.5 - z / DEEP; return Math.abs(u) > 0.5 || v < 0 || v > 1 ? -9 : (landAt(u, v) - base) * TALL; };
+  const clearView = () => { for (let i = 1; i <= 10; i++) { const t = i / 10, y = inland(mix(spot.x, eye.x, t), mix(spot.z, eye.z, t)) + 0.12 + 0.35 * t; eye.y = Math.max(eye.y, spot.y + (y - spot.y) / t); } };
+
   // drag to look around; scrolling brings the view home
   let turn = 0, dragging = false, startX = 0, startTurn = 0;
   canvas.addEventListener('pointerdown', (e) => { dragging = true; startX = e.clientX; startTurn = turn; canvas.setPointerCapture(e.pointerId); });
@@ -157,7 +175,7 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   // names on a long road: the place we stand at first, then passes, then the rest where there is room
   const label = (s: number, near: number, small: boolean, standing?: string) => {
     const boxes: number[][] = [];
-    const rank = (p: (typeof places)[number]) => (p.id === standing ? 0 : near > 0.4 ? Math.abs(p.s - s) + (p.pass ? 0 : 0.1) : (p.pass || p === places[0] || p === places[places.length - 1] ? 1 : 2));
+    const rank = (p: (typeof places)[number]) => (p.id === standing ? 0 : near > 0.4 ? Math.abs(p.s - s) + (p.pass ? 0 : 0.1) - (climb && p.alt ? 0.05 : 0) : (p.pass || p === places[0] || p === places[places.length - 1] ? 1 : p.alt ? 1.5 : 2));
     for (const p of [...places].sort((a, b) => rank(a) - rank(b))) {
       if (p.again) continue;
       const q = p.w.clone().project(camera), x = (q.x * 0.5 + 0.5) * w, y = (-q.y * 0.5 + 0.5) * h, half = p.wide / 2 + 8;
@@ -171,9 +189,9 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   };
 
   // the opening view: stand just far enough back for the whole route to fit beside the title and above the enquiry bar
-  const HIGH = dotted ? 0.46 : 0.72, whole = { x: 0, z: 0, dist: 20, for: 0 };
+  const HIGH = dotted ? 0.22 : 0.72, whole = { x: 0, z: 0, dist: 20, for: 0 };
   const fit = (small: boolean) => {
-    const [l, r, b, t] = small ? [-0.84, 0.84, -0.5, 0.14] : [-0.24, 0.72, -0.56, dotted ? 0.44 : 0.56], some = line.filter((_, i) => i % 12 === 0).concat(line[line.length - 1]);
+    const [l, r, b, t] = small ? [-0.84, dotted ? 0.56 : 0.84, -0.5, 0.14] : [-0.24, dotted ? 0.36 : 0.72, -0.56, dotted ? 0.44 : 0.56], some = line.filter((_, i) => i % 12 === 0).concat(line[line.length - 1]);
     whole.x = whole.z = 0; whole.dist = 20;
     for (let i = 0; i < 30; i++) {
       const d = whole.dist, a = 0.12; camera.position.set(whole.x + Math.sin(a) * Math.cos(HIGH) * d, 0.4 + Math.sin(HIGH) * d, whole.z + Math.cos(a) * Math.cos(HIGH) * d); camera.lookAt(whole.x, 0.4, whole.z); camera.updateMatrixWorld();
@@ -228,11 +246,13 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
       const side = small ? 0 : -1.1 * near;
       if (whole.for !== camera.aspect) fit(small);
       close += ((here?.pass ? 1 : 0) - close) * 0.08; if (Math.abs((here?.pass ? 1 : 0) - close) > 0.004) ask(); // lean in at a pass
-      const ang = turn + mix(0.12, -0.75 * leanAt(s), near), dist = mix(whole.dist, (small ? 8.2 : 6.6) - close * 1.4, near), high = mix(HIGH, 0.42 - close * 0.1, near);
-      look.set(mix(whole.x, spot.x + side * Math.cos(ang), near), mix(0.4, spot.y + 0.3, near), mix(whole.z, spot.z - 0.6 - side * Math.sin(ang), near));
+      const up = climb ? ease(Math.min(1, Math.max(0, (spot.y - line[0].y) / (summitAt.y - line[0].y) - 0.6) / 0.4)) : 0; // near the top the camera sinks below the climber, so the summit stands against the sky
+      const ang = turn + mix(0.12, climb ? aimAt(s) : -0.75 * leanAt(s), near), dist = mix(whole.dist, (small ? 8.2 : 6.6) - close * 1.4, near), high = mix(HIGH, climb ? 0.26 - 0.2 * up : 0.42 - close * 0.1, near);
+      look.set(mix(whole.x, spot.x + side * Math.cos(ang), near), mix(0.4, spot.y + (climb ? 0.75 - 0.6 * up : 0.3), near), mix(whole.z, spot.z - 0.6 - side * Math.sin(ang), near));
       eye.set(look.x + Math.sin(ang) * Math.cos(high) * dist, look.y + Math.sin(high) * dist, look.z + Math.cos(ang) * Math.cos(high) * dist);
+      if (climb && near > 0) { const y = eye.y; clearView(); eye.y = mix(y, eye.y, near); }
       const grown = Math.max(1, dist / 7.5); walker.scale.setScalar(grown ** 0.8); for (const p of pins) p.scale.setScalar(grown ** 0.55); if (broadMesh) broadMesh.visible = dist > 11; if (faint) faint.visible = dist > 11;
-      (scene.fog as Fog).near = dist * mix(0.9, 0.8, near); (scene.fog as Fog).far = dist + mix(DEEP * 0.9, 12, near);
+      (scene.fog as Fog).near = dist * mix(0.9, 0.8, near); (scene.fog as Fog).far = dist + mix(DEEP * 0.9, climb ? 22 : 12, near);
     } else {
       const side = small ? 0 : -1.15 * near; // leave room for the card on the left
       look.set(mix(0, spot.x + side, near), mix(2.0, spot.y + 0.35, near), mix(-1.2, spot.z - 1.2, near));

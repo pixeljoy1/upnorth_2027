@@ -19,13 +19,13 @@ The four stages and their heights (from the current website; the pass height too
 The script has been tested on made-up ground, not on a real track yet.
 
 ## Long roads and climbs
-The lead journey of each type has a 3D route (Joydeep, 26 December 2026): Chanderkhani, Manali to Leh and Khardung La, Trans Himalayan, Manirang. Later the same day Joydeep asked for it on every climb, with height as the lead idea: contours every 500 m, one bright contour that rises with the climber, and a height scale with each camp at its height.
+The lead journey of each type has a 3D route (Joydeep, 26 December 2026): Chanderkhani, Manali to Leh and Khardung La, Trans Himalayan, Manirang. Later the same day Joydeep asked for it on every climb, with height as the lead idea: contours every 500 m, one bright contour that rises with the climber, and a height scale with each camp at its height. The camera stays low and turns so that the summit is ahead, sinks below the climber near the top, and never dips into a hillside. Ground already climbed is a little lighter, and the land fades out at its edges.
 
 | Journey | The line | How close |
 |---|---|---|
 | Manali to Leh and Khardung La | the mapped road, over Rohtang and not through the tunnel | 470 km to Leh on the map, 478 km on the page. Zing-Zing Bar and Whisky Nalla are camp spots, placed by distance and by the stream |
 | Trans Himalayan | the mapped road by Sangla, Chitkul, Nako, Tabo, Mud, Ki, Kibber, Komic, Kunzum La and Rohtang | day distances agree with the page to within about 15 percent, except the first (154 km against 175 km) |
-| Manirang | **indicative**, drawn as dots | worked out from the shape of the ground between Mane, the lake, Manirang Pass and the summit, following published accounts. Camps are approximate. Replace it when UpNorth has a track from its own climb |
+| Manirang | **indicative**, drawn as dots | worked out from the shape of the ground between Mane, the lake, Manirang Pass and the summit, following published accounts. Camps are approximate. Manirang Pass is marked at its published 5,550 m (5,552 m on the ground data). Replace it when UpNorth has a track from its own climb |
 | Friendship Peak | **indicative**, dots | trail mapped on OpenStreetMap all the way from Dhundi to the top. Camps at the page's heights |
 | Yunam Peak | **indicative**, dots | trail mapped on OpenStreetMap from Bharatpur to the top. Camp 1 and summit camp are approximate |
 | Kanamo Peak | **indicative**, dots | trail mapped on OpenStreetMap from Kibber to the western top, which matches the page's 5,964 m. The eastern top is a little higher on the ground data |
