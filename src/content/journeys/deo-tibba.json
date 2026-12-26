@@ -7,12 +7,12 @@
   "summary": "The great white dome above the Kullu valley.",
   "intro": "It begins on the same trail as our trek to its base, then goes on, over the Duhangan Col, to the top.",
   "facts": {
-    "days": "11-13 days",
+    "days": "14 days",
     "altitude": 6001,
     "grade": "Difficult",
     "gradeLevel": 3,
     "season": {
-      "label": "Jun-Sep",
+      "label": "Jun-Oct",
       "months": [
         false,
         false,
@@ -23,7 +23,7 @@
         true,
         true,
         true,
-        false,
+        true,
         false,
         false
       ]
@@ -33,8 +33,8 @@
   },
   "photo": "trek-deo-tibba",
   "itinerary": {
-    "status": "website",
-    "note": "Taken from the day plan on the current website and shortened. Up North to confirm.",
+    "status": "confirmed",
+    "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
     "dayWord": "Day",
     "days": [
       {

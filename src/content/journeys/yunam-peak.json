@@ -7,8 +7,8 @@
   "summary": "Over 6,000 m on snow and scree, with no technical climbing.",
   "intro": "Base camp is close to the Manali to Leh road. What the climb asks for is fitness and patience with the height.",
   "facts": {
-    "days": "8-9 days",
-    "altitude": 6111,
+    "days": "8 days",
+    "altitude": 6110,
     "grade": "Moderate",
     "gradeLevel": 2,
     "season": {
@@ -33,8 +33,8 @@
   },
   "photo": null,
   "itinerary": {
-    "status": "website",
-    "note": "Taken from the day plan on the current website and shortened. Up North to confirm.",
+    "status": "confirmed",
+    "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
     "dayWord": "Day",
     "days": [
       {
@@ -75,7 +75,7 @@
       },
       {
         "title": "Summit day",
-        "altitude": 6111,
+        "altitude": 6110,
         "effort": null,
         "text": "To the top and back to camp 1."
       },
@@ -109,7 +109,7 @@
       {
         "label": "Summit day",
         "at": 75,
-        "altitude": 6111
+        "altitude": 6110
       },
       {
         "label": "Return to Naggar",

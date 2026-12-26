@@ -7,17 +7,14 @@
   "summary": "Rides from the base camp gate, from an easy 7 km to a long descent from Rohtang.",
   "intro": "Choose one ride or join several together. We set the distance to the group.",
   "facts": {
-    "days": "2-4 days",
+    "days": "1-3 days",
     "altitude": 3978,
     "altitudePrefix": "to ",
-    "grade": "Moderate",
+    "grade": "Easy to moderate",
     "gradeLevel": 2,
     "season": {
-      "label": "Apr-Nov",
+      "label": "All year",
       "months": [
-        false,
-        false,
-        false,
         true,
         true,
         true,
@@ -26,7 +23,10 @@
         true,
         true,
         true,
-        false
+        true,
+        true,
+        true,
+        true
       ]
     },
     "longestDay": "70 km",
@@ -34,8 +34,8 @@
   },
   "photo": "huts-garden",
   "itinerary": {
-    "status": "website",
-    "note": "Ride list from the current website. Up North to confirm.",
+    "status": "confirmed",
+    "note": "Ride list from the current website. Joydeep chose the current website as the source on 26 December 2026.",
     "dayWord": "Ride",
     "days": [
       {

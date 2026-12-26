@@ -32,7 +32,7 @@ Fresh ground, Safety, Knowledge, Relationships, Experience. Exact words are in `
 - Short sentences, then a slightly longer one. Sentence case everywhere. Labels are set in capitals by the style sheet, not typed in capitals.
 - One idea a panel. A headline, up to three sentences, one button.
 - Buttons say what happens: "Walk the route", "See base camp", "Ask about this". Never "Learn more" or "Click here".
-- Metres with a comma and a space: 3,660 m. Money as INR.
+- Metres with a comma and a space: 3,600 m. Money as INR.
 - Avoid: unforgettable, breathtaking, bucket list, nestled, curated, elevate, embark, "not just X but Y", threes for rhythm, exclamation marks, long dashes.
 - Quotes and press words are about Up North in general, not only safety. They must be real.
 

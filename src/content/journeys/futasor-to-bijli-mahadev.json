@@ -7,7 +7,7 @@
   "summary": "Our easiest trek, open all year: forest, small lakes and a hilltop temple.",
   "intro": "A gentle first trek. It ends at Bijli Mahadev, the temple that is said to be struck by lightning and made whole again with butter.",
   "facts": {
-    "days": "4 days",
+    "days": "3 days",
     "altitude": 3000,
     "grade": "Easy",
     "gradeLevel": 1,
@@ -34,8 +34,8 @@
   },
   "photo": "trek-futasor",
   "itinerary": {
-    "status": "website",
-    "note": "Taken from the day plan on the current website and shortened. Up North to confirm.",
+    "status": "confirmed",
+    "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
     "dayWord": "Day",
     "days": [
       {

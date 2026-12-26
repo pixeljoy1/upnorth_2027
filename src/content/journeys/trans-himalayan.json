@@ -7,19 +7,19 @@
   "summary": "Up from the plains, through Kinnaur and Spiti, and home over Kunzum La.",
   "intro": "Old monasteries, some of the highest villages in India, and a road that is an adventure of its own.",
   "facts": {
-    "days": "10-12 days",
-    "altitude": 4551,
+    "days": "9 days",
+    "altitude": 4590,
     "grade": null,
     "gradeLevel": null,
     "season": {
-      "label": "Jul-Sep",
+      "label": "Jun-Sep",
       "months": [
         false,
         false,
         false,
         false,
         false,
-        false,
+        true,
         true,
         true,
         true,
@@ -40,8 +40,8 @@
     "Manali"
   ],
   "itinerary": {
-    "status": "website",
-    "note": "Taken from the 9-day plan on the current website and shortened. The brochure says 10-12 days. Up North to confirm.",
+    "status": "confirmed",
+    "note": "Taken from the 9-day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
     "dayWord": "Day",
     "days": [
       {
@@ -88,7 +88,7 @@
       },
       {
         "title": "Kaza to Manali",
-        "altitude": 4551,
+        "altitude": 4590,
         "effort": "191 km",
         "text": "Over Kunzum La and Rohtang."
       },
@@ -137,7 +137,7 @@
       {
         "label": "Kaza to Manali",
         "at": 85.7,
-        "altitude": 4551
+        "altitude": 4590
       },
       {
         "label": "Leave Manali",

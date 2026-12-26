@@ -7,10 +7,10 @@
   "summary": "A long, high walk to the top, above the village of Kibber.",
   "intro": "Spiti is part of the climb: monasteries, high villages and thin, dry air on the way to base camp.",
   "facts": {
-    "days": "8-10 days",
-    "altitude": 5960,
-    "grade": "Strenuous",
-    "gradeLevel": 4,
+    "days": "10 days",
+    "altitude": 5964,
+    "grade": "Moderate",
+    "gradeLevel": 2,
     "season": {
       "label": "Jul-Sep",
       "months": [
@@ -29,12 +29,12 @@
       ]
     },
     "longestDay": null,
-    "skill": null
+    "skill": "Not technical"
   },
   "photo": null,
   "itinerary": {
-    "status": "website",
-    "note": "The website plan starts with a bus from Delhi. Shortened here from Manali. Up North to confirm.",
+    "status": "confirmed",
+    "note": "The website plan starts with a bus from Delhi. Shortened here from Manali. Joydeep chose the current website as the source on 26 December 2026.",
     "dayWord": "Day",
     "days": [
       {
@@ -63,7 +63,7 @@
       },
       {
         "title": "Summit day",
-        "altitude": 5960,
+        "altitude": 5964,
         "effort": null,
         "text": "To the top and back to base camp."
       },
@@ -108,7 +108,7 @@
       {
         "label": "Summit day",
         "at": 66.7,
-        "altitude": 5960
+        "altitude": 5964
       },
       {
         "label": "Down to Kibber",

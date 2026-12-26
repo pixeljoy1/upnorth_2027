@@ -7,7 +7,7 @@
   "summary": "To the small glacier lake where the river Beas begins.",
   "intro": "A short trek with big mountains on every side. The trail follows the river most of the way, through meadow, birch and rhododendron.",
   "facts": {
-    "days": "4 days",
+    "days": "3 days",
     "altitude": 3660,
     "grade": "Moderate",
     "gradeLevel": 2,
@@ -34,8 +34,8 @@
   },
   "photo": "trek-beas-kund",
   "itinerary": {
-    "status": "website",
-    "note": "Taken from the day plan on the current website and shortened. Up North to confirm.",
+    "status": "confirmed",
+    "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
     "dayWord": "Day",
     "days": [
       {

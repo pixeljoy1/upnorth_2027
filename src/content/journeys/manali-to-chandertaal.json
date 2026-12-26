@@ -33,8 +33,8 @@
   },
   "photo": "trek-chandertaal",
   "itinerary": {
-    "status": "website",
-    "note": "Taken from the current website, where the day numbers skip from 2 to 4. Up North to confirm.",
+    "status": "confirmed",
+    "note": "Taken from the current website, where the day numbers skip from 2 to 4. Joydeep chose the current website as the source on 26 December 2026.",
     "dayWord": "Day",
     "days": [
       {

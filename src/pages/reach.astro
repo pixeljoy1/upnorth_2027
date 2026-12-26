@@ -6,7 +6,7 @@ import Button from '../components/Button.astro';
 import { reach } from '../data/site';
 import { to } from '../lib/paths';
 ---
-<Base title="Reaching us" description="Base camp is at Ghurdaur near Naggar, 30 km from Bhuntar airport and 480 km from Delhi by road." image="huts-garden">
+<Base title="Reaching us" description="Base camp is at Ghurdaur near Naggar, 30 km from Bhuntar airport and 540 km from Delhi by road." image="huts-garden">
   <section class="hero dark" style="background:var(--night);min-height:0;padding-top:calc(var(--head) + var(--nav) + 40px)"><div class="wrap"><h1 class="opener">Reaching us</h1><p class="label" style="margin-top:14px">Not to scale</p></div><Drawing name="reach-map" class="reach-map" alt="Drawn map: base camp at Ghurdaur, between Naggar and the Ganpati Temple, reached from Patlikuhal across the Beas" /></section>
   <section class="section wrap"><ul class="table">{reach.map((r) => <li><h2 class="sub">{r.by}</h2><p>{r.text}</p><p class="title">{r.far}</p></li>)}</ul><div style="margin-top:48px"><Button href="https://www.google.com/maps/search/?api=1&query=Up+North+Ghurdaur+Naggar" text="Open in Google Maps" rel="noopener" target="_blank" /></div></section>
   <section class="split flip"><Photo name="huts-garden" sizes="(min-width:900px) 50vw, 100vw" /><div class="split-text"><h2 class="title">Halfway between Kullu and Manali</h2><p>Up North, Ghurdaur, Naggar, Kullu 175130, Himachal Pradesh. On the left bank of the Beas.</p><Button href={to('/base-camp/')} text="See base camp" /></div></section>

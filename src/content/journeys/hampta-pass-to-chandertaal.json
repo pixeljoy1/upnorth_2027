@@ -7,12 +7,12 @@
   "summary": "Out of the green Kullu valley, over a pass, and into the bare country of Lahaul.",
   "intro": "An old shepherds' route. One side is forest and pasture, the other is rock and river, and it ends at the lake they call the moon lake.",
   "facts": {
-    "days": "6-7 days",
+    "days": "5 days",
     "altitude": 4270,
     "grade": "Moderate",
     "gradeLevel": 2,
     "season": {
-      "label": "Jun-Sep",
+      "label": "Jun-Oct",
       "months": [
         false,
         false,
@@ -23,7 +23,7 @@
         true,
         true,
         true,
-        false,
+        true,
         false,
         false
       ]
@@ -33,8 +33,8 @@
   },
   "photo": "trek-chandertaal",
   "itinerary": {
-    "status": "website",
-    "note": "Taken from the day plan on the current website and shortened. Up North to confirm.",
+    "status": "confirmed",
+    "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
     "dayWord": "Day",
     "days": [
       {

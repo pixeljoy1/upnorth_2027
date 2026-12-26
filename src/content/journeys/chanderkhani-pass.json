@@ -7,12 +7,12 @@
   "summary": "From old Naggar, through pine and oak, to long views of the Dhauladhar and Pir Panjal.",
   "intro": "Every trek we run has a line like this: a village, a forest, a high camp and a pass. This one starts on foot from Naggar, minutes from our own base camp.",
   "facts": {
-    "days": "4-5 days",
-    "altitude": 3660,
+    "days": "4 days",
+    "altitude": 3600,
     "grade": "Moderate",
     "gradeLevel": 2,
     "season": {
-      "label": "Apr-Nov",
+      "label": "Apr-Oct",
       "months": [
         false,
         false,
@@ -24,7 +24,7 @@
         true,
         true,
         true,
-        true,
+        false,
         false
       ],
       "note": "Snow usually lies on the pass until the end of May."
@@ -35,8 +35,8 @@
   "photo": "trek-chanderkhani",
   "terrain": "chanderkhani",
   "itinerary": {
-    "status": "website",
-    "note": "Four days as on the current website, with the brochure's height for the pass. To be confirmed by Up North before launch.",
+    "status": "confirmed",
+    "note": "Four days as on the current website. Joydeep chose the current website as the source on 26 December 2026.",
     "dayWord": "Day",
     "days": [
       {
@@ -53,7 +53,7 @@
       },
       {
         "title": "To the pass and back",
-        "altitude": 3660,
+        "altitude": 3600,
         "effort": "6-7 hours",
         "text": "Gradually uphill, on snow early in the season. The Dhauladhar and Pir Panjal stand in full view from the top. Back to Chaklani by evening."
       },
@@ -87,7 +87,7 @@
       {
         "label": "Chanderkhani Pass",
         "at": 61.4,
-        "altitude": 3660
+        "altitude": 3600
       },
       {
         "label": "Chaklani",

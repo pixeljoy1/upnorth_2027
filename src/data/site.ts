@@ -90,8 +90,8 @@ export const steps = [
 export const groups = ['Schools and colleges', 'Trekking clubs', 'Companies', 'Families and friends', 'Tour agents'];
 
 export const reach = [
-  { by: 'By road', text: 'From Delhi through Chandigarh, Bilaspur, Mandi and Kullu', far: '480 km' },
-  { by: 'By rail', text: 'To Chandigarh or Ambala, then by road', far: '6-7 hours' },
+  { by: 'By road', text: 'From Delhi through Chandigarh, Bilaspur, Mandi and Kullu', far: '540 km' },
+  { by: 'By rail', text: 'To Chandigarh or Ambala, then by road', far: '8-9 hours' },
   { by: 'By air', text: 'To Bhuntar airport, then about 45 minutes by road', far: '30 km' },
 ];
 

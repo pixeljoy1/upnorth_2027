@@ -5,7 +5,7 @@ On the Chanderkhani page the visitor walks the route by scrolling. Pale contour 
 It is in `src/scripts/route3d.ts`, loads only when near, and falls back to the flat drawing if the device has no WebGL or the visitor prefers less motion.
 
 ## What is real today
-The four stages and their heights (from the current website; the pass height is the brochure's). The shape of the land is **drawn**: it was made by formula for the brochure. The page says "Schematic drawing. Not for navigation." Keep that line for as long as `status` is `schematic`.
+The four stages and their heights (from the current website; the pass height too). The shape of the land is **drawn**: it was made by formula for the brochure. The page says "Schematic drawing. Not for navigation." Keep that line for as long as `status` is `schematic`.
 
 ## Making it real
 1. Get a GPS track as `.gpx`. Best source: an Up North guide records the walk. Tracks on public sites belong to whoever made them; use one only with permission.

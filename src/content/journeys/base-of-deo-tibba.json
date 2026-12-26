@@ -7,7 +7,7 @@
   "summary": "Waterfalls, high cliffs and a glacier lake under a 6,001 m peak.",
   "intro": "From Jagatsukh, near Manali, the trail climbs through alpine flowers to a small Chandertaal lake at the foot of Deo Tibba. It is a different lake from the larger one near Spiti.",
   "facts": {
-    "days": "6 days",
+    "days": "5 days",
     "altitude": 4480,
     "grade": "Moderate",
     "gradeLevel": 2,
@@ -34,8 +34,8 @@
   },
   "photo": "trek-deo-tibba",
   "itinerary": {
-    "status": "website",
-    "note": "Taken from the day plan on the current website and shortened. Up North to confirm.",
+    "status": "confirmed",
+    "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
     "dayWord": "Day",
     "days": [
       {
