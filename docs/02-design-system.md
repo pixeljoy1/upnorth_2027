@@ -68,4 +68,4 @@ Left aligned. Only the home opener is centred. The font files here are cut down 
 | Beliefs, Quotes, Recognised, Footer, Drawing, Ring, Ridge, Seal, Pending | as named |
 
 ## Logo
-Blue and black on paper (the footer), white on photographs, ink and the header. Clear space on every side: the height of the U. Nothing touches it. The files are PNG; ask for a vector before using it larger than 420 px wide.
+White on photographs, ink, the header and the footer. Blue and black on paper only. Clear space on every side: the height of the U. Nothing touches it. The files are PNG; ask for a vector before using it larger than 420 px wide.

@@ -1,7 +1,7 @@
 ---
 /** The brochure's ridge line. `cut` lets paper rise over the photograph above it; `line` sits on paper. The orange dot walks along it as you scroll. */
-interface Props { mode?: 'cut' | 'line'; seed?: number; fill?: string }
-const { mode = 'cut', seed = 1, fill = 'var(--paper)' } = Astro.props;
+interface Props { mode?: 'cut' | 'line'; seed?: number; fill?: string; stroke?: string }
+const { mode = 'cut', seed = 1, fill = 'var(--paper)', stroke = 'var(--ink)' } = Astro.props;
 let s = seed * 7919;
 const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
 let y = 30;
@@ -11,6 +11,6 @@ const line = `M${pts.join('L')}`;
 ---
 <svg class={mode === 'cut' ? 'ridge' : 'ridge-line'} viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" data-ridge>
   {mode === 'cut' && <path d={`${line}V64H0Z`} fill={fill} />}
-  <path class="ln" d={line} fill="none" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke" />
+  <path class="ln" d={line} fill="none" stroke={stroke} stroke-width="1" vector-effect="non-scaling-stroke" />
   <path class="dot-path" d="M0 0h0" stroke="var(--orange)" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke" />
 </svg>

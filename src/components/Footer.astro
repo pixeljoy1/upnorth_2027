@@ -5,6 +5,10 @@ import Ridge from './Ridge.astro';
 import Recognised from './Recognised.astro';
 import { activities, camps, site } from '../data/site';
 import { to } from '../lib/paths';
+const lists: { title: string; links: [string, string][] }[] = [
+  { title: 'Journeys', links: [...Object.values(activities).map((a): [string, string] => [a.nav, `/${a.slug}/`]), [camps.title, `/${camps.slug}/`]] },
+  { title: 'Up North', links: [['Who we are', '/about/'], ['Meet the team', '/about/#team'], ['Safety', '/safety/'], ['Base camp', '/base-camp/'], ['Reaching us', '/reach/']] },
+];
 ---
 <footer>
   <div class="foot-quote over">
@@ -12,15 +16,22 @@ import { to } from '../lib/paths';
     <p class="quote" data-in>“…going to the mountains is going home…”</p>
     <p class="label" style="color:#fff">John Muir<br />Our National Parks, 1901</p>
     <div><Button href={to('/plan/')} look="white" text="Plan with us" /></div>
-    <Ridge seed={28} />
+    <Ridge seed={28} fill="var(--ink)" stroke="rgb(255 255 255 / 0.5)" />
   </div>
   <div class="foot">
-    <div class="foot-links">
-      <div><img class="logo" src={to('/logos/up-north.png')} alt="Up North, The Himalayan Experience" width="852" height="314" loading="lazy" /><address style="font-style:normal;margin-top:20px">{site.address.map((l) => <>{l}<br /></>)}</address></div>
-      <div><p class="label">Go</p><ul>{Object.values(activities).map((a) => <li><a class="link" href={to(`/${a.slug}/`)}>{a.nav}</a></li>)}<li><a href={to('/camps/')}>{camps.title}</a></li></ul></div>
-      <div><p class="label">Know</p><ul><li><a href={to('/about/')}>Who we are</a></li><li><a href={to('/about/#team')}>Meet the team</a></li><li><a href={to('/safety/')}>Safety</a></li><li><a href={to('/base-camp/')}>Base camp</a></li><li><a href={to('/reach/')}>Reaching us</a></li><li><a href={to('/terms/')}>Terms and policies</a></li><li><a href={to(site.brochure.file)} download={site.brochure.saveAs}>Brochure, PDF, {site.brochure.size}</a></li></ul></div>
-      <div><p class="label">Talk</p><ul>{site.phones.map((p) => <li><a href={`tel:${p.replaceAll(' ', '')}`}>{p}</a></li>)}<li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a></li></ul></div>
+    <div class="cols foot-main">
+      <div class="c6 foot-talk">
+        <h2 class="title">Talk to us</h2>
+        <ul class="sub">{site.phones.map((p) => <li><a href={`tel:${p.replaceAll(' ', '')}`}>{p}</a></li>)}<li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a></li></ul>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        {lists.map((l) => <div><h3 class="item">{l.title}</h3><ul>{l.links.map(([text, path]) => <li><a href={to(path)}>{text}</a></li>)}</ul></div>)}
+      </nav>
     </div>
-    <Recognised />
+    <div class="cols foot-place">
+      <div class="c6 foot-home"><img class="logo" src={to('/logos/up-north-white.png')} alt="Up North, The Himalayan Experience" width="852" height="314" loading="lazy" /><address>{site.address.slice(1).map((l) => <span>{l}</span>)}</address></div>
+      <Recognised />
+    </div>
+    <div class="foot-end"><p>© {new Date().getFullYear()} Up North</p><ul><li><a href={to('/terms/')}>Terms and policies</a></li><li><a href={to(site.brochure.file)} download={site.brochure.saveAs}>Brochure, PDF, {site.brochure.size}</a></li></ul></div>
   </div>
 </footer>
