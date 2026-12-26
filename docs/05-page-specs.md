@@ -1,0 +1,61 @@
+# Page specs
+
+Every segment in order, with the brochure page it carries (images in `reference/brochure/pages/`). Every page has the header, a full-height opener with a ridge line (Terms excepted), and the footer: Muir quote on the glacier camp photograph, address, links, recognitions.
+
+## Home
+| Segment | Behaviour | Brochure |
+|---|---|---|
+| Opener: snow camp, compass ring with the logo and six linked icons, "27 years outdoors, together." | ring draws in and turns with the scroll; names appear on hover | 1 |
+| Namaste | heading left, three short paragraphs right | 4 |
+| Five ways to go | sideways run: foot, wheels and jeep stacked, peaks, camps | 3 |
+| Chanderkhani Pass | night panel, route drawing wipes up | 15 |
+| Chapters: Base camp, Safety, Schools and colleges | pinned, photographs wipe | 9, 7, 24 |
+| Five things we hold to | rows with seals | 5 |
+| Your group, your programme | half photograph, half text | 26 |
+| In other people's words | real quotes only; hidden at launch if none has permission | 6 |
+
+## Lists: treks, cycling, climbing, jeep
+Opener ("On foot", "On wheels", "On peaks", "By jeep"), one lead sentence, the list, then "Your group, your programme".
+- Treks, cycling, jeep: photo cards with place, name, line and four facts. Cards line up row by row. Treks also have the filter bar. Brochure 14, 17, 18, 23.
+- Climbing: rows, highest first, each with its peak glyph. No photo cards. Brochure 20, 22.
+
+## Journey page (20)
+| Segment | Notes |
+|---|---|
+| Opener | place, name, one line. Uses the section photo until this journey has its own large one |
+| Three promises | one group, one team, safety link |
+| Introduction and details | lead text and photo left; grade, months, facts and three accordions right |
+| 3D route | Chanderkhani now, others when their data is ready |
+| Day by day | height profile, then days with hours and height. "To be confirmed" label in preview |
+| Fact icons | big journeys only: Chanderkhani, Manali to Leh, Friendship Peak |
+| Pinned bar | four facts and "Ask about this"; days only on phones |
+| Next | three from the same list |
+
+Big journeys: Chanderkhani (15, 16), Manali to Leh and Khardung La (19, dark, passes named on the profile), Friendship Peak (21, own drawing, on paper). Kullu Valley day rides lists six rides instead of days. Jeep journeys also show their stages as a line of stops (23).
+
+To make a journey page richer, in this order: its own large photographs (one opener, three to five along the way), a real 3D route, a note from a guide who walks it, what the ground is like underfoot, water and signal, how to stop early. All from Up North, none guessed.
+
+## Base camp
+Opener at dusk (9). Ready the day you arrive, with three large numbers and the lawn (9, 11). Everything runs from one base: hub and ten facilities, on stone (10). The court full of people, and the climbing wall. Chapters: huts, inside, tents (11, 12). Where you sleep: table with bed icons (12). Treetops: one line, one link (12). A good day before the trail: six places nearby with distances (13). Buttons: ask about a stay, and Reaching us.
+This page must be the strongest on the site after Home. It is what convinces the person who signs.
+
+## Safety
+Opener: climbing wall on one half, ring and "Safety first" on the other (7). "Safety decides everything else", four known facts, four panels to come (8). First, the easy height. Ask us anything, with a button.
+
+## Adventure camps
+Forest opener (24). For schools and colleges, four activities (24, 25). Two photographs. What a head of school asks: three questions, short answers, links (25).
+
+## Who we are
+Welcome (4), a ground team, Shackleton quote on a full photograph (2), five things (5), fresh ground, quotes (6).
+
+## Plan with us
+Opener (26), four steps, then the form on stone with phone and email beside it (26).
+
+## Reaching us
+Map on night (27), by road, rail and air, link to Google Maps, address.
+
+## Terms
+Plain page: booking, cancelling, base camp rules, trail, your details. Shortened from the current site; needs a yes from Up North.
+
+## Not found
+"Off the path." One button back.

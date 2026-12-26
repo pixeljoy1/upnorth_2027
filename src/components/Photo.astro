@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+interface Props { name: string; sizes?: string; eager?: boolean; class?: string; drift?: boolean; decorative?: boolean; ratio?: string }
+const { name, sizes = '100vw', eager = false, class: cls, drift = false, decorative = false, ratio } = Astro.props;
+const { src, alt, focus } = photo(name);
+// A photo that fills a tall screen is cropped at the sides, so it must be fetched wider than the screen.
+const fit = cls?.includes('fill') && sizes === '100vw' ? `max(100vw, ${Math.round((src.width / src.height) * 100)}svh)` : sizes;
+const widths = [480, 800, 1200, 1700, 2400].filter((w) => w < src.width).concat(src.width);
+---
+<div class:list={['ph', cls]} style={`--focus:${focus};${ratio ? `aspect-ratio:${ratio}` : ''}`} data-drift={drift || undefined}>
+  <Image src={src} alt={decorative ? '' : alt} widths={widths} sizes={fit} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} quality={78} />
+</div>

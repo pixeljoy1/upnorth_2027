@@ -1,0 +1,216 @@
+{
+  "name": "Manali to Leh and Khardung La",
+  "shortName": "Manali to Leh",
+  "activity": "cycling",
+  "order": 1,
+  "feature": true,
+  "region": "Lahaul and Ladakh",
+  "summary": "Five high passes. Nine riding days to Leh, then Khardung La.",
+  "intro": "From the green Kullu valley to the high desert of Ladakh, 478 km to Leh and then one last climb. A backup vehicle follows the ride all the way.",
+  "facts": {
+    "days": "10-12 days",
+    "altitude": 5359,
+    "grade": "Difficult",
+    "gradeLevel": 3,
+    "season": {
+      "label": "Jun-Sep",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "longestDay": "7-8 hours",
+    "skill": null
+  },
+  "photo": "cycling",
+  "itinerary": {
+    "status": "website",
+    "note": "Taken from the 13-day plan on the current website and shortened. The brochure says 10-12 days. Up North to confirm.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Arrive in Naggar",
+        "altitude": 1650,
+        "effort": null,
+        "text": "Settle in at base camp."
+      },
+      {
+        "title": "Easy day around Naggar",
+        "altitude": 2050,
+        "effort": "12-15 km",
+        "text": "A short ride to the castle, the Roerich gallery and Nashala, to get used to the height."
+      },
+      {
+        "title": "Manali to Marhi",
+        "altitude": 3360,
+        "effort": "36 km, 5-6 hours",
+        "text": "Along the Beas, then 20 km of climbing from Palchan."
+      },
+      {
+        "title": "Over Rohtang to Sissu",
+        "altitude": 3979,
+        "effort": "48 km, 4-5 hours",
+        "text": "12 km up to Rohtang, then down to the Chandra river and on to camp at Sissu (3,160 m)."
+      },
+      {
+        "title": "Sissu to Jispa",
+        "altitude": 3200,
+        "effort": "52 km, 6-7 hours",
+        "text": "Past the meeting of the Chandra and Bhaga at Tandi, and through Keylong."
+      },
+      {
+        "title": "Jispa to Zing-Zing Bar",
+        "altitude": 4080,
+        "effort": "31 km, 4-5 hours",
+        "text": "The land turns dry and the road rough."
+      },
+      {
+        "title": "Over Baralacha La to Sarchu",
+        "altitude": 4820,
+        "effort": "52 km, 6-7 hours",
+        "text": "Loops up to the pass, past Suraj Tal lake, then down to camp at Sarchu (4,255 m)."
+      },
+      {
+        "title": "Sarchu to Whisky Nalla",
+        "altitude": 4785,
+        "effort": "48 km, 5-6 hours",
+        "text": "The Gata Loops and Nakee La. One of the hardest days."
+      },
+      {
+        "title": "Over Lachung La to Tso Kar",
+        "altitude": 5050,
+        "effort": "75 km, 7-8 hours",
+        "text": "A long way down to Pang, then the high, empty More plains. Camp at 4,515 m."
+      },
+      {
+        "title": "Over Taglang La to Rumtse",
+        "altitude": 5350,
+        "effort": "66 km, 7-8 hours",
+        "text": "The last pass before Leh, with the Karakoram in the distance, and a great descent to 3,940 m."
+      },
+      {
+        "title": "Rumtse to Leh",
+        "altitude": 3500,
+        "effort": "70 km, 4-5 hours",
+        "text": "Beside the Indus, past Thiksey and Shey, into Leh."
+      },
+      {
+        "title": "Khardung La and back",
+        "altitude": 5359,
+        "effort": "80 km, 6-7 hours",
+        "text": "40 km up to the highest point of the trip, then back to Leh."
+      },
+      {
+        "title": "Leave Leh",
+        "altitude": 3500,
+        "effort": null,
+        "text": "The programme ends."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "km",
+    "exact": true,
+    "points": [
+      {
+        "label": "Manali",
+        "at": 0,
+        "altitude": 2050
+      },
+      {
+        "label": "Marhi",
+        "at": 36,
+        "altitude": 3360
+      },
+      {
+        "label": "Rohtang",
+        "at": 62,
+        "altitude": 3979,
+        "pass": true
+      },
+      {
+        "label": "Sissu",
+        "at": 84,
+        "altitude": 3160
+      },
+      {
+        "label": "Jispa",
+        "at": 136,
+        "altitude": 3200
+      },
+      {
+        "label": "Zing-Zing Bar",
+        "at": 167,
+        "altitude": 4080
+      },
+      {
+        "label": "Baralacha La",
+        "at": 188,
+        "altitude": 4820,
+        "pass": true
+      },
+      {
+        "label": "Sarchu",
+        "at": 219,
+        "altitude": 4255
+      },
+      {
+        "label": "Whisky Nalla",
+        "at": 267,
+        "altitude": 4785
+      },
+      {
+        "label": "Lachung La",
+        "at": 288,
+        "altitude": 5050,
+        "pass": true
+      },
+      {
+        "label": "Tso Kar",
+        "at": 342,
+        "altitude": 4515
+      },
+      {
+        "label": "Taglang La",
+        "at": 372,
+        "altitude": 5350,
+        "pass": true
+      },
+      {
+        "label": "Rumtse",
+        "at": 408,
+        "altitude": 3940
+      },
+      {
+        "label": "Leh",
+        "at": 478,
+        "altitude": 3500
+      },
+      {
+        "label": "Khardung La",
+        "at": 518,
+        "altitude": 5359,
+        "pass": true
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "13 days",
+    "altitude": 5602,
+    "season": "June to September",
+    "grade": "Moderate to difficult"
+  },
+  "oldAddresses": [
+    "/package/manali-leh-khardungla-cycle-tour/"
+  ]
+}

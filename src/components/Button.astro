@@ -1,0 +1,8 @@
+---
+import Arrow from './Arrow.astro';
+import Roll from './Roll.astro';
+interface Props { href?: string; text: string; look?: 'line' | 'ink' | 'white' | 'ghost'; as?: 'a' | 'button' | 'span'; [key: string]: unknown }
+const { href, text, look = 'line', as = 'a', ...rest } = Astro.props;
+const Tag = as;
+---
+<Tag class:list={['btn', look !== 'line' && `btn-${look}`]} href={href} {...rest}><span><Roll text={text} /></span><span class="arrow"><Arrow /><Arrow /></span></Tag>

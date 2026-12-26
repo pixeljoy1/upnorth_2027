@@ -1,0 +1,12 @@
+---
+import { isLive, quotes } from '../data/site';
+const show = quotes.filter((q) => q.permission || !isLive);
+---
+{(show.length > 0 || !isLive) && (
+<section class="section wrap">
+  <h2 class="title" data-in style="margin-bottom:48px">In other people's words</h2>
+  <div class="quotes">
+    {show.map((q, i) => <blockquote data-in style={`--d-in:${i}`}><p>“{q.text}”</p><footer class="label">{q.who}{!q.permission && <><br />Permission to be confirmed</>}</footer></blockquote>)}
+    {!isLive && <div class="come" style="align-items:flex-end"><div><p class="sub">“A school principal, in up to 15 words.”</p><p class="label" style="margin-top:48px">Quote to come</p></div></div>}
+  </div>
+</section>)}

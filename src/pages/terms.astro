@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { isLive } from '../data/site';
+---
+<Base plain title="Terms and policies" description="Booking, cancellation and house rules.">
+  <div class="wrap section" style="padding-top:calc(var(--head) + var(--nav) + 72px)">
+    <h1 class="title">Terms and policies</h1>
+    {!isLive && <p class="confirm" style="margin-top:24px">Shortened from the current website. Up North to confirm.</p>}
+    <div class="stack measure" style="margin-top:48px">
+      <h2 class="sub">Booking</h2><p>A booking is confirmed once we receive half of the cost of the stay in advance. Please check with us that your dates are free before you pay.</p>
+      <h2 class="sub">Cancelling</h2><p>Please cancel in writing, by email. 30 days or more before arrival, we return 80% of the advance. From 15 to 29 days before, we return half. Less than 15 days before, there is no refund.</p>
+      <h2 class="sub">At base camp</h2><p>Check in from 1:00 pm and check out by 11:00 am. Every guest needs a photo identity card. Meals are served in the dining area and gazebo. Smoking is allowed only in marked places outdoors. Pets are not allowed. Bonfires are in the garden only, for a charge.</p>
+      <h2 class="sub">On the trail</h2><p>We may change a programme because of weather, snow or road conditions. We strongly recommend insurance. Evacuation and hospital costs are not included.</p>
+      <h2 class="sub">Your details</h2><p>This website does not store what you type. The enquiry form writes a WhatsApp message or an email, and nothing reaches us until you send it.</p>
+    </div>
+  </div>
+</Base>

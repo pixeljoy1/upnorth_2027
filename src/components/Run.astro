@@ -1,0 +1,26 @@
+---
+import Photo from './Photo.astro';
+import Button from './Button.astro';
+import { activities, camps } from '../data/site';
+import { to } from '../lib/paths';
+/** Five ways to go, moving sideways as the page scrolls down. */
+const a = activities;
+const one = [{ ...a.treks, href: '/treks/', p: 'range-wide' }], pair1 = [{ ...a.cycling, href: '/cycling/', p: 'cycling' }, { ...a.jeep, href: '/jeep/', p: 'road' }], big = [{ ...a.climbing, href: '/climbing/', p: 'climbers-snow' }], last = [{ ...camps, count: 'Schools and colleges', href: '/camps/', p: 'forest-walk' }];
+const groups = [one, pair1, big, last];
+const btn: Record<string, string> = { '/treks/': 'See the treks', '/cycling/': 'See the rides', '/jeep/': 'See the journeys', '/climbing/': 'See the climbs', '/camps/': 'See the camps' };
+---
+<section class="run dark" data-run aria-label="Ways to go">
+  <div class="run-pin">
+    <div class="run-track">
+      {groups.map((g) => {
+        const panels = g.map((x) => (
+          <a class="run-panel zoom rolls" href={to(x.href)}>
+            <Photo name={x.p} class="fill shade" sizes="(min-width:900px) 62vw, 84vw" decorative />
+            <div class="run-body reveal-body"><p class="label" style="color:#fff">{x.count}</p><h3 class="title" style="margin-block:10px 8px">{x.title}</h3><p style="max-width:36ch">{x.line}</p><Button as="span" look="white" text={btn[x.href]} /></div>
+          </a>));
+        return g.length > 1 ? <div class="run-pair">{panels}</div> : panels;
+      })}
+    </div>
+    <div class="run-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>

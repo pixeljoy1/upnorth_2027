@@ -1,0 +1,179 @@
+{
+  "name": "Manirang",
+  "activity": "climbing",
+  "order": 2,
+  "feature": false,
+  "region": "Lahaul and Spiti",
+  "summary": "Our highest climb.",
+  "intro": "A full expedition from the village of Mane in Spiti, with load ferries and two camps above base before the summit.",
+  "facts": {
+    "days": "16-18 days",
+    "altitude": 6593,
+    "grade": "Strenuous",
+    "gradeLevel": 4,
+    "season": {
+      "label": "Jul-Sep",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "longestDay": null,
+    "skill": null
+  },
+  "photo": null,
+  "itinerary": {
+    "status": "website",
+    "note": "Taken from the day plan on the current website and shortened. Up North to confirm.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Naggar",
+        "altitude": 1650,
+        "effort": null,
+        "text": "Arrive, prepare and get used to the height."
+      },
+      {
+        "title": "Naggar to Kaza",
+        "altitude": null,
+        "effort": null,
+        "text": "By vehicle."
+      },
+      {
+        "title": "Kaza to Mane village",
+        "altitude": null,
+        "effort": null,
+        "text": "By vehicle."
+      },
+      {
+        "title": "To transit camp",
+        "altitude": null,
+        "effort": null,
+        "text": "On foot."
+      },
+      {
+        "title": "To base camp",
+        "altitude": null,
+        "effort": null,
+        "text": "On foot."
+      },
+      {
+        "title": "Rest at base camp",
+        "altitude": null,
+        "effort": null,
+        "text": "Rest and acclimatise."
+      },
+      {
+        "title": "Carry to camp 1",
+        "altitude": null,
+        "effort": null,
+        "text": "Load ferry."
+      },
+      {
+        "title": "Carry to camp 1",
+        "altitude": null,
+        "effort": null,
+        "text": "Second load ferry."
+      },
+      {
+        "title": "Move to camp 1",
+        "altitude": null,
+        "effort": null,
+        "text": "Climb."
+      },
+      {
+        "title": "Carry to camp 2",
+        "altitude": null,
+        "effort": null,
+        "text": "Load ferry."
+      },
+      {
+        "title": "Move to camp 2",
+        "altitude": null,
+        "effort": null,
+        "text": "Climb."
+      },
+      {
+        "title": "To summit camp",
+        "altitude": null,
+        "effort": null,
+        "text": "Climb."
+      },
+      {
+        "title": "Summit attempt",
+        "altitude": 6593,
+        "effort": null,
+        "text": "First summit day."
+      },
+      {
+        "title": "Summit attempt",
+        "altitude": 6593,
+        "effort": null,
+        "text": "Spare summit day."
+      },
+      {
+        "title": "Down to base camp",
+        "altitude": null,
+        "effort": null,
+        "text": "Descend."
+      },
+      {
+        "title": "To Mane village",
+        "altitude": null,
+        "effort": null,
+        "text": "On foot."
+      },
+      {
+        "title": "To Naggar",
+        "altitude": 1650,
+        "effort": null,
+        "text": "By vehicle."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": [
+      {
+        "label": "Naggar",
+        "at": 0,
+        "altitude": 1650
+      },
+      {
+        "label": "Summit attempt",
+        "at": 33.3,
+        "altitude": 6593
+      },
+      {
+        "label": "Summit attempt",
+        "at": 66.7,
+        "altitude": 6593
+      },
+      {
+        "label": "To Naggar",
+        "at": 100,
+        "altitude": 1650
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "17 days",
+    "altitude": 6593,
+    "season": "July to September",
+    "grade": "Strenuous to difficult"
+  },
+  "oldAddresses": [
+    "/package/manirang/"
+  ]
+}

@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+import Button from './Button.astro';
+import { to, metres } from '../lib/paths';
+interface Props { journey: CollectionEntry<'journeys'>; h?: 'h2' | 'h3' }
+const { journey: j, h: H = 'h2' } = Astro.props;
+const f = j.data.facts;
+const mask = f.season.months.map((m) => (m ? 1 : 0)).join('');
+---
+<a class="card zoom rolls" href={to(`/${j.data.activity}/${j.id}/`)} data-card data-grade={f.gradeLevel ?? 0} data-season={mask} data-days={parseInt(f.days)} data-altitude={f.altitude}>
+  <div class="card-top">
+    <Photo name={j.data.photo ?? 'range-wide'} sizes="(min-width:1100px) 31vw, (min-width:640px) 48vw, 100vw" />
+    <div class="card-peek" aria-hidden="true"><Button as="span" look="white" text="More information" /></div>
+  </div>
+  <div class="card-body">
+    <p class="label">{j.data.region}</p>
+    <H class="item">{j.data.name}</H>
+    <p>{j.data.summary}</p>
+    <dl class="specs">
+      <div><dt>Days</dt><dd>{f.days.replace(' days', '')}</dd></div>
+      <div><dt>Highest point</dt><dd class="m">{f.altitudePrefix}{metres(f.altitude)}</dd></div>
+      {f.grade && <div><dt>Grade</dt><dd>{f.grade}</dd></div>}
+      <div><dt>Season</dt><dd>{f.season.label}</dd></div>
+    </dl>
+  </div>
+</a>

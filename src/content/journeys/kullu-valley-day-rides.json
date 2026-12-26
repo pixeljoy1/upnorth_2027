@@ -1,0 +1,93 @@
+{
+  "name": "Kullu Valley day rides",
+  "activity": "cycling",
+  "order": 2,
+  "feature": false,
+  "region": "Kullu valley",
+  "summary": "Rides from the base camp gate, from an easy 7 km to a long descent from Rohtang.",
+  "intro": "Choose one ride or join several together. We set the distance to the group.",
+  "facts": {
+    "days": "2-4 days",
+    "altitude": 3978,
+    "altitudePrefix": "to ",
+    "grade": "Moderate",
+    "gradeLevel": 2,
+    "season": {
+      "label": "Apr-Nov",
+      "months": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "longestDay": "70 km",
+    "skill": null
+  },
+  "photo": "huts-garden",
+  "itinerary": {
+    "status": "website",
+    "note": "Ride list from the current website. Up North to confirm.",
+    "dayWord": "Ride",
+    "days": [
+      {
+        "title": "Naggar heritage village",
+        "altitude": null,
+        "effort": "7-10 km",
+        "text": "Around the old village."
+      },
+      {
+        "title": "Naggar, Jana and back",
+        "altitude": null,
+        "effort": "28 km",
+        "text": "Up through the forest to Jana."
+      },
+      {
+        "title": "Naggar, Kais Gompa, Kullu and back",
+        "altitude": null,
+        "effort": "40 km",
+        "text": "Down the left bank to the monastery and Kullu."
+      },
+      {
+        "title": "Naggar, Manali and back",
+        "altitude": null,
+        "effort": "40 km",
+        "text": "Up the valley and home."
+      },
+      {
+        "title": "Rohtang downhill",
+        "altitude": 3978,
+        "effort": "70 km",
+        "text": "A drive up, then the long ride down."
+      },
+      {
+        "title": "Naggar to Bijli Mahadev and back",
+        "altitude": null,
+        "effort": "70-75 km, 3 days",
+        "text": "A three-day ride to the hilltop temple."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": []
+  },
+  "currentWebsite": {
+    "days": "1-3 days",
+    "altitude": 3978,
+    "season": "January to December",
+    "grade": "Easy to moderate"
+  },
+  "oldAddresses": [
+    "/package/day-rides-in-kullu-valley/"
+  ]
+}

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Ridge from '../components/Ridge.astro';
+import Button from '../components/Button.astro';
+import { getCollection } from 'astro:content';
+import { activities, groups, site, steps } from '../data/site';
+const all = (await getCollection('journeys')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Plan with us" description="Tell us who is coming, how long you have and what you want from it. Every trip is built for one group." image="team-high-camp">
+  <section class="hero hero-page hero-low"><Photo name="team-high-camp" class="fill shade" eager drift decorative /><h1 class="opener" style="max-width:12ch">Your group, your programme</h1><Ridge seed={26} /></section>
+  <section class="section wrap"><p class="sub measure" data-in>We do not sell seats on open batches. Every trip is built for one group, with no strangers added to it.</p>
+    <ol class="grid2 grid4" style="margin-top:64px">{steps.map((s, i) => <li data-in style={`--d-in:${i}`}><Icon name={s.icon} size="64px" /><h2 class="item" style="margin-block:16px 6px">{s.title}</h2><p>{s.text}</p></li>)}</ol></section>
+  <section class="section stone" id="ask"><div class="wrap cols"><div class="c4 stack"><h2 class="title">Tell us who is coming</h2><p>This writes a message for you. You can read it before you send it.</p><ul class="stack">{site.phones.map((p) => <li><a href={`tel:${p.replaceAll(' ', '')}`}>{p}</a></li>)}<li><a href={`mailto:${site.email}`}>{site.email}</a></li></ul></div>
+    <form class="form from7" data-enquiry data-whatsapp={site.whatsapp} data-email={site.email}>
+      <div class="field"><label for="f-kind">What kind of group?</label><select id="f-kind" name="kind">{groups.map((g) => <option>{g}</option>)}</select></div>
+      <div class="field"><label for="f-people">How many people?</label><input id="f-people" name="people" type="number" min="1" inputmode="numeric" required /></div>
+      <div class="field"><label for="f-journey">What are you thinking of?</label><select id="f-journey" name="journey"><option value="">Not sure yet</option><option value="camp">Adventure camp</option><option value="stay">A stay at base camp</option>{(Object.keys(activities) as (keyof typeof activities)[]).map((k) => <optgroup label={activities[k].nav}>{all.filter((j) => j.data.activity === k).map((j) => <option value={j.id}>{j.data.name}</option>)}</optgroup>)}</select></div>
+      <div class="field"><label for="f-when">When?</label><input id="f-when" name="when" placeholder="May 2027, about five days" /></div>
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+      <div class="field"><label for="f-org">School, club or company</label><input id="f-org" name="org" autocomplete="organization" /></div>
+      <div class="field full"><label for="f-note">What do you want from it?</label><textarea id="f-note" name="note"></textarea></div>
+      <div class="full form-send"><Button as="button" type="submit" name="by" value="whatsapp" look="ink" text="Open in WhatsApp" /><Button as="button" type="submit" name="by" value="email" text="Open as an email" /></div>
+    </form></div></section>
+</Base>

@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { activities as a, camps } from '../data/site';
+import { to } from '../lib/paths';
+/** Five ways to go, all from one fire. Brochure page 10. */
+const n = [{ ...a.treks, href: '/treks/' }, { ...a.cycling, href: '/cycling/' }, { ...camps, count: 'Camps', href: '/camps/' }, { ...a.jeep, href: '/jeep/' }, { ...a.climbing, href: '/climbing/' }]
+  .map((x, i) => { const t = (i * 72 * Math.PI) / 180; return { ...x, x: 62 + 46 * Math.sin(t), y: 40 - 32 * Math.cos(t) }; });
+---
+<div class="hub">
+  <svg viewBox="-10 -8 144 94" fill="none" aria-hidden="true"><ellipse cx="62" cy="40" rx="46" ry="32" stroke="var(--rule)" stroke-width=".25" stroke-dasharray=".8 .9" />{n.map((p) => <path d={`M62 40L${p.x.toFixed(1)} ${p.y.toFixed(1)}`} stroke="var(--orange)" stroke-width=".3" />)}</svg>
+  <span class="hub-mid"><Icon name="campfire" size="58%" /></span>
+  {n.map((p) => <a href={to(p.href)} style={`left:${((p.x + 10) / 1.44).toFixed(2)}%;top:${((p.y + 8) / 0.94).toFixed(2)}%`}><span class="hub-dot"><Icon name={p.icon} size="58%" /></span><span class="hub-name">{p.count}</span></a>)}
+</div>

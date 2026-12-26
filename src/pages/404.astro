@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Button from '../components/Button.astro';
+import Ridge from '../components/Ridge.astro';
+import { to } from '../lib/paths';
+---
+<Base title="Off the path" description="This page does not exist."><section class="hero hero-page sky"><Photo name="range-wide" class="fill shade" eager decorative /><h1 class="opener">Off the path</h1><p class="sub">There is no page here.</p><div><Button href={to('/')} look="white" text="Back to the start" /></div><Ridge seed={5} /></section></Base>

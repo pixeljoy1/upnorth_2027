@@ -1,0 +1,198 @@
+/** All page behaviour. Each part looks for its own markup and does nothing without it. Rules: docs/03-interaction-and-motion.md. */
+const $$ = <T extends Element = HTMLElement>(q: string, root: ParentNode = document) => [...root.querySelectorAll<T & HTMLElement>(q)];
+const $ = <T extends Element = HTMLElement>(q: string, root: ParentNode = document) => root.querySelector<T & HTMLElement>(q);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide = matchMedia('(min-width: 900px)');
+const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+
+/* one scroll loop for everything that follows the page */
+const followers: (() => void)[] = [];
+let queued = false;
+const tick = () => { queued = false; followers.forEach((f) => f()); };
+const ask = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
+addEventListener('scroll', ask, { passive: true });
+addEventListener('resize', ask);
+
+/* ---- header ---- */
+const head = $('[data-head]')!;
+const hero = $('.hero, .route3d');
+followers.push(() => {
+  const h = head.offsetHeight;
+  head.classList.toggle('solid', !hero || hero.getBoundingClientRect().bottom < h + 40);
+  head.classList.toggle('small', scrollY > 160);
+});
+
+const dim = $('[data-dim]')!;
+const tops = $$<HTMLButtonElement>('[data-mega]');
+let closing = 0;
+function showMenu(id: string | null) {
+  clearTimeout(closing);
+  tops.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.mega === id)));
+  $$('[data-mega-panel]').forEach((p) => p.classList.toggle('show', p.dataset.megaPanel === id));
+  head.classList.toggle('open', !!id);
+  dim.classList.toggle('show', !!id);
+}
+const later = () => { clearTimeout(closing); closing = window.setTimeout(() => showMenu(null), 180); };
+tops.forEach((b) => {
+  b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showMenu(b.dataset.mega!); });
+  b.addEventListener('click', (e) => {
+    // a mouse has already opened it by hovering; keyboard and touch toggle
+    const byMouse = (e as PointerEvent).pointerType === 'mouse';
+    showMenu(!byMouse && b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.mega!);
+  });
+});
+$$('a.nav-top').forEach((a) => a.addEventListener('pointerenter', later));
+$('.head-nav')?.addEventListener('pointerleave', later);
+$$('[data-mega-panel]').forEach((p) => p.addEventListener('pointerenter', () => clearTimeout(closing)));
+$('.head-nav')?.addEventListener('focusout', (e) => { const to = (e as FocusEvent).relatedTarget as Node | null; if (to && !$('.head-nav')!.contains(to)) showMenu(null); });
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const open = tops.find((b) => b.getAttribute('aria-expanded') === 'true');
+  if (open) { showMenu(null); open.focus(); }
+});
+document.addEventListener('pointerdown', (e) => { if (!head.contains(e.target as Node)) showMenu(null); });
+
+const sheet = $<HTMLDialogElement>('[data-sheet]');
+$('[data-menu-open]')?.addEventListener('click', () => { sheet?.showModal(); document.documentElement.style.overflow = 'hidden'; });
+$('[data-menu-close]')?.addEventListener('click', () => sheet?.close());
+sheet?.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+wide.addEventListener('change', () => sheet?.close());
+
+/* ---- things that arrive once ---- */
+const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); $$('[data-wipe]', e.target).forEach((w) => w.classList.add('in')); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+$$('[data-in], [data-gauge]').forEach((el) => seen.observe(el));
+$$('[data-wipe]').forEach((el) => seen.observe(el.parentElement!));
+
+/* ---- things that follow the scroll ---- */
+if (!calm) {
+  $$('[data-drift]').forEach((el) => {
+    const img = $('img', el)!;
+    followers.push(() => { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight + r.height); img.style.transform = `translateY(${(p * -9).toFixed(2)}%) scale(1.1)`; });
+  });
+  $$('[data-turn]').forEach((el) => followers.push(() => el.style.setProperty('--turn', (scrollY * 0.03).toFixed(2))));
+}
+$$('[data-progress]').forEach((el) => followers.push(() => {
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--p', calm ? '1' : clamp((innerHeight * 0.92 - r.top) / (innerHeight * 0.75)).toFixed(3));
+}));
+$$<SVGSVGElement>('[data-ridge]').forEach((svg) => {
+  const line = $<SVGPathElement>('.ln', svg)!;
+  const dot = $('.dot-path', svg)!;
+  const pts = line.getAttribute('d')!.slice(1).split('L').map((p) => p.split(' ').map(Number));
+  followers.push(() => {
+    const r = svg.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight + 60) return;
+    const t = calm ? 0.9 : 0.08 + 0.84 * clamp(1 - r.top / innerHeight);
+    const f = t * (pts.length - 1); const i = Math.min(pts.length - 2, Math.floor(f)); const k = f - i;
+    dot.setAttribute('d', `M${(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k).toFixed(1)} ${(pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k).toFixed(1)}h0`);
+  });
+});
+
+/* ---- sideways run: scrolling down moves the panels left ---- */
+$$('[data-run]').forEach((run) => {
+  if (calm) return;
+  const track = $('.run-track', run)!;
+  const pin = $('.run-pin', run)!;
+  let len = 0;
+  const measure = () => {
+    run.classList.toggle('js', wide.matches);
+    track.style.transform = ''; pin.scrollLeft = 0;
+    len = wide.matches ? Math.max(0, track.scrollWidth - innerWidth) : 0;
+    run.style.setProperty('--len', String(len));
+  };
+  measure();
+  addEventListener('resize', measure);
+  followers.push(() => {
+    if (!len) return;
+    const p = clamp(-run.getBoundingClientRect().top / len);
+    track.style.transform = `translate3d(${(-p * len).toFixed(1)}px,0,0)`;
+    run.style.setProperty('--p', p.toFixed(4));
+  });
+  // keyboard users: bring the focused panel into view by scrolling the page
+  track.addEventListener('focusin', (e) => {
+    if (!len) return;
+    pin.scrollLeft = 0;
+    const el = (e.target as HTMLElement).closest<HTMLElement>('.run-panel');
+    if (!el || !el.matches(':has(:focus-visible), :focus-visible')) return;
+    const left = el.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    scrollTo({ top: run.getBoundingClientRect().top + scrollY + Math.min(left, len), behavior: 'instant' });
+  });
+});
+
+/* ---- chapters ---- */
+$$('[data-chapters]').forEach((box) => {
+  if (calm) return;
+  const items = $$('.chapter', box);
+  const tabs = $$('.chapter-tabs button', box);
+  box.style.setProperty('--n', String(items.length));
+  const set = () => box.classList.toggle('js', wide.matches);
+  set(); wide.addEventListener('change', set);
+  let now = -1;
+  const range = () => box.offsetHeight - innerHeight;
+  followers.push(() => {
+    if (!wide.matches) return;
+    const n = clamp(Math.floor(clamp(-box.getBoundingClientRect().top / range()) * items.length), 0, items.length - 1);
+    if (n === now) return;
+    now = n;
+    items.forEach((el, i) => { el.classList.toggle('on', i === n); el.classList.toggle('past', i < n); });
+    tabs.forEach((t, i) => { t.classList.toggle('on', i === n); t.setAttribute('aria-pressed', String(i === n)); });
+  });
+  tabs.forEach((t, i) => t.addEventListener('click', () => scrollTo({ top: box.getBoundingClientRect().top + scrollY + ((i + 0.4) / items.length) * range(), behavior: 'smooth' })));
+});
+
+/* ---- filter and sort on list pages ---- */
+$$('[data-tools]').forEach((tools) => {
+  const grid = $(tools.dataset.tools!)!;
+  const cards = $$('[data-card]', grid);
+  const count = $('[data-count]', tools)!;
+  const state: Record<string, string> = { grade: '', month: '', sort: 'featured' };
+  const apply = () => {
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (!state.grade || c.dataset.grade === state.grade) && (!state.month || c.dataset.season![Number(state.month) - 1] === '1');
+      c.hidden = !ok; if (ok) shown++;
+    });
+    const by: Record<string, (a: HTMLElement, b: HTMLElement) => number> = { featured: (a, b) => cards.indexOf(a) - cards.indexOf(b), short: (a, b) => Number(a.dataset.days) - Number(b.dataset.days), high: (a, b) => Number(b.dataset.altitude) - Number(a.dataset.altitude) };
+    [...cards].sort(by[state.sort]).forEach((c) => grid.append(c));
+    count.textContent = `${shown} of ${cards.length}`;
+    ask();
+  };
+  $$<HTMLButtonElement>('[data-set]', tools).forEach((b) => b.addEventListener('click', () => {
+    const [key, value] = b.dataset.set!.split('=');
+    state[key] = value;
+    $$(`[data-set^="${key}="]`, tools).forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    apply();
+  }));
+  $<HTMLSelectElement>('select', tools)?.addEventListener('change', (e) => { state.month = (e.target as HTMLSelectElement).value; apply(); });
+});
+
+/* ---- enquiry: there is no server, so the form writes the message and the visitor sends it ---- */
+const form = $<HTMLFormElement>('[data-enquiry]');
+if (form) {
+  const wanted = new URLSearchParams(location.search).get('journey');
+  const pick = form.elements.namedItem('journey') as HTMLSelectElement;
+  if (wanted && [...pick.options].some((o) => o.value === wanted)) pick.value = wanted;
+  const message = () => {
+    const v = (n: string) => String(new FormData(form).get(n) ?? '').trim();
+    return [`Namaste Up North,`, ``, `Group: ${v('kind')}${v('org') ? `, ${v('org')}` : ''}`, `People: ${v('people')}`, `When: ${v('when') || 'Not decided'}`, `Journey: ${pick.selectedOptions[0].text}`, ...(v('note') ? ['', v('note')] : []), '', v('name')].join('\n');
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const by = ((e as SubmitEvent).submitter as HTMLButtonElement | null)?.value;
+    if (by === 'email') location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Planning a group trip')}&body=${encodeURIComponent(message())}`;
+    else open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
+  });
+}
+
+/* ---- 3D route: loaded only when it is close ---- */
+$$('[data-route3d]').forEach((el) => {
+  const near = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    near.disconnect();
+    try { if (calm) throw new Error('calm'); const { startRoute } = await import('./route3d'); followers.push(await startRoute(el, ask)); ask(); }
+    catch { el.classList.add('flat'); }
+  }, { rootMargin: '600px' });
+  near.observe(el);
+});
+
+tick();

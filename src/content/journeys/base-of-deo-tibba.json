@@ -1,0 +1,113 @@
+{
+  "name": "Base of Deo Tibba",
+  "activity": "treks",
+  "order": 4,
+  "feature": false,
+  "region": "Kullu valley",
+  "summary": "Waterfalls, high cliffs and a glacier lake under a 6,001 m peak.",
+  "intro": "From Jagatsukh, near Manali, the trail climbs through alpine flowers to a small Chandertaal lake at the foot of Deo Tibba. It is a different lake from the larger one near Spiti.",
+  "facts": {
+    "days": "6 days",
+    "altitude": 4480,
+    "grade": "Moderate",
+    "gradeLevel": 2,
+    "season": {
+      "label": "May-Oct",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "note": "Snow usually lies around the lake until the middle or end of June."
+    },
+    "longestDay": "6-7 hours",
+    "skill": null
+  },
+  "photo": "trek-deo-tibba",
+  "itinerary": {
+    "status": "website",
+    "note": "Taken from the day plan on the current website and shortened. Up North to confirm.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Naggar to Jagatsukh and Chhika",
+        "altitude": 3160,
+        "effort": "4-5 hours",
+        "text": "A drive to the start, then up through pine forest and past high cliffs to camp by the temple of Nag Devta."
+      },
+      {
+        "title": "Chhika to Dudu Pathar",
+        "altitude": 3500,
+        "effort": "5-6 hours",
+        "text": "A gradual climb among alpine flowers and herbs, with waterfalls on the way, to a small meadow."
+      },
+      {
+        "title": "Dudu Pathar to Tenta",
+        "altitude": 4070,
+        "effort": "4-5 hours",
+        "text": "A gentle walk up. Camp is at Seri or Tenta, depending on the snow."
+      },
+      {
+        "title": "To the lake and back",
+        "altitude": 4480,
+        "effort": "4-5 hours",
+        "text": "A day trip to the emerald glacier lake, with close views of Deo Tibba. Back to Tenta."
+      },
+      {
+        "title": "Tenta to Naggar",
+        "altitude": 1650,
+        "effort": "6-7 hours",
+        "text": "Down the same way through Chhika to the road, then by vehicle."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": [
+      {
+        "label": "Naggar to Jagatsukh and Chhika",
+        "at": 0,
+        "altitude": 3160
+      },
+      {
+        "label": "Chhika to Dudu Pathar",
+        "at": 25,
+        "altitude": 3500
+      },
+      {
+        "label": "Dudu Pathar to Tenta",
+        "at": 50,
+        "altitude": 4070
+      },
+      {
+        "label": "To the lake and back",
+        "at": 75,
+        "altitude": 4480
+      },
+      {
+        "label": "Tenta to Naggar",
+        "at": 100,
+        "altitude": 1650
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "5 days",
+    "altitude": 4480,
+    "season": "May to October",
+    "grade": "Moderate"
+  },
+  "oldAddresses": [
+    "/package/base-of-deo-tibba-chandertaal-trek-4480-mts/"
+  ]
+}

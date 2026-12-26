@@ -1,0 +1,48 @@
+{
+  "name": "Jagatsukh Peak",
+  "activity": "climbing",
+  "order": 7,
+  "feature": false,
+  "region": "Kullu valley",
+  "summary": "A shorter climb in the Kullu valley.",
+  "intro": "We will add the camps and the skills this climb needs once they are confirmed.",
+  "facts": {
+    "days": "8-9 days",
+    "altitude": 5050,
+    "grade": "Moderate",
+    "gradeLevel": 2,
+    "season": {
+      "label": "Jun-Oct",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "longestDay": null,
+    "skill": null
+  },
+  "photo": null,
+  "itinerary": {
+    "status": "missing",
+    "note": "No day plan exists on the current website or in the brochure. Up North to supply.",
+    "dayWord": "Day",
+    "days": []
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": []
+  },
+  "currentWebsite": null,
+  "oldAddresses": []
+}

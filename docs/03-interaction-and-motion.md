@@ -1,0 +1,46 @@
+# Interaction and motion
+
+What Shackleton's site does, measured in a browser on 26 December 2026, and how Up North carries it. We take the behaviour. The code, pictures, words and fonts are our own.
+
+## The character of it
+Long, soft landings. Things arrive once, from below, and stay. Neighbours step back rather than the chosen thing jumping forward. Nothing bounces, spins, glows or loops. The page never waits for an animation.
+
+- Curve: `cubic-bezier(0.19, 1, 0.22, 1)` for nearly everything.
+- Times: 0.3 s small, 0.6 s buttons and photos, 0.9 s arrivals, 1.1 s photo wipes.
+- Hover effects only where there is a real pointer. Touch gets the end state.
+- `prefers-reduced-motion`: no movement, everything visible, flat map in place of 3D.
+- Without scripts every page still reads from top to bottom.
+
+## Pattern by pattern
+| Shackleton | Up North | Where |
+|---|---|---|
+| Black announcement bar, then a header that lies clear over the hero with white text and hairlines | Same. Bar says "Planning for a group?" | Header |
+| Header becomes shorter and solid once the hero has passed; the large logo gives way to a small mark | Shorter, paper ground, blue and black logo. On Home the header logo is absent until the ring has scrolled away | `[data-head]` in main.ts |
+| Large menu: ink panel with links on the left, two photo cards on the right, page dimmed, other links fade | Same, for Journeys and Treks. Opens on hover or Enter, stays 180 ms after you leave, Escape closes it | Header |
+| Button text rolls up letter by letter; the arrow leaves by the top right as another arrives; hairline before the arrow | Same: 0.6 s, 10 ms a letter | Button, Roll |
+| Photos rest slightly enlarged and settle when pointed at | 1.03 to 1 | `.zoom` |
+| In a set, the others dim | Others drop to 0.45 | menus, ring, peaks |
+| Text block on a photo rises and a button is revealed from its lower edge | Same | Run, JourneyCard |
+| Collection page: hero, cards in threes with place in mono, title, line, rows of facts on a quiet ground; filter bar pinned at the foot of the screen | Same. Filter by grade and month, sort by our order, shortest, highest. Count updates as you choose | ListPage |
+| Product page: facts and the buy button pinned to the foot | Days, height, grade, season and "Ask about this" | `.enq` |
+| Three short promises under the hero | One group; one team; how we keep you safe | `.usps` |
+| Segmented gauges for difficulty and time of year | Grade in four steps, season in twelve months, filling in turn | Gauge |
+| Accordions for the small print | Included, not included, what to bring | `details.acc` |
+| Tall section that scrolls sideways, with whole and stacked panels | Five ways to go. Pinned from 900 px; a swipe strip on phones | Run |
+| Chapters: titles left, text at the foot, photograph wiping up | Base camp, Safety, Schools on Home; huts and tents on Base camp. Titles are buttons too. Stacked on phones | Chapters |
+| Photos drift slower than the page | Up to 6% | `data-drift` |
+
+## Our own, in the same spirit
+- **Ridge dot**: walks along the ridge line as the opener scrolls by.
+- **Compass ring**: draws itself in 1.6 s, then turns a little with the scroll.
+- **Height profile**: the orange line draws at reading pace.
+- **3D route**: see `06-3d-route.md`.
+
+## Arrivals
+`data-in` fades and lifts an element 28 px, once, when it is 12% inside the screen. `--d-in: 1, 2, 3` staggers neighbours by 80 ms. `data-wipe` uncovers a photograph from below. Use them on heads, lead text and rows, not on every paragraph.
+
+## Forms
+No server. The form writes a WhatsApp message or an email that the visitor reads and sends. Arriving from a journey page fills in the journey. If Up North later wants an inbox or a CRM, add it behind the same form, with a privacy note.
+
+## Standards
+Keyboard reaches everything, focus ring is orange, touch targets are at least 44 px, text contrast is 4.5 to 1, one `h1` a page. No sound, no autoplay video, no pop-ups, no chat bubble, no cookie banner (there are no cookies).

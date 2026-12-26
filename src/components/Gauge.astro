@@ -1,0 +1,8 @@
+---
+interface Props { label: string; value: string; steps: string[]; on: boolean[]; showSteps?: boolean; season?: boolean }
+const { label, value, steps, on, showSteps = true, season = false } = Astro.props;
+---
+<div class:list={['gauge', season && 'season']} data-gauge>
+  <div class="gauge-top"><span>{label}</span><span class="label">{value}</span></div>
+  <ol aria-hidden="true">{steps.map((s, i) => <li class:list={[on[i] && 'on', !showSteps && 'quiet']} style={`--i:${i}`}>{s}</li>)}</ol>
+</div>

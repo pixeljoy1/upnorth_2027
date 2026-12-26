@@ -1,0 +1,17 @@
+---
+import Photo from './Photo.astro';
+import Button from './Button.astro';
+import { to } from '../lib/paths';
+interface Props { items: { title: string; text: string; photo: string; href?: string; button?: string }[] }
+const { items } = Astro.props;
+---
+<div class="chapters wrap" data-chapters>
+  <div class="chapters-pin">
+    <div class="chapter-tabs">{items.map((c) => <button type="button">{c.title}</button>)}</div>
+    {items.map((c) => (
+      <div class="chapter">
+        <Photo name={c.photo} sizes="(min-width:900px) 66vw, 100vw" />
+        <div class="chapter-text stack"><h3 class="sub">{c.title}</h3><p>{c.text}</p>{c.href && <Button href={to(c.href)} text={c.button!} />}</div>
+      </div>))}
+  </div>
+</div>

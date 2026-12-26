@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Ring from '../components/Ring.astro';
+import Drawing from '../components/Drawing.astro';
+import Ridge from '../components/Ridge.astro';
+import Run from '../components/Run.astro';
+import Button from '../components/Button.astro';
+import Chapters from '../components/Chapters.astro';
+import Beliefs from '../components/Beliefs.astro';
+import Quotes from '../components/Quotes.astro';
+import { activities as a, camps, site } from '../data/site';
+import { to } from '../lib/paths';
+const ring = [
+  { icon: a.cycling.icon, label: 'Cycling', href: to('/cycling/') }, { icon: a.climbing.icon, label: 'Climbing', href: to('/climbing/') }, { icon: a.jeep.icon, label: 'Jeep journeys', href: to('/jeep/') },
+  { icon: camps.icon, label: 'Adventure camps', href: to('/camps/') }, { icon: 'campfire', label: 'Base camp', href: to('/base-camp/') }, { icon: a.treks.icon, label: 'Treks', href: to('/treks/') },
+];
+---
+<Base home title="Home" description="For 27 years Up North has taken groups into the high country around the Kullu valley: on foot, on wheels, on ropes and by jeep.">
+  <section class="hero hero-home">
+    <Photo name="cover-wide" class="fill shade" eager drift decorative />
+    <Ring items={ring}><img src={to('/logos/up-north-white.png')} alt="Up North, The Himalayan Experience" width="852" height="314" /></Ring>
+    <h1 class="title">{site.cover}</h1>
+    <Ridge seed={1} />
+  </section>
+  <section class="section wrap">
+    <div class="cols"><h2 class="title c7" data-in>Namaste. We are Up North, and these are our home mountains.</h2>
+      <div class="from7 stack" data-in style="--d-in:1"><p>For 27 years we have taken groups into the high country around the Kullu valley: on foot, on wheels, on ropes and by jeep.</p><p>We are a ground team. We plan the route, guide it, cook on it and pitch the tents on it, and one team is with you from start to finish.</p><p>We work only with groups, and only in places where we have full knowledge and control. If we do not know a place well enough, we do not take you there.</p><Button href={to('/about/')} text="Who we are" /></div></div>
+  </section>
+  <Run />
+  <section class="section dark">
+    <div class="wrap cols" style="align-items:center">
+      <div class="c5 stack" data-in><p class="label kicker">One trek, drawn in full</p><h2 class="title">Chanderkhani Pass</h2><p>A village, a forest, a high camp and a pass. Walk the whole line, day by day, before you set foot on it.</p><Button href={to('/treks/chanderkhani-pass/')} text="Walk the route" look="white" /></div>
+      <div class="from7" data-wipe><Drawing name="chanderkhani-route" alt="Line drawing of the route from Naggar at 1,650 m to Chanderkhani Pass at 3,660 m" /></div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <Chapters items={[
+      { title: 'Base camp', photo: 'camp-lawn', text: 'Our own ground, at 1,650 m in Ghurdaur, near Naggar. Your trip is settled here before it climbs.', href: '/base-camp/', button: 'See base camp' },
+      { title: 'Safety', photo: 'climbing-wall', text: 'It shapes the route, the season and the pace. The people who plan your trip are the people who answer for it.', href: '/safety/', button: 'How we work' },
+      { title: 'Schools and colleges', photo: 'group-circle', text: 'Students face something new, get through it together, and learn that they can.', href: '/camps/', button: 'See the camps' },
+    ]} />
+  </section>
+  <section class="section wrap"><h2 class="title" data-in style="margin-bottom:48px">Five things we hold to</h2><Beliefs /></section>
+  <section class="split"><Photo name="group-morning" sizes="(min-width:900px) 50vw, 100vw" /><div class="split-text"><h2 class="title">Your group, your programme</h2><p>We do not sell seats on open batches. Every trip is built for one group, with no strangers added to it.</p><Button href={to('/plan/')} text="Plan with us" look="ink" /></div></section>
+  <Quotes />
+</Base>

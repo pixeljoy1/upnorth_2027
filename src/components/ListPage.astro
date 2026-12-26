@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import Ridge from './Ridge.astro';
+import Button from './Button.astro';
+import JourneyCard from './JourneyCard.astro';
+import PeakGlyph from './PeakGlyph.astro';
+import { getCollection } from 'astro:content';
+import { activities, type Activity } from '../data/site';
+import { to, metres } from '../lib/paths';
+interface Props { activity: Activity; intro: string; description: string }
+const { activity, intro, description } = Astro.props;
+const a = activities[activity];
+const list = (await getCollection('journeys', (j) => j.data.activity === activity)).sort((x, y) => x.data.order - y.data.order);
+const grades = [[1, 'Easy'], [2, 'Moderate'], [3, 'Difficult'], [4, 'Strenuous']].filter(([n]) => list.some((j) => j.data.facts.gradeLevel === n));
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+---
+<Base title={a.nav} description={description} image={a.photo}>
+  <section class:list={['hero hero-page', !['jeep', 'cycling'].includes(activity) && 'sky']}>
+    <Photo name={a.photo} class="fill shade" eager drift decorative />
+    <h1 class="opener">{a.title}</h1><p class="sub" style="max-width:44ch">{a.line}</p>
+    <Ridge seed={a.title.length} />
+  </section>
+  <section class="section wrap">
+    <p class="sub measure" data-in style="margin-bottom:64px">{intro}</p>
+    {activity === 'climbing' ? (
+      <ul class="peaks">{[...list].sort((x, y) => y.data.facts.altitude - x.data.facts.altitude).map((j) => <li data-in><a class="peak" href={to(`/climbing/${j.id}/`)}><PeakGlyph altitude={j.data.facts.altitude} /><h2 class="sub">{j.data.name}</h2><p>{j.data.summary}</p><p class="label">{j.data.facts.days}<br />{j.data.facts.grade}, {j.data.facts.season.label}</p><span class="alt">{metres(j.data.facts.altitude)}</span></a></li>)}</ul>
+    ) : <div class:list={['cards', list.length === 2 && 'two']} id="list">{list.map((j) => <JourneyCard journey={j} />)}</div>}
+    {activity === 'treks' && (
+      <details class="tools" data-tools="#list">
+        <summary><span>Filter and sort</span><span class="label" style="color:#fff" data-count aria-live="polite">{list.length} of {list.length}</span></summary>
+        <div class="tools-body">
+          <div class="tools-group" role="group" aria-label="Grade"><span class="label">Grade</span><button class="chip" aria-pressed="true" data-set="grade=">Any</button>{grades.map(([n, t]) => <button class="chip" aria-pressed="false" data-set={`grade=${n}`}>{t}</button>)}</div>
+          <div class="tools-group"><label class="label" for="when">Going in</label><select class="chip" id="when" style="background:var(--ink)"><option value="">Any month</option>{months.map((m, i) => <option value={i + 1}>{m}</option>)}</select></div>
+          <div class="tools-group" role="group" aria-label="Sort"><span class="label">Sort</span><button class="chip" aria-pressed="true" data-set="sort=featured">Our order</button><button class="chip" aria-pressed="false" data-set="sort=short">Shortest</button><button class="chip" aria-pressed="false" data-set="sort=high">Highest</button></div>
+        </div>
+      </details>)}
+  </section>
+  <section class="split">
+    <Photo name="team-high-camp" sizes="(min-width:900px) 50vw, 100vw" />
+    <div class="split-text"><h2 class="title">Your group, your programme</h2><p>We do not sell seats on open batches. Every trip is built for one group, with no strangers added to it.</p><Button href={to('/plan/')} text="Plan with us" look="ink" /></div>
+  </section>
+</Base>

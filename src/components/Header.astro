@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import Button from './Button.astro';
+import { getCollection } from 'astro:content';
+import { activities, camps, site } from '../data/site';
+import { to } from '../lib/paths';
+const all = (await getCollection('journeys')).sort((a, b) => a.data.order - b.data.order);
+const here = Astro.url.pathname;
+const keys = Object.keys(activities) as (keyof typeof activities)[];
+const menus = [
+  { id: 'journeys', name: 'Journeys', wide: false, groups: [...keys.map((k) => ({ href: `/${k}/`, name: activities[k].title as string, small: activities[k].count as string })), { href: '/camps/', name: camps.title as string, small: 'Schools and colleges' }], label: 'Ways to go',
+    cards: [{ photo: 'trek-chanderkhani', k: 'The big trek', t: 'Chanderkhani Pass', href: '/treks/chanderkhani-pass/', b: 'See the route' }, { photo: 'cycling', k: 'The big ride', t: 'Manali to Leh', href: '/cycling/manali-to-leh/', b: 'See the ride' }] },
+  { id: 'treks', name: 'Treks', label: 'Eight treks', groups: all.filter((j) => j.data.activity === 'treks').map((j) => ({ href: `/treks/${j.id}/`, name: j.data.name, small: j.data.facts.days })),
+    cards: [{ photo: 'trek-futasor', k: 'All year', t: 'Futasor to Bijli Mahadev', href: '/treks/futasor-to-bijli-mahadev/', b: 'An easy start' }, { photo: 'range-tall', k: 'On foot', t: 'All eight treks', href: '/treks/', b: 'Compare treks' }] },
+];
+const links = [['/base-camp/', 'Base camp'], ['/safety/', 'Safety'], ['/about/', 'Who we are']];
+---
+<div class="bar"><span class="bar-side l">Naggar, 1,650 m</span><span>Planning for a group?<a href={to('/plan/')}>Talk to us</a></span><span class="bar-side r"><a href={`tel:${site.phones[0].replaceAll(' ', '')}`}>{site.phones[0]}</a></span></div>
+<header class="head" data-head>
+  <div class="head-row">
+    <div><button class="menu-btn" data-menu-open aria-label="Open menu"><span class="icon"><svg viewBox="0 0 28 28" stroke="currentColor" stroke-width="1.2"><path d="M3 9h22M3 15h22M3 21h13" /></svg></span></button><span class="head-place">{site.years} years outdoors</span></div>
+    <a class="head-logo" href={to('/')} aria-label="Up North, home"><img class="on-dark" src={to('/logos/up-north-white.png')} alt="" width="852" height="314" /><img class="on-paper" src={to('/logos/up-north.png')} alt="" width="852" height="314" /></a>
+    <div class="head-tools"><a href={`tel:${site.phones[0].replaceAll(' ', '')}`} aria-label="Call us"><Icon name="phone" /></a><a href={to('/reach/')} aria-label="How to reach us"><Icon name="signpost" /></a></div>
+  </div>
+  <nav class="head-nav" aria-label="Main">
+    <ul>
+      {menus.map((m) => <li><button class="nav-top" aria-expanded="false" aria-controls={`mega-${m.id}`} data-mega={m.id}>{m.name}</button></li>)}
+      {links.map(([href, name]) => <li><a class="nav-top" href={to(href)} aria-current={here.endsWith(href) ? 'page' : undefined}>{name}</a></li>)}
+      <li><a class="nav-top" href={to('/plan/')} aria-current={here.endsWith('/plan/') ? 'page' : undefined}>Plan with us</a></li>
+    </ul>
+    {menus.map((m) => (
+      <div class="mega" id={`mega-${m.id}`} data-mega-panel={m.id}>
+        <div class="mega-list"><p class="label">{m.label}</p>{m.groups.map((g) => <a href={to(g.href)}>{g.name}<small>{g.small}</small></a>)}</div>
+        <div class="mega-cards">{m.cards.map((c) => <a class="mega-card zoom rolls" href={to(c.href)}><Photo name={c.photo} class="fill shade" sizes="25vw" decorative /><div><p class="label" style="color:#fff">{c.k}</p><p class="sub" style="margin-top:12px">{c.t}</p></div><Button as="span" look="white" text={c.b} /></a>)}</div>
+      </div>
+    ))}
+  </nav>
+</header>
+<div class="dim" data-dim></div>
+<dialog class="sheet" data-sheet aria-label="Menu">
+  <div class="sheet-top"><img src={to('/logos/up-north-white.png')} alt="Up North" width="852" height="314" /><button data-menu-close aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path d="M4 4l16 16M20 4 4 20" /></svg></button></div>
+  <ul>
+    {keys.map((k) => <li><a href={to(`/${k}/`)}><Icon name={activities[k].icon} />{activities[k].title}<small>{activities[k].count}</small></a></li>)}
+    <li><a href={to('/camps/')}><Icon name={camps.icon} />{camps.title}</a></li>
+    <li><a href={to('/base-camp/')}><Icon name="campfire" />Base camp</a></li>
+    <li><a href={to('/safety/')}><Icon name="shield-check" />Safety</a></li>
+    <li><a href={to('/about/')}><Icon name="handshake" />Who we are</a></li>
+    <li><a href={to('/reach/')}><Icon name="signpost" />Reaching us</a></li>
+  </ul>
+  <div class="sheet-foot"><Button href={to('/plan/')} look="white" text="Plan with us" /></div>
+</dialog>

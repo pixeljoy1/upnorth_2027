@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+interface Props { icon: string; size?: string }
+const { icon, size = '64px' } = Astro.props;
+const ticks = Array.from({ length: 36 }, (_, k) => { const a = (k * Math.PI) / 18; const p = (r: number) => `${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)}`; return { d: `M${p(49)}L${p(43)}`, main: k % 9 === 0 }; });
+---
+<span class="seal" style={`--s:${size}`} aria-hidden="true"><svg viewBox="-50 -50 100 100">{ticks.map((t) => <path d={t.d} stroke={t.main ? 'var(--orange)' : 'currentColor'} stroke-width={t.main ? 2.6 : 1} />)}</svg><Icon name={icon} /></span>

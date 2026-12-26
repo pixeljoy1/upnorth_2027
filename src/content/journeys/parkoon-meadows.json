@@ -1,0 +1,48 @@
+{
+  "name": "Parkoon Meadows",
+  "activity": "treks",
+  "order": 7,
+  "feature": false,
+  "region": "Kullu valley",
+  "summary": "High, open meadow with standing stones and distant snow.",
+  "intro": "Open grass at 3,900 m, above the Kullu valley.",
+  "facts": {
+    "days": "5 days",
+    "altitude": 3900,
+    "grade": "Moderate",
+    "gradeLevel": 2,
+    "season": {
+      "label": "May-Oct",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "longestDay": null,
+    "skill": null
+  },
+  "photo": "trek-parkoon",
+  "itinerary": {
+    "status": "missing",
+    "note": "No day plan exists on the current website or in the brochure. Up North to supply.",
+    "dayWord": "Day",
+    "days": []
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": []
+  },
+  "currentWebsite": null,
+  "oldAddresses": []
+}

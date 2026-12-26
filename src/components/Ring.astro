@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+interface Item { icon: string; label: string; href?: string }
+interface Props { items: Item[]; size?: string }
+const { items, size } = Astro.props;
+const R = 39;
+const step = 360 / items.length;
+const placed = items.map((it, i) => { const a = ((i + 0.5) * step * Math.PI) / 180; return { ...it, x: R * Math.sin(a), y: -R * Math.cos(a) }; });
+const at = (deg: number, r: number) => `${(r * Math.sin((deg * Math.PI) / 180)).toFixed(2)} ${(-r * Math.cos((deg * Math.PI) / 180)).toFixed(2)}`;
+const gap = 13;
+const arcs = items.map((_, i) => `M${at((i - 0.5) * step + gap, R)}A${R} ${R} 0 0 1 ${at((i + 0.5) * step - gap, R)}`);
+const ticks = Array.from({ length: 72 }, (_, k) => `M${at(k * 5, 43.5)}L${at(k * 5, k % 6 === 0 ? 47 : 45.4)}`).join('');
+---
+<div class="ring" style={size && `--d:${size}`} data-turn>
+  <svg class="ring-ticks" viewBox="-50 -50 100 100" fill="none" aria-hidden="true">
+    <g class="ticks"><path d={ticks} stroke="#fff" stroke-opacity="0.75" stroke-width="0.22" /><path d="M0-46.5V-52M-1.7-50.2 0-52.4 1.7-50.2" stroke="var(--orange)" stroke-width="0.45" /></g>
+    {arcs.map((d) => <path class="arc" d={d} pathLength="1" stroke="#fff" stroke-width="0.3" />)}
+  </svg>
+  <div class="ring-mid"><slot /></div>
+  {placed.map((p) => p.href
+    ? <a class="ring-item" href={p.href} style={`--x:${p.x.toFixed(2)};--y:${p.y.toFixed(2)}`} aria-label={p.label}><Icon name={p.icon} /><span>{p.label}</span></a>
+    : <div class="ring-item" style={`--x:${p.x.toFixed(2)};--y:${p.y.toFixed(2)}`}><Icon name={p.icon} /></div>)}
+</div>

@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { metres, to } from '../lib/paths';
+/** Scroll through the route day by day. Data: public/terrain/<name>.json. Drawing: src/scripts/route3d.ts. */
+interface Props { journey: CollectionEntry<'journeys'> }
+const { journey: j } = Astro.props;
+const days = j.data.itinerary.days;
+---
+<section class="route3d dark" data-route3d={to(`/terrain/${j.data.terrain}.json`)} aria-label={`The route of ${j.data.name}, day by day`}>
+  <div class="route3d-pin" aria-hidden="true">
+    <img class="route3d-flat" src={to(`/drawings/${j.data.terrain}-route.svg`)} alt="" loading="lazy" />
+    <canvas></canvas>
+    <div class="route3d-tags"></div>
+    <div class="route3d-hud"><span class="label" data-hud-day>Start</span><strong data-hud-alt>{metres(j.data.profile.points[0].altitude)}</strong></div>
+    <p class="route3d-note label">Schematic drawing. Not for navigation.</p>
+  </div>
+  <div class="route3d-steps">
+    <div class="route3d-step first" data-step="0"><div class="route3d-card"><p class="label kicker">One trek, drawn in full</p><h2 class="opener">{j.data.name}</h2></div></div>
+    {days.map((d, i) => <div class="route3d-step" data-step={i + 1}><div class="route3d-card"><p class="label kicker">{j.data.itinerary.dayWord} {i + 1}</p><h3 class="sub">{d.title}</h3><p>{d.text}</p><p class="label" style="margin-top:14px">{d.effort}{d.altitude && <>, <span class="m">{metres(d.altitude)}</span></>}</p></div></div>)}
+  </div>
+</section>

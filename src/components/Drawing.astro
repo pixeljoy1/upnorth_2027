@@ -1,0 +1,8 @@
+---
+import fs from 'node:fs';
+/** Puts a drawing from public/drawings into the page itself, so its lettering uses the site's fonts. */
+interface Props { name: string; alt: string; class?: string }
+const { name, alt, class: cls } = Astro.props;
+const svg = fs.readFileSync(`public/drawings/${name}.svg`, 'utf8').replace(/<svg([^>]*?) width="[^"]*" height="[^"]*"/, '<svg$1 aria-hidden="true"');
+---
+<div class:list={['drawing', cls]} role="img" aria-label={alt} set:html={svg} />

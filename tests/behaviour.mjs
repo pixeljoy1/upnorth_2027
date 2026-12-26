@@ -1,0 +1,68 @@
+// Uses the site the way a visitor would: menus, filter, form, keyboard, 3D route, reduced motion, no scripts.
+// Usage: npm run build && npm run test:behaviour
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import assert from 'node:assert/strict';
+const base = (process.env.BASE_PATH || '/').replace(/\/?$/, '/'), port = 4399, at = `http://localhost:${port}${base}`;
+const server = spawn('node', ['tests/serve.mjs', String(port)], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 700));
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+const desk = { viewport: { width: 1360, height: 850 } }, phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+const open = async (opts, path) => { const c = await browser.newContext(opts); const p = await c.newPage(); await p.goto(at + path); await p.waitForLoadState('networkidle'); return p; };
+const tests = {
+  'mega menu opens on hover and closes with Escape': async () => {
+    const p = await open(desk, ''); await p.hover('[data-mega="journeys"], [data-mega]'); await p.waitForSelector('[data-mega-panel].show a:visible');
+    await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.querySelector('[data-mega-panel].show'));
+  },
+  'mega menu works from the keyboard': async () => {
+    const p = await open(desk, 'safety/'); await p.focus('[data-mega]'); await p.keyboard.press('Enter'); await p.waitForSelector('[data-mega-panel].show');
+    await p.keyboard.press('Tab'); await p.keyboard.press('Escape'); await p.waitForFunction(() => document.activeElement.matches('[data-mega]'));
+  },
+  'phone menu opens, leads on and closes': async () => {
+    const p = await open(phone, ''); await p.tap('[data-menu-open]'); await p.waitForSelector('[data-sheet][open]');
+    await p.tap('[data-menu-close]'); assert.equal(await p.locator('[data-sheet][open]').count(), 0);
+    await p.tap('[data-menu-open]'); await p.tap('[data-sheet] a[href$="/base-camp/"]'); await p.waitForURL('**/base-camp/');
+  },
+  'trek filter and sort': async () => {
+    const p = await open(desk, 'treks/'); await p.evaluate(() => document.querySelector('#list').scrollIntoView()); await p.click('.tools summary');
+    await p.click('[data-set="grade=1"]'); assert.match(await p.textContent('[data-count]'), /^[1-7] of 8$/);
+    await p.click('[data-set="grade="]'); await p.click('[data-set="sort=high"]'); const h = await p.$$eval('[data-card]', (c) => c.map((x) => +x.dataset.altitude)); assert.deepEqual(h, [...h].sort((a, b) => b - a));
+    await p.selectOption('.tools select', '1'); assert.match(await p.textContent('[data-count]'), /^[0-7] of 8$/);
+  },
+  'enquiry carries the journey and writes the message': async () => {
+    const p = await open(desk, 'treks/chanderkhani-pass/'); await p.click('.enq a.btn'); await p.waitForURL('**/plan/?journey=chanderkhani-pass');
+    assert.equal(await p.inputValue('[name=journey]'), 'chanderkhani-pass');
+    await p.evaluate(() => { window.open = (u) => { window.sent = u; }; });
+    await p.click('button[value=whatsapp]'); assert.equal(await p.evaluate(() => window.sent), undefined, 'an empty form must not send');
+    await p.fill('[name=people]', '40'); await p.fill('[name=name]', 'Test'); await p.click('button[value=whatsapp]');
+    assert.match(decodeURIComponent(await p.evaluate(() => window.sent)), /People: 40[\s\S]*Chanderkhani Pass/);
+  },
+  'sideways run moves as the page scrolls': async () => {
+    const p = await open(desk, ''); const x = () => p.$eval('.run-track', (t) => t.getBoundingClientRect().left);
+    const y = await p.$eval('[data-run]', (r) => r.getBoundingClientRect().top + scrollY); await p.evaluate((v) => scrollTo(0, v), y); await p.waitForTimeout(500); const a = await x();
+    await p.evaluate((v) => scrollTo(0, v + 700), y); await p.waitForTimeout(700); assert.ok((await x()) < a - 200);
+  },
+  'chapter buttons move to their chapter': async () => {
+    const p = await open(desk, ''); await p.evaluate(() => document.querySelector('[data-chapters]').scrollIntoView()); await p.waitForTimeout(300);
+    await p.click('.chapter-tabs button:nth-child(3)'); await p.waitForFunction(() => document.querySelectorAll('.chapter')[2].classList.contains('on'));
+  },
+  '3D route runs and climbs': async () => {
+    const p = await open(desk, 'treks/chanderkhani-pass/'); const go = (d) => p.evaluate((v) => scrollTo(0, document.querySelector('[data-route3d]').getBoundingClientRect().top + scrollY + v), d);
+    await go(0); await p.waitForSelector('.route3d canvas'); await go(2600); await p.waitForFunction(() => parseInt(document.querySelector('[data-hud-alt]').textContent.replace(/\D/g, '')) > 3200, null, { timeout: 15000 });
+    assert.equal(await p.locator('.route3d.flat').count(), 0);
+  },
+  'reduced motion shows everything, and the flat map': async () => {
+    const p = await open({ ...desk, reducedMotion: 'reduce' }, 'treks/chanderkhani-pass/'); await p.evaluate(() => document.querySelector('[data-route3d]').scrollIntoView()); await p.waitForSelector('.route3d.flat');
+    assert.equal(await p.$$eval('[data-in]', (l) => l.filter((e) => getComputedStyle(e).opacity !== '1').length), 0);
+  },
+  'pages read without scripts': async () => {
+    const p = await open({ ...desk, javaScriptEnabled: false }, ''); assert.ok(await p.locator('h1').isVisible());
+    assert.ok((await p.locator('.chapter-text').allInnerTexts()).every((t) => t.length > 20)); assert.equal(await p.locator('[data-in]').first().evaluate?.((e) => getComputedStyle(e).opacity), '1');
+  },
+  'printed codes land on the right section': async () => {
+    for (const [from, to] of [['package-category/trekking/', 'treks/'], ['package-category/cycling/', 'cycling/'], ['package-category/climbing-expeditions/', 'climbing/'], ['package-category/jeep-tours/', 'jeep/']]) { const p = await open(phone, from); await p.waitForURL(at + to); }
+  },
+};
+let failed = 0;
+await Promise.all(Object.entries(tests).map(async ([name, t]) => { try { await t(); console.log(`ok    ${name}`); } catch (e) { failed++; console.log(`FAIL  ${name}\n      ${String(e.message).split('\n').slice(0, 3).join(' ')}`); } }));
+await browser.close(); server.kill(); process.exit(failed ? 1 : 0);
