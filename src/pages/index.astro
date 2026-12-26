@@ -9,6 +9,7 @@ import Button from '../components/Button.astro';
 import Chapters from '../components/Chapters.astro';
 import Beliefs from '../components/Beliefs.astro';
 import Quotes from '../components/Quotes.astro';
+import Gram from '../components/Gram.astro';
 import { activities as a, camps, site } from '../data/site';
 import { to } from '../lib/paths';
 const ring = [
@@ -44,4 +45,5 @@ const ring = [
   <section class="section wrap"><h2 class="title" data-in style="margin-bottom:48px">Five things we hold to</h2><Beliefs /></section>
   <section class="split"><Photo name="group-morning" sizes="(min-width:900px) 50vw, 100vw" /><div class="split-text"><h2 class="title">Your group, your programme</h2><p>We do not sell seats on open batches. Every trip is built for one group, with no strangers added to it.</p><Button href={to('/plan/')} text="Plan with us" look="ink" /></div></section>
   <Quotes />
+  <Gram />
 </Base>

@@ -392,6 +392,11 @@ li:target h3 { text-decoration: underline; text-decoration-color: var(--orange);
 .enq .btn { min-width: 0; --h: 64px; }
 @media (min-width: 900px) { .enq { bottom: 24px; margin-inline: var(--margin); border: 1px solid var(--rule); } .enq-facts > div + div { display: block; } .enq .btn { min-width: 280px; --h: 72px; } }
 
+/* one row of six photographs, and the account they lead to */
+.gram-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 40px; } .gram-head a { text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+.gram-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); } .gram-row a { display: block; }
+@media (max-width: 899px) { .gram-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44vw; gap: 12px; margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--margin); scrollbar-width: none; } .gram-row li { scroll-snap-align: start; } }
+
 /* height profile, drawn by scrolling */
 .profile { overflow-x: auto; }
 .profile svg { width: 100%; min-width: 900px; height: auto; overflow: visible; }

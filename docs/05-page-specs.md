@@ -13,6 +13,7 @@ Every segment in order, with the brochure page it carries (images in `reference/
 | Five things we hold to | rows with seals | 5 |
 | Your group, your programme | half photograph, half text | 26 |
 | In other people's words | real quotes only, two for now | 6 |
+| Photo row | six equal portrait photographs in one row, a heading at the left and the Instagram account at the right; swiped sideways on a phone. "Join us on Instagram" appears once the account name is in `site.instagram` | none |
 
 ## Lists: treks, cycling, climbing, jeep
 Opener ("On foot", "On wheels", "On peaks", "By jeep"), one lead sentence, the list, then "Your group, your programme".

@@ -22,6 +22,7 @@ When one is approved, set `"status": "confirmed"` and the label goes. On the liv
 - Reaching us: the four steps of the last stretch are worded from the brochure map (page 27). Up North to check them.
 - Guide qualifications, guide-to-guest ratio, evacuation plan, groups served (`safetyToCome` in `src/data/site.ts`).
 - Press quotes.
+- The Instagram account name, for the photo row on Home (`instagram` in `src/data/site.ts`). The current site links to none.
 - Terms: shortened from the current site, needs approval.
 - Prices: the site shows none. The current site's tariff is from 2021-22.
 - Vector logo.

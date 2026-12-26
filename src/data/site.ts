@@ -11,6 +11,8 @@ export const site = {
   address: ['Up North', 'Ghurdaur, Naggar', 'Kullu 175130', 'Himachal Pradesh, India'],
   baseAltitude: 1650,
   /** Replace the file in public/ to publish a new edition, and correct the size here. */
+  /** Account name only, without the @. Null until Up North confirms it: never guess. */
+  instagram: null as string | null,
   brochure: { file: '/up-north-brochure-2027.pdf', saveAs: 'Up North brochure 2027.pdf' },
   /** The Bangloo, one of the homes at Treetops. treetopscottage.com carries casino spam (seen 26 December 2026): link to it again once it is clean. */
   treetops: 'https://www.airbnb.com/rooms/23896455',
