@@ -9,6 +9,8 @@ export const site = {
   email: 'contact@upnorth.co.in',
   address: ['Up North', 'Ghurdaur, Naggar', 'Kullu 175130', 'Himachal Pradesh, India'],
   baseAltitude: 1650,
+  /** Replace the file in public/ to publish a new edition, and correct the size here. */
+  brochure: { file: '/up-north-brochure-2027.pdf', saveAs: 'Up North brochure 2027.pdf', size: '7 MB' },
   treetops: 'https://treetopscottage.com',
 };
 

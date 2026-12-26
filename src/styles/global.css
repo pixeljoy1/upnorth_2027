@@ -128,8 +128,10 @@ p { text-wrap: pretty; }
 .head-logo img { position: absolute; inset: 0; width: 100%; transition: opacity var(--quick); }
 .head-logo .on-paper { opacity: 0; }
 .head-tools { justify-self: end; display: flex; gap: 20px; align-items: center; }
-.head-tools a, .menu-btn { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; margin-inline: -8px; }
-.head-tools .icon, .menu-btn .icon { --s: 28px; }
+.head-tools a, .menu-btn, .brochure-phone { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; cursor: pointer; margin-inline: -8px; }
+.head-tools .icon, .menu-btn .icon, .brochure-phone .icon { --s: 28px; }
+.head-row > :first-child { display: flex; gap: 20px; align-items: center; }
+.head-tools .brochure-desk { display: none; }
 .head-place { font: 400 0.75rem / 1.4 var(--mono); text-transform: uppercase; }
 .head-nav { display: none; }
 .head.solid { color: var(--ink); background: var(--paper); }
@@ -139,7 +141,8 @@ p { text-wrap: pretty; }
 .home .head:not(.solid) .head-logo { opacity: 0; }
 @media (min-width: 900px) {
   .head-logo { width: 158px; }
-  .menu-btn { display: none; }
+  .menu-btn, .brochure-phone { display: none; }
+  .head-tools .brochure-desk { display: flex; gap: 6px; width: auto; margin-inline: 0 4px; font: 400 0.75rem / 1.4 var(--mono); text-transform: uppercase; text-decoration: none; }
   .head.small { --head: 60px; } .head.small .head-logo { width: 118px; }
   .head-nav { position: relative; height: var(--nav); display: flex; justify-content: center; border-top: 1px solid rgb(255 255 255 / 0.2); }
   .head.solid .head-nav { border-color: var(--rule); }

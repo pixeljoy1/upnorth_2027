@@ -1,6 +1,6 @@
 # Page specs
 
-Every segment in order, with the brochure page it carries (images in `reference/brochure/pages/`). Every page has the header, a full-height opener with a ridge line (Terms excepted), and the footer: Muir quote on the glacier camp photograph, address, links, recognitions.
+Every segment in order, with the brochure page it carries (images in `reference/brochure/pages/`). Every page has the header with the brochure download, a full-height opener with a ridge line (Terms excepted), and the footer: Muir quote on the glacier camp photograph, address, links, recognitions.
 
 ## Home
 | Segment | Behaviour | Brochure |

@@ -2,6 +2,7 @@
 // Usage: npm run build && npm run test:behaviour
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const base = (process.env.BASE_PATH || '/').replace(/\/?$/, '/'), port = 4399, at = `http://localhost:${port}${base}`;
 const server = spawn('node', ['tests/serve.mjs', String(port)], { stdio: 'ignore' });
@@ -58,6 +59,13 @@ const tests = {
   'pages read without scripts': async () => {
     const p = await open({ ...desk, javaScriptEnabled: false }, ''); assert.ok(await p.locator('h1').isVisible());
     assert.ok((await p.locator('.chapter-text').allInnerTexts()).every((t) => t.length > 20)); assert.equal(await p.locator('[data-in]').first().evaluate?.((e) => getComputedStyle(e).opacity), '1');
+  },
+  'brochure downloads from the header, even far down the page': async () => {
+    for (const [opts, link] of [[desk, '.brochure-desk'], [phone, '.brochure-phone']]) {
+      const p = await open({ ...opts, acceptDownloads: true }, 'safety/'); await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(500);
+      const [d] = await Promise.all([p.waitForEvent('download'), p.click(link)]); assert.equal(d.suggestedFilename(), 'Up North brochure 2027.pdf');
+      assert.equal(fs.readFileSync(await d.path()).subarray(0, 5).toString(), '%PDF-');
+    }
   },
   'printed codes land on the right section': async () => {
     for (const [from, to] of [['package-category/trekking/', 'treks/'], ['package-category/cycling/', 'cycling/'], ['package-category/climbing-expeditions/', 'climbing/'], ['package-category/jeep-tours/', 'jeep/']]) { const p = await open(phone, from); await p.waitForURL(at + to); }
