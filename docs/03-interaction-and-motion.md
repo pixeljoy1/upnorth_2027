@@ -21,7 +21,7 @@ Long, soft landings. Things arrive once, from below, and stay. Neighbours step b
 | Photos rest slightly enlarged and settle when pointed at | 1.03 to 1 | `.zoom` |
 | In a set, the others dim | Others drop to 0.45 | menus, ring, peaks |
 | Text block on a photo rises and a button is revealed from its lower edge | Same | Run, JourneyCard |
-| Breadcrumb | The small tag above each title is the breadcrumb, drawn as a short route: links joined by a hairline, an orange dot where you are. On a journey the dot marks the place (Home, Treks, Kullu valley) and the title follows. Every inner page, not the home page or the not-found page | Trail |
+| Breadcrumb | The small tag above each title is the breadcrumb, drawn as a short route: links joined by a hairline, an orange dot where you are. Links always carry a thin underline; the last stop is not a link and has none. On a journey the dot marks the place (Home, Treks, Kullu valley) and the title follows. Every inner page, not the home page or the not-found page | Trail |
 | Cards that open a page | A square 48 px arrow (`.go`) is always visible at the corner of the photo, on phones too, and turns ink on hover. Only the photo and the name are links; text, facts and gaps are not. On the full-height panels on the home page only the words and the button are the link, never the open photo | JourneyCard, Run, ListPage |
 | Collection page: hero, cards in threes with place in mono, title, line, rows of facts on a quiet ground; filter bar pinned at the foot of the screen | Same. Filter by grade and month, sort by our order, shortest, highest. Count updates as you choose | ListPage |
 | Product page: facts and the buy button pinned to the foot | Days, height, grade, season and "Ask about this" | `.enq` |
