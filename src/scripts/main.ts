@@ -80,9 +80,12 @@ function heading(e: Compass) {
 }
 function turnRing(el: HTMLElement) {
   const idle = 0.9; // degrees a second; the other circles run at their own multiple of it (--pace in Ring.astro)
-  let angle = 0, speed = idle, last = 0, frame = 0, y = scrollY, held: number | null = null, from = 0, moved = 0, rest = false;
+  const names = $$('a.ring-item', el).map((a, i, all) => ({ a, tag: $$('.ring-names span', el)[i], at: ((i + 0.5) * 360) / all.length, shown: 0 }));
+  // with names to show, start with one about to reach the arrow, so the first appears within a few seconds
+  let angle = names.length ? 180 / names.length - 9 : 0, aimed: HTMLElement | null = null, speed = idle, last = 0, frame = 0, y = scrollY, held: number | null = null, from = 0, moved = 0, rest = false;
   let north = 0, goal = 0, swing = 0; // the arrow, where north is, and how fast the arrow is swinging
   let tip = 0, roll = 0, tipGoal = 0, rollGoal = 0, base: [number, number] | null = null, shaken = 0, way = 1;
+  if (names.length) el.classList.add('names');
   const bearing = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI; };
   const put = (k: string, v: number) => el.style.setProperty(k, v.toFixed(3));
   const step = (now: number) => {
@@ -93,6 +96,15 @@ function turnRing(el: HTMLElement) {
     swing += (near(goal - north) * 55 - swing * 8) * dt; north += swing * dt;
     const ease = Math.min(1, dt * 7); tip += (tipGoal - tip) * ease; roll += (rollGoal - roll) * ease;
     put('--turn', angle); put('--north', north); put('--tip', tip); put('--roll', roll);
+    // a name fades in as its icon reaches the arrow and out as it leaves; one passing in a fast spin barely lights
+    for (const n of names) {
+      const off = Math.abs(near(n.at + angle - north)), goal = aimed ? Number(n.a === aimed) : clamp((7 - off) / 4.5);
+      const where = ((n.at + angle) * Math.PI) / 180;
+      // above the logo or below it, whichever side the icon is on, chosen before the name shows so that it never jumps
+      if (n.shown < 0.02) n.tag.style.setProperty('--ny', Math.cos(where) > -0.1 ? '-22' : '22');
+      n.shown += (goal - n.shown) * Math.min(1, dt * 6);
+      n.tag.style.setProperty('--nx', clamp(Math.sin(where) * 22, -4, 4).toFixed(2)); n.tag.style.setProperty('--name', n.shown.toFixed(3));
+    }
     frame = requestAnimationFrame(step);
   };
 
@@ -147,7 +159,7 @@ function turnRing(el: HTMLElement) {
   el.addEventListener('click', (e) => { if (moved > 3 && e.detail) e.preventDefault(); }, true); // a turn is not a tap
   el.addEventListener('dragstart', (e) => e.preventDefault());
   // hold still while someone aims at a name
-  $$('a', el).forEach((a) => { a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') rest = true; }); a.addEventListener('pointerleave', () => { rest = false; }); a.addEventListener('focus', () => { rest = a.matches(':focus-visible'); }); a.addEventListener('blur', () => { rest = false; }); });
+  $$('a', el).forEach((a) => { a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { rest = true; aimed = a; } }); a.addEventListener('pointerleave', () => { rest = false; aimed = null; }); a.addEventListener('focus', () => { rest = a.matches(':focus-visible'); aimed = rest ? a : null; }); a.addEventListener('blur', () => { rest = false; aimed = null; }); });
 }
 
 /* ---- things that follow the scroll ---- */

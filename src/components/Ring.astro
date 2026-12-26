@@ -14,13 +14,14 @@ const ticks = Array.from({ length: 72 }, (_, k) => `M${at(k * 5, 43.5)}L${at(k *
 const fine = Array.from({ length: 90 }, (_, k) => `M${at(k * 4, 30.9)}L${at(k * 4, k % 15 === 0 ? 32.3 : 31.6)}`).join('');
 const inner = [0, 120, 240].map((d) => arc(d, d + 74, 29.6)).join('');
 /** Each circle is its own layer, turning about the one shared centre at its own pace (--pace), the outer markers against the inner ones,
- * and leaning by its own amount (--lean) when the phone is tilted. The arrow points to real north where the device has a compass. The middle never moves. */
+ * and leaning by its own amount (--lean) when the phone is tilted. The arrow points to real north where the device has a compass. The middle never moves.
+ * As an icon passes the arrow its name fades in between it and the logo, and out again as it moves on. */
 ---
 <div class="ring" style={size && `--d:${size}`} data-turn>
   <svg class="ring-layer" style="--pace:-1.2;--lean:0.7" viewBox="-50 -50 100 100" fill="none" aria-hidden="true"><path d={ticks} stroke="#fff" stroke-opacity="0.75" stroke-width="0.22" /></svg>
   <svg class="ring-layer" style="--pace:2.2;--lean:1.5" viewBox="-50 -50 100 100" fill="none" aria-hidden="true"><path d={fine} stroke="#fff" stroke-opacity="0.5" stroke-width="0.2" /></svg>
   <svg class="ring-layer" style="--pace:-3;--lean:2" viewBox="-50 -50 100 100" fill="none" aria-hidden="true"><path d={inner} stroke="#fff" stroke-opacity="0.45" stroke-width="0.2" /></svg>
-  <svg class="ring-north" viewBox="-50 -50 100 100" fill="none" aria-hidden="true"><path d="M0-41.5V-52M-2-49.8 0-52.4 2-49.8" stroke="var(--orange)" stroke-width="0.6" /><g transform="translate(0 -56.2)"><text class="ring-n" text-anchor="middle" dominant-baseline="central" fill="var(--orange)">N</text></g></svg>
+  <svg class="ring-north" viewBox="-50 -50 100 100" fill="none" aria-hidden="true"><path d="M0-46.8V-54M-2-51.8 0-54.4 2-51.8" stroke="var(--orange)" stroke-width="0.6" /><g transform="translate(0 -58.2)"><text class="ring-n" text-anchor="middle" dominant-baseline="central" fill="var(--orange)">N</text></g></svg>
   <div class="ring-mid"><slot /></div>
   <div class="ring-layer ring-orbit" style="--pace:1;--lean:1">
     <svg viewBox="-50 -50 100 100" fill="none" aria-hidden="true">{arcs.map((d) => <path class="arc" d={d} pathLength="1" stroke="#fff" stroke-width="0.3" />)}</svg>
@@ -28,5 +29,6 @@ const inner = [0, 120, 240].map((d) => arc(d, d + 74, 29.6)).join('');
       ? <a class="ring-item" href={p.href} draggable="false" style={`--x:${p.x.toFixed(2)};--y:${p.y.toFixed(2)}`} aria-label={p.label}><Icon name={p.icon} /><span>{p.label}</span></a>
       : <div class="ring-item" style={`--x:${p.x.toFixed(2)};--y:${p.y.toFixed(2)}`}><Icon name={p.icon} /></div>)}
   </div>
+  {placed.some((p) => p.href) && <div class="ring-names" aria-hidden="true">{placed.map((p) => <span>{p.label}</span>)}</div>}
   {find && <button class="ring-find" type="button" data-find-north hidden>Find north</button>}
 </div>

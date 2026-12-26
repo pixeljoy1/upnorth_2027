@@ -91,6 +91,17 @@ const tests = {
     await p.waitForFunction((b) => Math.abs(parseFloat(document.querySelector('.ring').style.getPropertyValue('--turn')) - b) > 25, before, { timeout: 15000 });
     const pace = await p.$$eval('.ring-layer', (l) => l.map((e) => +e.style.getPropertyValue('--pace'))); assert.ok(pace[0] * pace[1] < 0, 'outer and inner markers must turn against each other');
   },
+  'a name shows only while its icon passes the arrow': async () => {
+    const p = await open(phone, '');
+    const names = () => p.$$eval('a.ring-item', (l) => { const r = document.querySelector('.ring').style, t = parseFloat(r.getPropertyValue('--turn')) - parseFloat(r.getPropertyValue('--north')); return l.map((a, i) => ({ off: Math.abs(((((i + 0.5) * 360 / l.length + t + 180) % 360) + 360) % 360 - 180), seen: +getComputedStyle(document.querySelectorAll('.ring-names span')[i]).opacity })); });
+    const lit = () => p.waitForFunction(() => [...document.querySelectorAll('.ring-names span')].some((s) => getComputedStyle(s).opacity > 0.9), null, { timeout: 25000 });
+    await lit(); let all = await names(); assert.equal(all.filter((n) => n.seen > 0.1).length, 1); assert.ok(all.find((n) => n.seen > 0.9).off < 5);
+    // north moves away: that name goes, and the one now at the arrow shows
+    const to = (await p.$eval('.ring', (r) => parseFloat(r.style.getPropertyValue('--turn')))) + 90;
+    await p.evaluate((n) => setInterval(() => dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute', { alpha: n, beta: 0, gamma: 0, absolute: true })), 16), to);
+    await p.waitForFunction((n) => Math.abs(parseFloat(document.querySelector('.ring').style.getPropertyValue('--north')) - n) < 2, to, { timeout: 15000 });
+    await lit(); all = await names(); for (const n of all) if (n.off > 12) assert.ok(n.seen < 0.1, `a name shows ${n.off} degrees from the arrow`);
+  },
   'header stays black down the page': async () => {
     for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }
   },

@@ -199,6 +199,10 @@ p { text-wrap: pretty; }
 .ring-item span:not(.icon) { position: absolute; top: 100%; white-space: nowrap; font: 400 0.8125rem / 1 var(--mono); text-transform: uppercase; opacity: 0; translate: 0 6px; transition: opacity var(--quick), translate var(--quick); }
 .ring:hover .ring-item:not(:hover) .icon { opacity: 0.45; }
 .ring-item:is(:hover, :focus-visible) span:not(.icon) { opacity: 1; translate: 0; }
+/* the name of the icon at the arrow, inside the ring where nothing crosses it; the script sets where and how strongly */
+.ring-names { position: absolute; inset: 0; pointer-events: none; visibility: hidden; } .ring.names .ring-names { visibility: visible; }
+.ring-names span { position: absolute; left: calc(50% + var(--nx, 0) * 1%); top: calc(50% + var(--ny, -22) * 1%); translate: -50% calc(-50% + (1 - var(--name, 0)) * 6px); white-space: nowrap; font: 400 0.8125rem / 1 var(--mono); text-transform: uppercase; color: #fff; opacity: var(--name, 0); }
+.ring.names .ring-item span:not(.icon) { display: none; }
 .ring-item:hover .icon { transform: scale(1.1); }
 .ring-mid { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .ring-mid img { width: 54%; }
