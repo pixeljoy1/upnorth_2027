@@ -87,6 +87,11 @@ export const steps = [
   { icon: 'mountains', title: 'You go', text: 'And next time, we add something new.' },
 ];
 
+/** Meet the team, in order. Portraits go in with `npm run photo`. Never write a line about a person that they have not supplied. */
+export const team: { name: string; role: string; photo: string | null; text: string | null }[] = [
+  { name: 'Chandan Sharma', role: 'Director, Up North and Treetops', photo: null, text: null },
+];
+
 export const groups = ['Schools and colleges', 'Trekking clubs', 'Companies', 'Families and friends', 'Tour agents'];
 
 export const reach = [

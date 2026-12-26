@@ -61,11 +61,24 @@ const tests = {
     assert.ok((await p.locator('.chapter-text').allInnerTexts()).every((t) => t.length > 20)); assert.equal(await p.locator('[data-in]').first().evaluate?.((e) => getComputedStyle(e).opacity), '1');
   },
   'brochure downloads from the header, even far down the page': async () => {
-    for (const [opts, link] of [[desk, '.brochure-desk'], [phone, '.brochure-phone']]) {
+    for (const [opts, link] of [[desk, '.brochure'], [phone, '.brochure']]) {
       const p = await open({ ...opts, acceptDownloads: true }, 'safety/'); await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(500);
       const [d] = await Promise.all([p.waitForEvent('download'), p.click(link)]); assert.equal(d.suggestedFilename(), 'Up North brochure 2027.pdf');
       assert.equal(fs.readFileSync(await d.path()).subarray(0, 5).toString(), '%PDF-');
     }
+  },
+  'compass ring turns slowly about its centre, and by hand': async () => {
+    const p = await open(desk, ''); const turn = () => p.$eval('.ring', (r) => parseFloat(r.style.getPropertyValue('--turn')));
+    const a = await turn(); await p.waitForTimeout(1500); const b = await turn(); assert.ok(b > a && b - a < 3, `turned ${b - a} degrees`);
+    await p.evaluate(() => scrollTo(0, 200)); await p.waitForTimeout(300);
+    const off = await p.$$eval('.ring-layer, .ring-mid img', (l) => { const c = (e) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }; const m = c(document.querySelector('.ring')); return Math.max(...l.map((e) => Math.hypot(c(e)[0] - m[0], c(e)[1] - m[1]))); });
+    assert.ok(off < 1.5, `a circle is ${off}px off centre`);
+    await p.evaluate(() => scrollTo(0, 0)); const r = await p.locator('.ring').boundingBox(), x = r.x + r.width / 2, y = r.y + r.height / 2, c = await turn();
+    await p.mouse.move(x + r.width * 0.3, y); await p.mouse.down(); await p.mouse.move(x + r.width * 0.2, y + r.width * 0.22, { steps: 8 }); await p.mouse.up(); assert.ok((await turn()) > c + 20); assert.equal(p.url(), at);
+    await p.click('.ring-item[aria-label="Treks"]'); await p.waitForURL('**/treks/');
+  },
+  'header stays black down the page': async () => {
+    for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForTimeout(700); assert.equal(await p.$eval('[data-head]', (h) => getComputedStyle(h).backgroundColor), 'rgb(19, 19, 19)'); }
   },
   'printed codes land on the right section': async () => {
     for (const [from, to] of [['package-category/trekking/', 'treks/'], ['package-category/cycling/', 'cycling/'], ['package-category/climbing-expeditions/', 'climbing/'], ['package-category/jeep-tours/', 'jeep/']]) { const p = await open(phone, from); await p.waitForURL(at + to); }

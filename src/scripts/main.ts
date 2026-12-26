@@ -17,8 +17,9 @@ addEventListener('resize', ask);
 const head = $('[data-head]')!;
 const hero = $('.hero, .route3d');
 followers.push(() => {
-  const h = head.offsetHeight;
-  head.classList.toggle('solid', !hero || hero.getBoundingClientRect().bottom < h + 40);
+  // clear over the photograph at the very top, black from the first scroll on
+  head.classList.toggle('solid', !hero || scrollY > 40);
+  head.classList.toggle('past', !hero || hero.getBoundingClientRect().bottom < head.offsetHeight + 40);
   head.classList.toggle('small', scrollY > 160);
 });
 
@@ -63,13 +64,41 @@ const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIn
 $$('[data-in], [data-gauge]').forEach((el) => seen.observe(el));
 $$('[data-wipe]').forEach((el) => seen.observe(el.parentElement!));
 
+/* ---- the compass ring: turns very slowly by itself, a little with the scroll, and by hand ---- */
+function turnRing(el: HTMLElement) {
+  const idle = 0.7; // degrees a second; the other circles run at their own multiple of it (--pace in Ring.astro)
+  let angle = 0, speed = idle, last = 0, frame = 0, y = scrollY, held: number | null = null, from = 0, moved = 0, rest = false;
+  const bearing = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI; };
+  const step = (now: number) => {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    if (held === null) { speed += ((rest ? 0 : idle) - speed) * Math.min(1, dt * 1.4); angle += speed * dt; } else speed *= Math.exp(-dt * 6);
+    angle += (scrollY - y) * 0.03; y = scrollY;
+    el.style.setProperty('--turn', angle.toFixed(3));
+    frame = requestAnimationFrame(step);
+  };
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(frame); if (e.isIntersecting) { last = 0; y = scrollY; frame = requestAnimationFrame(step); } }).observe(el);
+  el.addEventListener('pointerdown', (e) => { if (e.button) return; held = e.pointerId; from = bearing(e); moved = 0; speed = 0; });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerId !== held) return;
+    const b = bearing(e), d = ((b - from + 540) % 360) - 180; from = b; moved += Math.abs(d);
+    if (moved > 3) el.classList.add('held');
+    angle += d; speed = clamp(speed * 0.6 + d * 24, -240, 240);
+  });
+  const drop = (e: PointerEvent) => { if (e.pointerId === held) { held = null; el.classList.remove('held'); } };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  el.addEventListener('click', (e) => { if (moved > 3 && e.detail) e.preventDefault(); }, true); // a turn is not a tap
+  el.addEventListener('dragstart', (e) => e.preventDefault());
+  // hold still while someone aims at a name
+  $$('a', el).forEach((a) => { a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') rest = true; }); a.addEventListener('pointerleave', () => { rest = false; }); a.addEventListener('focus', () => { rest = a.matches(':focus-visible'); }); a.addEventListener('blur', () => { rest = false; }); });
+}
+
 /* ---- things that follow the scroll ---- */
 if (!calm) {
   $$('[data-drift]').forEach((el) => {
     const img = $('img', el)!;
     followers.push(() => { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight + r.height); img.style.transform = `translateY(${(p * -9).toFixed(2)}%) scale(1.1)`; });
   });
-  $$('[data-turn]').forEach((el) => followers.push(() => el.style.setProperty('--turn', (scrollY * 0.03).toFixed(2))));
+  $$('[data-turn]').forEach(turnRing);
 }
 $$('[data-progress]').forEach((el) => followers.push(() => {
   const r = el.getBoundingClientRect();

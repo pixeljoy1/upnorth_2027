@@ -18,7 +18,7 @@ import { to } from '../lib/paths';
     <div class="foot-links">
       <div><img class="logo" src={to('/logos/up-north.png')} alt="Up North, The Himalayan Experience" width="852" height="314" loading="lazy" /><address style="font-style:normal;margin-top:20px">{site.address.map((l) => <>{l}<br /></>)}</address></div>
       <div><p class="label">Go</p><ul>{Object.values(activities).map((a) => <li><a class="link" href={to(`/${a.slug}/`)}>{a.nav}</a></li>)}<li><a href={to('/camps/')}>{camps.title}</a></li></ul></div>
-      <div><p class="label">Know</p><ul><li><a href={to('/about/')}>Who we are</a></li><li><a href={to('/safety/')}>Safety</a></li><li><a href={to('/base-camp/')}>Base camp</a></li><li><a href={to('/reach/')}>Reaching us</a></li><li><a href={to('/terms/')}>Terms and policies</a></li><li><a href={to(site.brochure.file)} download={site.brochure.saveAs}>Brochure, PDF, {site.brochure.size}</a></li></ul></div>
+      <div><p class="label">Know</p><ul><li><a href={to('/about/')}>Who we are</a></li><li><a href={to('/about/#team')}>Meet the team</a></li><li><a href={to('/safety/')}>Safety</a></li><li><a href={to('/base-camp/')}>Base camp</a></li><li><a href={to('/reach/')}>Reaching us</a></li><li><a href={to('/terms/')}>Terms and policies</a></li><li><a href={to(site.brochure.file)} download={site.brochure.saveAs}>Brochure, PDF, {site.brochure.size}</a></li></ul></div>
       <div><p class="label">Talk</p><ul>{site.phones.map((p) => <li><a href={`tel:${p.replaceAll(' ', '')}`}>{p}</a></li>)}<li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a></li></ul></div>
     </div>
     <Recognised />

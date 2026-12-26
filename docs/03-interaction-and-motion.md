@@ -3,7 +3,7 @@
 What Shackleton's site does, measured in a browser on 26 December 2026, and how Up North carries it. We take the behaviour. The code, pictures, words and fonts are our own.
 
 ## The character of it
-Long, soft landings. Things arrive once, from below, and stay. Neighbours step back rather than the chosen thing jumping forward. Nothing bounces, spins, glows or loops. The page never waits for an animation.
+Long, soft landings. Things arrive once, from below, and stay. Neighbours step back rather than the chosen thing jumping forward. Nothing bounces, spins, glows or loops, except the compass ring, which turns very slowly at the owner's request. The page never waits for an animation.
 
 - Curve: `cubic-bezier(0.19, 1, 0.22, 1)` for nearly everything.
 - Times: 0.3 s small, 0.6 s buttons and photos, 0.9 s arrivals, 1.1 s photo wipes.
@@ -15,7 +15,7 @@ Long, soft landings. Things arrive once, from below, and stay. Neighbours step b
 | Shackleton | Up North | Where |
 |---|---|---|
 | Black announcement bar, then a header that lies clear over the hero with white text and hairlines | Same. Bar says "Planning for a group?" | Header |
-| Header becomes shorter and solid once the hero has passed; the large logo gives way to a small mark | Shorter, paper ground, blue and black logo. On Home the header logo is absent until the ring has scrolled away | `[data-head]` in main.ts |
+| Header becomes shorter and solid once the hero has passed; the large logo gives way to a small mark | Always on black, never white, as the owner asked: clear over the photograph at the very top, ink with the white logo from the first scroll. On phones the logo sits left and all icons together on the right, the menu last. On Home the header logo is absent until the ring has scrolled away | `[data-head]` in main.ts |
 | Large menu: ink panel with links on the left, two photo cards on the right, page dimmed, other links fade | Same, for Journeys and Treks. Opens on hover or Enter, stays 180 ms after you leave, Escape closes it | Header |
 | Button text rolls up letter by letter; the arrow leaves by the top right as another arrives; hairline before the arrow | Same: 0.6 s, 10 ms a letter | Button, Roll |
 | Photos rest slightly enlarged and settle when pointed at | 1.03 to 1 | `.zoom` |
@@ -32,7 +32,7 @@ Long, soft landings. Things arrive once, from below, and stay. Neighbours step b
 
 ## Our own, in the same spirit
 - **Ridge dot**: walks along the ridge line as the opener scrolls by.
-- **Compass ring**: draws itself in 1.6 s, then turns a little with the scroll.
+- **Compass ring**: draws itself in 1.6 s, then its four circles turn about one centre at different paces, the icons at 0.7 degrees a second. A finger or mouse can spin it and it settles back. The logo and the orange north arrow never move. It rests when out of view, when a name is pointed at, and with reduced motion.
 - **Height profile**: the orange line draws at reading pace.
 - **3D route**: see `06-3d-route.md`.
 

@@ -18,7 +18,7 @@ Look at the matching brochure page in `reference/brochure/pages/` too. When this
 - Never invent a quote, a client, a number, a certificate or a safety fact. If it is unknown it stays a "to come" panel.
 - Do not name other tour operators. Do not redraw, recolour or crop the logo.
 - Groups only. Never suggest that individuals can join an open batch.
-- Treetops Cottage gets one small mention, on the base camp page: a separate enterprise under the same owner.
+- Treetops Cottage gets one small mention, on the base camp page: a separate enterprise under the same owner. The one other place is the director's title in Meet the team.
 - Nothing is copied from Shackleton: no code, images, text, logo or fonts. Only patterns of behaviour.
 - Old addresses in `src/data/redirects.json` must keep working. Six of them are printed as QR codes.
 - Take nothing from the current site's database or server.

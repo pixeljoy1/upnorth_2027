@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import Pending from './Pending.astro';
+import Photo from './Photo.astro';
+import { isLive, team } from '../data/site';
+/** The first person leads with a large portrait; everyone after that sits in a grid. Add people in src/data/site.ts. */
+const [lead, ...rest] = team;
+---
+{(lead.photo || lead.text || !isLive) && <section class="section wrap" id="team">
+  <h2 class="title" data-in style="margin-bottom:48px">Meet the team</h2>
+  <article class="cols team-lead">
+    <div class="c5">{lead.photo ? <Photo name={lead.photo} ratio="4/5" sizes="(min-width:900px) 40vw, 100vw" /> : !isLive && <div class="portrait-to-come"><Icon name="user" size="84px" /><p class="label">Portrait to come</p></div>}</div>
+    <div class="from7 stack" data-in><h3 class="title">{lead.name}</h3><p class="label">{lead.role}</p>{lead.text ? <p class="sub">{lead.text}</p> : <Pending title={`A few lines about ${lead.name}`} icon="mountains" />}</div>
+  </article>
+  {rest.length > 0 && <ul class="grid2 grid3 team-rest">{rest.map((p, i) => <li data-in style={`--d-in:${i % 3}`}>{p.photo && <Photo name={p.photo} ratio="4/5" sizes="(min-width:1100px) 30vw, (min-width:640px) 50vw, 100vw" />}<h3 class="item">{p.name}</h3><p class="label">{p.role}</p>{p.text && <p>{p.text}</p>}</li>)}</ul>}
+</section>}

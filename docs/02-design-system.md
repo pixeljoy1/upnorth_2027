@@ -44,7 +44,7 @@ Left aligned. Only the home opener is centred. The font files here are cut down 
 - Journey cards are 4:3 for now because the photos are small. When originals arrive, set `--card-ratio: 1 / 1.43`, the tall Shackleton card.
 
 ## Marks
-- **Compass ring** (`Ring`): the cover. Ticks turn slightly with the scroll; the orange arrow points north. Home and Safety only.
+- **Compass ring** (`Ring`): the cover. The circles turn very slowly; the orange arrow always points north. Home and Safety only.
 - **Ridge** (`Ridge`): torn mountain line at the foot of each opener, with one orange dot that walks along it as you scroll. In the brochure it runs from page to page.
 - **Seal** (`Seal`): a small ticked circle round an icon, for the five beliefs, safety facts and nearby places.
 - **Contour rows**: pale lines on night. Only for maps and the 3D route.
@@ -68,4 +68,4 @@ Left aligned. Only the home opener is centred. The font files here are cut down 
 | Beliefs, Quotes, Recognised, Footer, Drawing, Ring, Ridge, Seal, Pending | as named |
 
 ## Logo
-Blue and black on paper, white on photographs and ink. Clear space on every side: the height of the U. Nothing touches it. The files are PNG; ask for a vector before using it larger than 420 px wide.
+Blue and black on paper (the footer), white on photographs, ink and the header. Clear space on every side: the height of the U. Nothing touches it. The files are PNG; ask for a vector before using it larger than 420 px wide.
