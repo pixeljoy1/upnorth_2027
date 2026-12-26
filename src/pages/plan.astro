@@ -1,4 +1,5 @@
 ---
+import Trail from '../components/Trail.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
@@ -9,7 +10,7 @@ import { activities, groups, site, steps } from '../data/site';
 const all = (await getCollection('journeys')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Plan with us" description="Tell us who is coming, how long you have and what you want from it. Every trip is built for one group." image="team-high-camp">
-  <section class="hero hero-page hero-low"><Photo name="team-high-camp" class="fill shade" eager drift decorative /><h1 class="opener" style="max-width:12ch">Your group, your programme</h1><Ridge seed={26} /></section>
+  <section class="hero hero-page hero-low"><Photo name="team-high-camp" class="fill shade" eager drift decorative /><Trail here="Plan with us" /><h1 class="opener" style="max-width:12ch">Your group, your programme</h1><Ridge seed={26} /></section>
   <section class="section wrap"><p class="sub measure" data-in>We do not sell seats on open batches. Every trip is built for one group, with no strangers added to it.</p>
     <ol class="grid2 grid4" style="margin-top:64px">{steps.map((s, i) => <li data-in style={`--d-in:${i}`}><Icon name={s.icon} size="64px" /><h2 class="item" style="margin-block:16px 6px">{s.title}</h2><p>{s.text}</p></li>)}</ol></section>
   <section class="section stone" id="ask"><div class="wrap cols"><div class="c4 stack"><h2 class="title">Tell us who is coming</h2><p>This writes a message for you. You can read it before you send it.</p><ul class="stack">{site.phones.map((p) => <li><a href={`tel:${p.replaceAll(' ', '')}`}>{p}</a></li>)}<li><a href={`mailto:${site.email}`}>{site.email}</a></li></ul></div>

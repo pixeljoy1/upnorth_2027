@@ -1,4 +1,5 @@
 ---
+import Trail from '../../components/Trail.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Drawing from '../../components/Drawing.astro';
@@ -35,7 +36,7 @@ const facts = [['calendar', f.days, 'Duration'], ['mountains', top, 'Highest poi
 <Base title={d.name} description={`${d.summary} ${f.days}, ${top}${f.grade ? `, ${f.grade.toLowerCase()}` : ''}.`} image={d.photo ?? a.photo}>
   <section class="hero hero-page">
     <Photo name={d.photo && !d.photo.startsWith('trek-') ? d.photo : a.photo} class="fill shade" eager drift decorative />
-    <p class="label">{d.region}</p><h1 class="opener" style="max-width:14ch">{d.name}</h1><p class="sub" style="max-width:34ch">{d.summary}</p>
+    <Trail up={[{ name: a.nav, href: `/${d.activity}/` }]} here={d.region} page={d.name} /><h1 class="opener" style="max-width:14ch">{d.name}</h1><p class="sub" style="max-width:34ch">{d.summary}</p>
     <Ridge seed={d.name.length} />
   </section>
   <div data-enq-range>

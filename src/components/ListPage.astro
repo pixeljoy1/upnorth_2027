@@ -1,4 +1,5 @@
 ---
+import Trail from './Trail.astro';
 import Base from '../layouts/Base.astro';
 import Photo from './Photo.astro';
 import Ridge from './Ridge.astro';
@@ -19,7 +20,7 @@ const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 <Base title={a.nav} description={description} image={a.photo}>
   <section class:list={['hero hero-page', !['jeep', 'cycling'].includes(activity) && 'sky']}>
     <Photo name={a.photo} class="fill shade" eager drift decorative />
-    <h1 class="opener">{a.title}</h1><p class="sub" style="max-width:44ch">{a.line}</p>
+    <Trail here={a.nav} /><h1 class="opener">{a.title}</h1><p class="sub" style="max-width:44ch">{a.line}</p>
     <Ridge seed={a.title.length} />
   </section>
   <section class="section wrap">

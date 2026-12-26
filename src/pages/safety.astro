@@ -1,4 +1,5 @@
 ---
+import Trail from '../components/Trail.astro';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Ridge from '../components/Ridge.astro';
@@ -14,7 +15,7 @@ const known = safetyToCome.filter((s) => s.text), waiting = safetyToCome.filter(
 <Base title="Safety" description="Safety shapes the route, the season and the pace of every Up North trip." image="climbing-wall">
   <section class="hero dark" style="background:var(--night)">
     <div class="split" style="min-height:100%"><Photo name="climbing-wall" eager sizes="(min-width:900px) 50vw, 100vw" />
-      <div class="split-text" style="padding-top:calc(var(--head) + var(--nav) + 40px)"><Ring size="min(70vw, 380px)" items={['compass', 'carabiner', 'van', 'cooking-pot', 'first-aid-kit', 'gauge'].map((icon) => ({ icon, label: '' }))}><Icon name="shield-check" size="34%" /></Ring><h1 class="opener">Safety first</h1><p class="sub" style="max-width:26ch;padding-bottom:40px">It is where every plan starts: the ground, the season, the team and what travels with it.</p></div></div>
+      <div class="split-text" style="padding-top:calc(var(--head) + var(--nav) + 40px)"><Ring size="min(70vw, 380px)" items={['compass', 'carabiner', 'van', 'cooking-pot', 'first-aid-kit', 'gauge'].map((icon) => ({ icon, label: '' }))}><Icon name="shield-check" size="34%" /></Ring><Trail here="Safety" /><h1 class="opener">Safety first</h1><p class="sub" style="max-width:26ch;padding-bottom:40px">It is where every plan starts: the ground, the season, the team and what travels with it.</p></div></div>
     <Ridge seed={7} />
   </section>
   <section class="section wrap"><div class="cols"><h2 class="title c6" data-in>Safety decides everything else.</h2><p class="from7 sub" data-in>It shapes the route, the season and the pace. The people who plan your trip are the people who answer for it.</p></div>

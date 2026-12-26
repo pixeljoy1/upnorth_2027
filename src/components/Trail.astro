@@ -1,0 +1,28 @@
+---
+import { to } from '../lib/paths';
+/** Breadcrumb drawn as a short route: links joined by a hairline, an orange dot where you are. */
+interface Props {
+  /** The pages between the home page and this one. */
+  up?: { name: string; href: string }[];
+  /** What the dot marks: this page, or on a journey the place it goes to. */
+  here: string;
+  /** This page's name for search engines, when `here` is a place. */
+  page?: string;
+}
+const { up = [], here, page } = Astro.props;
+const links = [{ name: 'Home', href: '/' }, ...up];
+const list = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [...links, { name: page ?? here, href: '' }].map((l, k) => ({
+    '@type': 'ListItem', position: k + 1, name: l.name,
+    item: new URL(l.href ? to(l.href) : Astro.url.pathname, Astro.site).href,
+  })),
+};
+---
+<nav class="trail label" aria-label="Breadcrumb">
+  <ol>
+    {links.map((l) => <li><a href={to(l.href)}>{l.name}</a></li>)}
+    <li class="here" aria-current={page ? undefined : 'page'}>{here}</li>
+  </ol>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(list).replace(/</g, '\\u003c')} />
+</nav>

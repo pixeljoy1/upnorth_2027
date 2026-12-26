@@ -1,4 +1,5 @@
 ---
+import Trail from './Trail.astro';
 import fs from 'node:fs';
 import { way } from '../data/site';
 import Button from './Button.astro';
@@ -28,7 +29,7 @@ const at = (x: number, y: number) => `--mx:${x}px;--my:${y}px`;
       <circle class="way-dot" r="1" />
     </svg>
   </div>
-  <div class="way-head"><h1 class="opener">Reaching us</h1><p class="label">The last stretch. Not to scale</p></div>
+  <div class="way-head"><Trail here="Reaching us" /><h1 class="opener">Reaching us</h1><p class="label">The last stretch. Not to scale</p></div>
   <ol class="way-steps">
     {way.map((s, i) => <li class="way-step"><p class="label">{i + 1} of {way.length}</p><h2 class="sub">{s.name}</h2><p>{s.text}</p>{i === way.length - 1 && <Button look="white" href="https://www.google.com/maps/search/?api=1&query=Up+North+Ghurdaur+Naggar" text="Open in Google Maps" rel="noopener" target="_blank" />}</li>)}
   </ol>

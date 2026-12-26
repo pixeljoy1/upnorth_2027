@@ -38,6 +38,16 @@ const tests = {
     await first.click({ position: { x: 150, y: 60 } }); await h.waitForTimeout(300); assert.equal(h.url(), at);
     await first.locator('.btn').click(); await h.waitForURL('**/treks/'); await h.context().close();
   },
+  'breadcrumb stands on every inner page and leads back up': async () => {
+    const p = await open(phone, 'treks/chanderkhani-pass/');
+    assert.deepEqual(await p.$$eval('.trail li', (l) => l.map((x) => x.textContent)), ['Home', 'Treks', 'Kullu valley']);
+    assert.ok((await p.locator('.trail a').first().boundingBox()).height >= 44);
+    await p.tap('.trail a >> text=Treks'); await p.waitForURL('**/treks/');
+    for (const path of ['treks/', 'cycling/', 'climbing/', 'jeep/', 'camps/', 'base-camp/', 'safety/', 'about/', 'reach/', 'plan/', 'terms/']) {
+      await p.goto(at + path); assert.equal(await p.locator('main .trail [aria-current="page"]:visible').count(), 1, path);
+    }
+    await p.goto(at); assert.equal(await p.locator('.trail').count(), 0); await p.context().close();
+  },
   'trek filter and sort': async () => {
     const p = await open(desk, 'treks/'); await p.evaluate(() => document.querySelector('#list').scrollIntoView()); await p.click('.tools summary');
     await p.click('[data-set="grade=1"]'); assert.match(await p.textContent('[data-count]'), /^[1-7] of 8$/);

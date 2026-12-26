@@ -75,6 +75,15 @@ p { text-wrap: pretty; }
 .item { font-size: var(--t-item); line-height: 1.2; font-weight: 500; }
 .label { font: 400 var(--t-label) / 1.4 var(--mono); text-transform: uppercase; color: var(--ink-soft); }
 .label .m { text-transform: none; }
+/* breadcrumb as a short route: hairlines between stops, an orange dot where you are */
+.trail ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; }
+.trail li { display: flex; align-items: center; }
+.trail li:not(.here)::after { content: ''; width: 22px; height: 1px; margin-inline: 10px; background: currentColor; opacity: 0.6; }
+.trail li:has(+ .here)::after { margin-right: 0; }
+:is(.way-head, .plain) .trail { margin-bottom: 18px; }
+.trail .here::before { content: ''; flex: none; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%; background: var(--orange); }
+.trail a { color: inherit; padding-block: 14px; margin-block: -14px; text-decoration: none; }
+.trail a:hover { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
 .measure { max-width: 56ch; }
 .stack > * + * { margin-top: 1.25rem; }
 .dark { background: var(--night); color: #fff; }
