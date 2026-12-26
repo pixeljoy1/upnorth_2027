@@ -88,6 +88,14 @@ const tests = {
     await go(0); await p.waitForSelector('.route3d canvas'); await go(2600); await p.waitForFunction(() => parseInt(document.querySelector('[data-hud-alt]').textContent.replace(/\D/g, '')) > 3200, null, { timeout: 15000 });
     assert.equal(await p.locator('.route3d.flat').count(), 0);
   },
+  'long 3D routes stop at their passes and top': async () => {
+    for (const [path, card, name, height] of [['cycling/manali-to-leh/', 11.4, 'Khardung La', '5,359 m'], ['climbing/manirang/', 7.9, 'Manirang', '6,593 m'], ['jeep/trans-himalayan/', 0.4, 'Start', '2,250 m']]) {
+      const p = await open(desk, path); const go = (n) => p.evaluate((v) => scrollTo({ top: document.querySelector('[data-route3d]').getBoundingClientRect().top + scrollY + (v - 0.45) * innerHeight, behavior: 'instant' }), n);
+      await go(0.4); await p.waitForSelector('.route3d.live', { timeout: 20000 }); await go(card);
+      await p.waitForFunction(([n, h]) => document.querySelector('[data-hud-day]').textContent === n && document.querySelector('[data-hud-alt]').textContent === h, [name, height], { timeout: 15000 });
+      assert.equal(await p.locator('.route3d.flat').count(), 0); await p.close();
+    }
+  },
   'reduced motion shows everything, and the flat map': async () => {
     const p = await open({ ...desk, reducedMotion: 'reduce' }, 'treks/chanderkhani-pass/'); await p.evaluate(() => document.querySelector('[data-route3d]').scrollIntoView()); await p.waitForSelector('.route3d.flat');
     assert.equal(await p.$$eval('[data-in]', (l) => l.filter((e) => getComputedStyle(e).opacity !== '1').length), 0);

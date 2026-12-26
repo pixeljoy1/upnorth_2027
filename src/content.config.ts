@@ -34,6 +34,8 @@ const journeys = defineCollection({
     photo: z.string().nullable(),
     /** Name of a file in public/terrain, for journeys with a 3D route. */
     terrain: z.string().optional(),
+    /** Cards of a long road or a climb: which days, their own words if several days share a card, and the stops the line passes. */
+    story: z.array(z.object({ days: z.array(z.number()).min(1).max(2), title: z.string().optional(), text: z.string().optional(), path: z.string() })).optional(),
     stops: z.array(z.string()).optional(),
     itinerary: z.object({
       /** confirmed: signed off by UpNorth. Everything else shows a "to be confirmed" label. */

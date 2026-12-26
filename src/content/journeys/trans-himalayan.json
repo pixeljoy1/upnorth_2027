@@ -39,6 +39,18 @@
     "Spiti",
     "Manali"
   ],
+  "terrain": "trans-himalayan",
+  "story": [
+    {"days": [1], "path": "shimla"},
+    {"days": [2], "path": "shimla sarahan"},
+    {"days": [3], "path": "sarahan sangla chitkul sangla2"},
+    {"days": [4], "path": "sangla2 nako"},
+    {"days": [5], "path": "nako tabo kungri mud"},
+    {"days": [6], "path": "mud ki kibber kaza"},
+    {"days": [7], "path": "kaza langza hikkim komic kaza2"},
+    {"days": [8], "path": "kaza2 kunzum rohtang manali"},
+    {"days": [9], "path": "manali"}
+  ],
   "itinerary": {
     "status": "confirmed",
     "note": "Taken from the 9-day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",

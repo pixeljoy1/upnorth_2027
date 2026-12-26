@@ -18,23 +18,35 @@ The four stages and their heights (from the current website; the pass height too
 
 The script has been tested on made-up ground, not on a real track yet.
 
+## Long roads and climbs
+The lead journey of each type has a 3D route (Joydeep, 26 December 2026): Chanderkhani, Manali to Leh and Khardung La, Trans Himalayan, Manirang.
+
+| Journey | The line | How close |
+|---|---|---|
+| Manali to Leh and Khardung La | the mapped road, over Rohtang and not through the tunnel | 470 km to Leh on the map, 478 km on the page. Zing-Zing Bar and Whisky Nalla are camp spots, placed by distance and by the stream |
+| Trans Himalayan | the mapped road by Sangla, Chitkul, Nako, Tabo, Mud, Ki, Kibber, Komic, Kunzum La and Rohtang | day distances agree with the page to within about 15 percent, except the first (154 km against 175 km) |
+| Manirang | **indicative**, drawn as dots | worked out from the shape of the ground between Mane, the lake, Manirang Pass and the summit, following published accounts. Camps are approximate. Replace it when UpNorth has a track from its own climb |
+
+Ground heights are real on all three. Roads come from OpenStreetMap by way of Overture Maps (open data, credit required: it is on the last card). The height that counts up follows the real ground, eased so that every named stop reads exactly what the journey's page says. Manirang's camps have no height on the page, so none is printed beside them, and the counter is rounded to 100 m.
+
+To change one: edit `scripts/tracks/<name>.json` (the line, the stops, how it is seen) and run `npm run route -- <name>`. That writes the terrain file and the flat drawing.
+The cards are the `story` in the journey's JSON: which days, and `path`, the stops the line passes on that card. Titles and texts come from the itinerary unless several days share a card. The build fails if a path names a stop that does not exist. A stop marked `pass` in the track file gets a rest, a closer view and its name above the height.
+
 ## Another trek
-Add `"terrain": "<name>"` to the journey's JSON, make the terrain file, and add `public/drawings/<name>-route.svg` as the flat fallback. The day cards come from the itinerary.
-
-The story now assumes one place for each day going up and one day down. That suits Chanderkhani, Rani Sui, Beas Kund and Deo Tibba base. Treks that cross and finish elsewhere (Hampta, Dhana Kunnu, Bijli Mahadev) need the `legs` in `route3d.ts` to read stages from the data file. Do that before the second route.
-
-Order suggested: Chanderkhani, Hampta Pass, Beas Kund, Manali to Leh (as a road, with a wider map).
+With a GPS track, use `npm run terrain` as above, add `"terrain": "<name>"` to the journey's JSON and add `public/drawings/<name>-route.svg`. That story assumes one place for each day going up and one day down, which suits Rani Sui, Beas Kund and Deo Tibba base. For treks that cross and finish elsewhere (Hampta, Dhana Kunnu, Bijli Mahadev) write a track file and a `story` instead.
 
 ## The data file
 ```
-name, status            "schematic" or "surveyed"
+name, status            "schematic", "surveyed", "mapped" (real road) or "indicative"
 cols, rows              grid size, 121 x 81
 u [-1.25, 1.25], v [0, 1]   across, and along from start to beyond the pass
 heights[row][col]       metres
 route [[u, v, metres]]  start to highest point
 places [{name, alt, v}] in order, one for each day's end
 tall                    optional: drawn height for one metre
+size, base, times       long routes only: scene size, lowest height, how many times taller than true
+                        their route points carry a 4th number, the height shown; places use `at`, a point number
 ```
 
 ## Limits
-Under 60 KB of data a route. Aim for 50 frames a second on an ordinary Android phone, and test on one. No satellite photographs draped on the land, no game look, no fly-through that takes control away.
+Under 60 KB of data a route as sent (zipped). Aim for 50 frames a second on an ordinary Android phone, and test on one. No satellite photographs draped on the land, no game look, no fly-through that takes control away.

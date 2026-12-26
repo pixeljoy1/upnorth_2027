@@ -33,6 +33,21 @@
     "skill": null
   },
   "photo": "cycling",
+  "terrain": "manali-to-leh",
+  "story": [
+    {"days": [1, 2], "title": "Start at base camp", "text": "Settle in at Naggar, then a short ride to the castle, the Roerich gallery and Nashala, to get used to the height.", "path": "manali"},
+    {"days": [3], "path": "manali marhi"},
+    {"days": [4], "path": "marhi rohtang sissu"},
+    {"days": [5], "path": "sissu jispa"},
+    {"days": [6], "path": "jispa zingzingbar"},
+    {"days": [7], "path": "zingzingbar baralacha sarchu"},
+    {"days": [8], "path": "sarchu whisky"},
+    {"days": [9], "path": "whisky lachung tsokar"},
+    {"days": [10], "path": "tsokar taglang rumtse"},
+    {"days": [11], "path": "rumtse leh"},
+    {"days": [12], "path": "leh khardung leh"},
+    {"days": [13], "path": "leh"}
+  ],
   "itinerary": {
     "status": "confirmed",
     "note": "Taken from the 13-day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",

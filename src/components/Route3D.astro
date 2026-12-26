@@ -1,10 +1,26 @@
 ---
+import fs from 'node:fs';
 import type { CollectionEntry } from 'astro:content';
 import { metres, to } from '../lib/paths';
 /** Scroll through the route day by day. Data: public/terrain/<name>.json. Drawing: src/scripts/route3d.ts. */
 interface Props { journey: CollectionEntry<'journeys'> }
 const { journey: j } = Astro.props;
-const days = j.data.itinerary.days;
+const { days, dayWord } = j.data.itinerary;
+const land = JSON.parse(fs.readFileSync(`public/terrain/${j.data.terrain}.json`, 'utf8')) as { status: 'schematic' | 'surveyed' | 'mapped' | 'indicative'; times?: number; places: { id?: string }[] };
+const note = {
+  schematic: 'Schematic drawing. Not for navigation.',
+  surveyed: 'Real ground, recorded track. Not for navigation.',
+  mapped: `Real ground, real road. Heights drawn ${land.times} times taller. Not for navigation.`,
+  indicative: 'Real ground, indicative line. Not a guide to the climb.',
+}[land.status];
+const opening = { treks: 'One trek', cycling: 'One ride', climbing: 'One climb', jeep: 'One road' }[j.data.activity];
+const cards = (j.data.story ?? days.map((_, i) => ({ days: [i + 1], path: '', title: undefined, text: undefined }))).map((c) => {
+  const [a, b = a] = c.days, d = days[a - 1], many = b > a;
+  for (const id of c.path.split(' ').filter(Boolean)) if (!land.places.some((p) => p.id === id)) throw new Error(`${j.id}: the 3D route has no stop called ${id}`);
+  // several days on one card show a height only when they reach the top
+  const high = !many || days[a - 1].altitude === j.data.facts.altitude ? d.altitude ?? 0 : 0;
+  return { path: c.path, day: many ? `${dayWord}s ${a} ${b - a > 1 ? 'to' : 'and'} ${b}` : `${dayWord} ${a}`, title: c.title ?? d.title, text: c.text ?? d.text, effort: many ? null : d.effort, high };
+});
 ---
 <section class="route3d dark" data-route3d={to(`/terrain/${j.data.terrain}.json`)} aria-label={`The route of ${j.data.name}, day by day`}>
   <div class="route3d-pin" aria-hidden="true">
@@ -12,10 +28,10 @@ const days = j.data.itinerary.days;
     <canvas></canvas>
     <div class="route3d-tags"></div>
     <div class="route3d-hud"><span class="label" data-hud-day>Start</span><strong data-hud-alt>{metres(j.data.profile.points[0].altitude)}</strong></div>
-    <p class="route3d-note label">Schematic drawing. Not for navigation.</p>
+    <p class="route3d-note label">{note}</p>
   </div>
   <div class="route3d-steps">
-    <div class="route3d-step first" data-step="0"><div class="route3d-card"><p class="label kicker">One trek, drawn in full</p><h2 class="opener">{j.data.name}</h2></div></div>
-    {days.map((d, i) => <div class="route3d-step" data-step={i + 1}><div class="route3d-card"><p class="label kicker">{j.data.itinerary.dayWord} {i + 1}</p><h3 class="sub">{d.title}</h3><p>{d.text}</p><p class="label" style="margin-top:14px">{d.effort}{d.altitude && <>, <span class="m">{metres(d.altitude)}</span></>}</p></div></div>)}
+    <div class="route3d-step first" data-step="0" data-path={cards[0].path.split(' ')[0]} data-day="Start"><div class="route3d-card"><p class="label kicker">{opening}, drawn in full</p><h2 class="opener">{j.data.name}</h2></div></div>
+    {cards.map((c, i) => <div class="route3d-step" data-step={i + 1} data-path={c.path} data-day={c.day}><div class="route3d-card"><p class="label kicker">{c.day}</p><h3 class="sub">{c.title}</h3><p>{c.text}</p>{(c.effort || c.high > 0) && <p class="label" style="margin-top:14px">{c.effort}{c.effort && c.high > 0 && ', '}{c.high > 0 && <span class="m">{metres(c.high)}</span>}</p>}{i === cards.length - 1 && land.status !== 'schematic' && <p class="route3d-credit label">Heights: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain Tiles</a>.{land.status === 'mapped' && <> Roads: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.</>}</p>}</div></div>)}
   </div>
 </section>

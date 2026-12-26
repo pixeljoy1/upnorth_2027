@@ -16,7 +16,8 @@
     "test:behaviour": "node tests/behaviour.mjs",
     "photos:fetch": "node scripts/fetch-old-photos.mjs",
     "photo": "node scripts/tone-photo.mjs",
-    "terrain": "node scripts/build-terrain.mjs"
+    "terrain": "node scripts/build-terrain.mjs",
+    "route": "node scripts/build-route.mjs"
   },
   "dependencies": {
     "astro": "^7.5.3",
