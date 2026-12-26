@@ -90,7 +90,7 @@ export const steps = [
 /** Meet the team, in order. Portraits go in with `npm run photo`. Never write a line about a person that they have not supplied or published themselves.
  * Chandan's profile is edited from the text Up North supplied on 26 December 2026. */
 export const team: { name: string; role: string; photo: string | null; text: string | null; more?: string[] }[] = [
-  { name: 'Chandan Sharma', role: 'Director, Up North and Treetops', photo: null, text: 'Mountaineer, entrepreneur and founder of Up North. He has worked in the Himalaya since 1998.', more: [
+  { name: 'Chandan Sharma', role: 'Director, Up North and Treetops', photo: 'chandan-sharma', text: 'Mountaineer, entrepreneur and founder of Up North. He has worked in the Himalaya since 1998.', more: [
     'Chandan is from Naggar. His ground is trekking, mountaineering, cycling and outdoor learning, and each programme is built around the group that asked for it: friends, a school, an institution or a company.',
     'In every one, the weight is on safety, personal attention and an honest experience of the place.',
     'He also runs Treetops Cottage, a family homestay in Naggar.',
