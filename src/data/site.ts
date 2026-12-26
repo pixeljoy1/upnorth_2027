@@ -94,6 +94,13 @@ export const team: { name: string; role: string; photo: string | null; text: str
 
 export const groups = ['Schools and colleges', 'Trekking clubs', 'Companies', 'Families and friends', 'Tour agents'];
 
+/** The last stretch by road, as the map in the brochure (page 27) draws it. */
+export const way = [
+  { name: 'Up the valley from Kullu', text: 'From Kullu, or the airport at Bhuntar, the road follows the Beas towards Manali.' },
+  { name: 'Cross the river at Patlikuhal', text: 'Leave the Manali road here, cross the Beas and take the road that climbs towards Naggar.' },
+  { name: 'Turn away from Naggar', text: 'At the top, Naggar is to the left. Go right, towards the Ganpati Temple.' },
+  { name: 'Base camp, Ghurdaur', text: 'Turn off between Naggar and the Ganpati Temple, and you have arrived.' },
+];
 export const reach = [
   { by: 'By road', text: 'From Delhi through Chandigarh, Bilaspur, Mandi and Kullu', far: '540 km' },
   { by: 'By rail', text: 'To Chandigarh or Ambala, then by road', far: '8-9 hours' },

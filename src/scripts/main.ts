@@ -15,7 +15,7 @@ addEventListener('resize', ask);
 
 /* ---- header ---- */
 const head = $('[data-head]')!;
-const hero = $('.hero, .route3d');
+const hero = $('.hero, .route3d, .way');
 followers.push(() => {
   // clear over the photograph at the very top, black from the first scroll on
   head.classList.toggle('solid', !hero || scrollY > 40);
@@ -167,6 +167,50 @@ $$<SVGSVGElement>('[data-ridge]').forEach((svg) => {
     const t = calm ? 0.9 : 0.08 + 0.84 * clamp(1 - r.top / innerHeight);
     const f = t * (pts.length - 1); const i = Math.min(pts.length - 2, Math.floor(f)); const k = f - i;
     dot.setAttribute('d', `M${(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k).toFixed(1)} ${(pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k).toFixed(1)}h0`);
+  });
+});
+
+/* ---- the way to base camp: the map moves along the road while the steps are read ---- */
+$$('[data-way]').forEach((way) => {
+  const W = 148, H = 94; // the size of the drawing, in its own units
+  // what each step needs to see: middle, then width and height
+  const views = [[112, 74, 62, 30], [60, 70, 58, 44], [77, 53, 70, 46], [75, 52, 100, 74]];
+  const map = $('.way-map', way)!, land = $<SVGSVGElement>('.way-land', way)!, roads = $<SVGSVGElement>('.way-roads', way)!, dot = $('.way-dot', way)!;
+  const pins = $$<SVGGElement>('.way-pin', way).map((g) => { const m = getComputedStyle(g), b = g.getBBox(); return { g, x: parseFloat(m.getPropertyValue('--mx')), y: parseFloat(m.getPropertyValue('--my')), b }; });
+  const steps = $$('.way-step', way), legs = $$<SVGPathElement>('.way-leg', way), long = legs.map((l) => l.getTotalLength());
+  let goal = calm ? 3 : 0, now = goal, last = 0, frame = 0, w = 0, h = 0, top = 0, big = 1; // h leaves out what the header covers (top)
+  const frameOf = (v: number[]) => { const k = Math.min(w / v[2], h / v[3]); return [v[0], v[1], Math.log(k)]; };
+  const draw = () => {
+    if (!w) return;
+    const i = Math.min(views.length - 2, Math.floor(now)), t = now - i, e = t * t * (3 - 2 * t), a = frameOf(views[i]), b = frameOf(views[i + 1]);
+    const k = Math.max(w / W, h / H, Math.exp(a[2] + (b[2] - a[2]) * e)), vw = w / k, vh = h / k, up = top / k; // never past the edge of the drawing
+    const x = clamp(a[0] + (b[0] - a[0]) * e - vw / 2, 0, W - vw), y = clamp(a[1] + (b[1] - a[1]) * e - vh / 2, 0, H - vh);
+    roads.setAttribute('viewBox', `${x.toFixed(3)} ${(y - up).toFixed(3)} ${vw.toFixed(3)} ${(vh + up).toFixed(3)}`); roads.style.setProperty('--u', (1 / k).toFixed(5));
+    land.style.transform = `translate3d(${(-x * k).toFixed(2)}px,${(top - y * k).toFixed(2)}px,0) scale(${(k / big).toFixed(5)})`;
+    // a name the edge would cut is left out
+    for (const { g, x: px, y: py, b } of pins) { const l = (px - x) * k + b.x, t = (py - y) * k + b.y; g.classList.toggle('cut', l < (top ? w * 0.03 : 4) || l + b.width > w - 4 || t < 2 || t + b.height > h - 2); }
+    const drawn = calm ? [1, 1, 1] : [clamp(0.45 + now * 0.65), clamp((now - 0.85) / 0.75), clamp((now - 1.7) / 1.1)];
+    legs.forEach((l, n) => l.style.setProperty('--l', drawn[n].toFixed(4)));
+    const n = drawn[2] ? 2 : drawn[1] ? 1 : 0, p = legs[n].getPointAtLength(long[n] * drawn[n]);
+    dot.setAttribute('cx', p.x.toFixed(2)); dot.setAttribute('cy', p.y.toFixed(2)); dot.classList.toggle('on', drawn[2] < 1);
+  };
+  // the map eases after the finger rather than sticking to it
+  const glide = (time: number) => { const dt = last ? Math.min(0.05, (time - last) / 1000) : 0.016; last = time; now += (goal - now) * (1 - Math.exp(-dt * 7)); if (Math.abs(goal - now) < 0.001) now = goal; draw(); if (now === goal) { frame = 0; last = 0; } else frame = requestAnimationFrame(glide); };
+  const size = () => {
+    w = map.clientWidth; top = wide.matches ? head.offsetHeight : 0; h = map.clientHeight - top; big = Math.max(w / W, h / H, ...views.map((v) => Math.exp(frameOf(v)[2])));
+    land.classList.add('moving'); land.setAttribute('viewBox', `0 0 ${W} ${H}`); land.style.width = `${W * big}px`; land.style.height = `${H * big}px`; draw();
+  };
+  new ResizeObserver(size).observe(map);
+  if (calm) return;
+  way.classList.add('live');
+  followers.push(() => {
+    const box = way.getBoundingClientRect(); if (box.bottom < 0) return;
+    // the line the eye reads at: the middle of the screen, or of what the map leaves free on a phone
+    const under = wide.matches ? 0 : map.getBoundingClientRect().bottom, line = under + (innerHeight - under) * 0.5;
+    const mid = steps.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
+    let s = 0; for (let i = 0; i < mid.length - 1; i++) s += clamp((line - mid[i]) / (mid[i + 1] - mid[i]));
+    goal = s; const on = Math.round(s); steps.forEach((el, i) => el.classList.toggle('on', i === on));
+    if (!frame && goal !== now) frame = requestAnimationFrame(glide);
   });
 });
 

@@ -32,6 +32,7 @@ Long, soft landings. Things arrive once, from below, and stay. Neighbours step b
 
 ## Our own, in the same spirit
 - **Ridge dot**: walks along the ridge line as the opener scrolls by.
+- **The way to base camp** (`Way`, Reaching us): the map is pinned and glides along the road as the steps are read, a little behind the finger. Lettering keeps its size at every zoom, and a name the edge would cut is left out. The page never scrolls sideways. With reduced motion the whole route stands still, fully drawn.
 - **Compass ring**: draws itself in 1.6 s, then its four circles turn about one centre at different paces, the icons at 0.9 degrees a second and the outer markers against the inner ones. A finger or mouse can spin it and it settles back. The orange north arrow stands upright at the top and never moves, as the owner asked: it does not follow the phone's compass. On a phone, tilting leans the circles like a gimbal, twisting drags them, a shake spins them. Phones that must ask first get a small "Turn on motion" button. As a section icon passes the arrow its name fades in between it and the logo, and out again as it moves on; the first comes within a few seconds of opening the page. A mouse makes the ring lean towards it. The logo never moves. Sensor readings are used on the page only and are never stored or sent. It rests when out of view, when a name is pointed at, and with reduced motion.
 - **Height profile**: the orange line draws at reading pace.
 - **3D route**: see `06-3d-route.md`.

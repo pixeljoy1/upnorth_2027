@@ -52,7 +52,7 @@ Welcome (4), a ground team, meet the team (Chandan Sharma first, then a grid; pe
 Opener (26), four steps, then the form on stone with phone and email beside it (26).
 
 ## Reaching us
-Map on night (27), by road, rail and air, link to Google Maps, address.
+The last stretch on night (27): the map stays put while four short steps are read, and the orange road draws itself from Kullu to base camp. On a phone the map sits above the steps, on desktop beside them. Then by road, rail and air, and the address. Link to Google Maps at the last step.
 
 ## Terms
 Plain page: booking, cancelling, base camp rules, trail, your details. Shortened from the current site; needs a yes from Up North.

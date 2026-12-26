@@ -1,0 +1,35 @@
+---
+import fs from 'node:fs';
+import { way } from '../data/site';
+import Button from './Button.astro';
+/**
+ * The way to base camp: the brochure's map, pinned, with the road drawing itself as the steps are read (`followWay` in main.ts).
+ * Lettering is set in screen pixels whatever the zoom: each label sits at a map point and is scaled back by --u, the map units in one pixel.
+ */
+const land = fs.readFileSync('public/drawings/reach-map.svg', 'utf8').match(/<g[\s\S]*<\/g>/)![0];
+const legs = ['M152 82C128 77 114 81 96 85S62 85 48 81', 'M48 81L50 73 46 69 54 66 49 63 57 61 55 57.2', 'M55 57.2C60 57.5 64 55.8 68 54S84 45.3 95 45.2L92 35'];
+const at = (x: number, y: number) => `--mx:${x}px;--my:${y}px`;
+---
+<section class="way dark" data-way>
+  <div class="way-map" role="img" aria-label="Drawn map: from Kullu and the airport up the Beas to Patlikuhal, across the river and up to the road from Naggar, then to base camp at Ghurdaur, between Naggar and the Ganpati Temple">
+    <svg class="way-land" viewBox="24 10 102 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={land} />
+    <svg class="way-roads" viewBox="24 10 102 84" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+      <path class="way-river" d="M-4 74C22 66 34 70 48 74S78 82 96 78 128 70 152 75" />
+      <path class="way-road" d="M-4 81C22 73 34 77 48 81S78 89 96 85 128 77 152 82M-4 47C12 45 26 47 38 52S56 59 68 54 88 43 104 46 132 52 152 48M48 81L50 73 46 69 54 66 49 63 57 61 55 57.2M95 45.2L92 35" />
+      {legs.map((d) => <path class="way-leg" d={d} pathLength="1" />)}
+      <g class="way-pin" style={at(30, 48.8)}><rect x="-5" y="-5" width="10" height="10" /><text x="-5" y="-15">Naggar</text></g>
+      <g class="way-pin" style={at(48, 81)}><rect x="-5" y="-5" width="10" height="10" /><text x="4" y="30" text-anchor="end">Patlikuhal</text></g>
+      <g class="way-pin" style={at(120, 49.6)}><rect x="-5" y="-5" width="10" height="10" /><text x="8" y="28" text-anchor="end">Ganpati Temple</text></g>
+      <g class="way-pin way-camp" style={at(92, 33.2)}><rect x="-8" y="-8" width="16" height="16" /><text y="-38" text-anchor="middle">Up North base camp</text><text class="small" y="-19" text-anchor="middle">GHURDAUR, 1,650 m</text></g>
+      <g class="way-pin" style={at(61, 64)}><text class="small">PATLIKUHAL TO</text><text class="small" y="17">NAGGAR ROAD</text></g>
+      <g class="way-pin" style={at(112, 68.6)}><text class="small" text-anchor="middle">BEAS RIVER</text></g>
+      <g class="way-pin" style={at(29, 82.5)}><text class="small">MANALI</text></g>
+      <g class="way-pin way-from" style={at(121, 86)}><text class="small" y="10" text-anchor="end">KULLU, AIRPORT</text></g>
+      <circle class="way-dot" r="1" />
+    </svg>
+  </div>
+  <div class="way-head"><h1 class="opener">Reaching us</h1><p class="label">The last stretch. Not to scale</p></div>
+  <ol class="way-steps">
+    {way.map((s, i) => <li class="way-step"><p class="label">{i + 1} of {way.length}</p><h2 class="sub">{s.name}</h2><p>{s.text}</p>{i === way.length - 1 && <Button look="white" href="https://www.google.com/maps/search/?api=1&query=Up+North+Ghurdaur+Naggar" text="Open in Google Maps" rel="noopener" target="_blank" />}</li>)}
+  </ol>
+</section>

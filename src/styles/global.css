@@ -500,3 +500,40 @@ p { text-wrap: pretty; }
 @media (min-width: 900px) { .portrait-to-come { aspect-ratio: 4 / 5; } }
 .team-rest { margin-top: 72px; row-gap: 56px; }
 .team-rest .ph { margin-bottom: 18px; } .team-rest .label { margin-block: 6px 10px; }
+
+/* ---------- the way to base camp: a pinned map that follows the road ---------- */
+.way { position: relative; }
+.way-map { position: sticky; top: var(--head); z-index: 1; height: 44svh; min-height: 280px; overflow: hidden; background: var(--night); }
+.way-map svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.way-land.moving { inset: 0 auto auto 0 !important; transform-origin: 0 0; will-change: transform; }
+.way-roads { --u: 0.24; stroke-linejoin: round; }
+.way-river { stroke: #80888a; stroke-width: 2.2; }
+.way-road { stroke: #fff; stroke-opacity: 0.6; stroke-width: calc(1.5px * var(--u)); }
+.way-leg { stroke: var(--orange); stroke-width: calc(3.5px * var(--u)); stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--l, 1)); }
+.way-dot { fill: var(--orange); r: calc(6px * var(--u)); visibility: hidden; } .way-dot.on { visibility: visible; }
+.way-pin { transform: translate(var(--mx), var(--my)) scale(var(--u)); }
+.way-pin rect { fill: var(--night); stroke: #fff; stroke-width: 1.75; }
+.way-pin text { transition: opacity 0.3s; } .way-pin.cut text { opacity: 0; }
+.way-camp rect { fill: var(--orange); stroke: none; }
+.way-pin text { font: 400 16px var(--sans); fill: #fff; stroke: var(--night); stroke-width: 6px; paint-order: stroke; }
+.way-pin text.small { font: 400 12px var(--mono); fill: #c9c6bc; } .way-from text.small { fill: var(--orange); }
+.way-head { padding: calc(var(--head) + 28px) var(--margin) 24px; } .way .label { color: var(--night-soft); } .way-head .label { margin-top: 12px; }
+.way-steps { padding: 12px var(--margin) 32px; }
+.way-step { display: grid; align-content: center; justify-items: start; gap: 10px; min-height: 30svh; padding-block: 20px; }
+.way-step .btn { margin-top: 10px; }
+.way.live .way-step { opacity: 0.35; transition: opacity 0.4s; } .way.live .way-step:is(.on, :focus-within) { opacity: 1; }
+@media (max-width: 899px) { .way { display: flex; flex-direction: column; } .way-head { order: -1; } }
+@media (min-width: 900px) {
+  .way { display: grid; grid-template-columns: 4fr 8fr; grid-template-rows: auto 1fr; }
+  .way-map { grid-column: 2; grid-row: 1 / 3; top: 0; height: 100svh; }
+  .way-map::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 12%; z-index: 1; background: linear-gradient(90deg, var(--night), transparent); }
+  .way-head { grid-column: 1; grid-row: 1; padding: calc(var(--head) + var(--nav) + 56px) 0 0 var(--margin); } .way-head .opener { white-space: nowrap; font-size: clamp(3rem, 5.2vw, 6rem); }
+  .way-steps { grid-column: 1; grid-row: 2; padding: 0 24px 14svh var(--margin); }
+  .way-step { min-height: 46svh; gap: 14px; } .way-step p:not(.label) { max-width: 34ch; }
+  .way-pin text { font-size: 19px; } .way-pin text.small { font-size: 13px; }
+}
+@media (max-width: 899px) {
+  .far-table > li { grid-template-columns: 1fr auto; align-items: baseline; } .far-table > li > p:not(.title) { grid-column: 1 / -1; grid-row: 2; } .far-table .title { font-size: var(--t-sub); }
+  .way-home .ph { aspect-ratio: 4 / 3; min-height: 0; } .way-home .ph img { position: absolute; inset: 0; }
+}
+@media (min-width: 900px) { .way-home .ph img { position: absolute; inset: 0; } }

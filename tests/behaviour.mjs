@@ -41,7 +41,7 @@ const tests = {
   'sideways run moves as the page scrolls': async () => {
     const p = await open(desk, ''); const x = () => p.$eval('.run-track', (t) => t.getBoundingClientRect().left);
     const y = await p.$eval('[data-run]', (r) => r.getBoundingClientRect().top + scrollY); await p.evaluate((v) => scrollTo(0, v), y); await p.waitForTimeout(500); const a = await x();
-    await p.evaluate((v) => scrollTo(0, v + 700), y); await p.waitForTimeout(700); assert.ok((await x()) < a - 200);
+    await p.evaluate((v) => scrollTo(0, v + 700), y); await p.waitForFunction((a) => document.querySelector('.run-track').getBoundingClientRect().left < a - 200, a, { timeout: 15000 });
   },
   'chapter buttons move to their chapter': async () => {
     const p = await open(desk, ''); await p.evaluate(() => document.querySelector('[data-chapters]').scrollIntoView()); await p.waitForTimeout(300);
@@ -96,6 +96,18 @@ const tests = {
     const all = await p.$$eval('.ring-names span', (l) => { const t = parseFloat(document.querySelector('.ring').style.getPropertyValue('--turn')); return l.map((s, i) => ({ off: Math.abs((((((i + 0.5) * 360) / l.length + t + 180) % 360) + 360) % 360 - 180), seen: +getComputedStyle(s).opacity })); });
     assert.equal(all.filter((n) => n.seen > 0.1).length, 1); assert.ok(all.find((n) => n.seen > 0.9).off < 5);
     await p.waitForFunction(() => [...document.querySelectorAll('.ring-names span')].every((s) => getComputedStyle(s).opacity < 0.05), null, { timeout: 25000 }); // and it goes again
+  },
+  'map to base camp fits the screen and follows the steps': async () => {
+    for (const o of [desk, phone]) {
+      const p = await open(o, 'reach/'); await p.waitForSelector('.way.live'); const w = o.viewport.width;
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), w); const m = await p.locator('.way-map').boundingBox(); assert.ok(m.x >= 0 && m.x + m.width <= w + 0.5, 'the map is wider than the screen');
+      const leg = () => p.$$eval('.way-leg', (l) => l.map((e) => +e.style.getPropertyValue('--l'))); assert.equal((await leg())[2], 0);
+      await p.locator('.way-step').last().evaluate((e) => { const r = e.getBoundingClientRect(); scrollTo(0, scrollY + r.top + r.height / 2 - innerHeight * (innerWidth < 900 ? 0.74 : 0.45)); });
+      await p.waitForFunction(() => [...document.querySelectorAll('.way-leg')].every((e) => e.style.getPropertyValue('--l') === '1.0000'), null, { timeout: 15000 });
+      for (const name of ['.way-camp rect', '.way-camp text']) { const b = await p.locator(name).first().boundingBox(); assert.ok(b.x > 0 && b.x + b.width < w && b.y > 55, 'base camp is not in view at the end'); }
+      assert.equal(await p.$eval('.way-step.on h2', (e) => e.textContent), 'Base camp, Ghurdaur');
+    }
+    const p = await open({ ...phone, reducedMotion: 'reduce' }, 'reach/'); assert.equal(await p.locator('.way.live').count(), 0); assert.equal(await p.locator('.way-dot.on').count(), 0);
   },
   'header stays black down the page': async () => {
     for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }
