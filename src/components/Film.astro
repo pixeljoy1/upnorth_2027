@@ -1,0 +1,19 @@
+---
+import Photo from './Photo.astro';
+import { film } from '../data/film';
+import { to } from '../lib/paths';
+/** The last picture on Home: a full screen of changing film that stays while the logo passes and the footer rises over it. The photograph shows until the film plays, and instead of it when it cannot. */
+const clips = film.clips.map(({ wide, small, from, play, rate, focus }) => ({ wide, small, from, play, rate, focus }));
+---
+<div class="film" data-film={JSON.stringify(clips)}>
+  <div class="film-back" aria-hidden="true"><Photo name="glacier-camp-wide" class="fill" decorative /><video muted playsinline preload="none" tabindex="-1"></video><video muted playsinline preload="none" tabindex="-1"></video></div>
+  <div class="film-front">
+    <div class="film-hold"><div class="film-mark">
+      <img src={to('/logos/up-north-white.png')} alt="" width="852" height="314" loading="lazy" />
+      <figure><blockquote class="sub">“…going to the mountains is going home…”</blockquote><figcaption class="label">John Muir, Our National Parks, 1901</figcaption></figure>
+      <div class="film-foot"><button class="label" type="button" data-film-pause hidden>Pause film</button></div>
+    </div></div>
+    <ul class="film-facts label">{film.facts.map((f) => <li>{f}</li>)}</ul>
+    <slot />
+  </div>
+</div>

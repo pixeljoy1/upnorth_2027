@@ -1,0 +1,48 @@
+---
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import type { CollectionEntry } from 'astro:content';
+import { metres, to } from '../lib/paths';
+import RoadDash, { type Ride } from './RoadDash.astro';
+/** Scroll through the route day by day. Data: public/terrain/<name>.json. Drawing: src/scripts/route3d.ts. */
+interface Props { journey: CollectionEntry<'journeys'> }
+const { journey: j } = Astro.props;
+const { days, dayWord } = j.data.itinerary;
+const file = fs.readFileSync(`public/terrain/${j.data.terrain}.json`, 'utf8'), stamp = createHash('sha1').update(file).digest('hex').slice(0, 8); // a changed route gets a new address, so no phone keeps an old one
+const land = JSON.parse(file) as { status: 'schematic' | 'surveyed' | 'mapped' | 'indicative'; times?: number; note: string; route: number[][]; ride?: Ride; places: { id?: string; name: string; alt: number | null; at: number; pass?: boolean }[] };
+const note = {
+  schematic: 'Schematic drawing. Not for navigation.',
+  surveyed: 'Real ground, recorded track. Not for navigation.',
+  mapped: `Real ground, real road. Heights drawn ${land.times} times taller. Not for navigation.`,
+  indicative: 'Real ground, indicative line. Not a guide to the climb.',
+}[land.status];
+const climb = land.status === 'indicative';
+// the height scale beside a climb: every camp at its height, names kept apart
+const low = climb ? land.places[0].alt ?? land.route[0][3] : 0, high = climb ? land.places.at(-1)!.alt! : 1;
+let floor = -1;
+const marks = climb ? land.places.map((p) => ({ ...p, at: ((p.alt ?? land.route[p.at][3]) - low) / (high - low) })).map((p) => { const label = Math.max(p.at, floor); floor = label + 0.105; return { ...p, label }; }) : [];
+const over = Math.max(0, (marks.at(-1)?.label ?? 1) - 1); for (let i = marks.length - 1, cap = 1; over && i >= 0; i--) { marks[i].label = Math.min(marks[i].label, cap); cap = marks[i].label - 0.105; }
+const opening = { treks: 'One trek', cycling: 'One ride', climbing: 'One climb', jeep: 'One road' }[j.data.activity];
+const cards = (j.data.story ?? days.map((_, i) => ({ days: [i + 1], path: '', title: undefined, text: undefined }))).map((c) => {
+  const [a, b = a] = c.days, d = days[a - 1], many = b > a;
+  for (const id of c.path.split(' ').filter(Boolean)) if (!land.places.some((p) => p.id === id)) throw new Error(`${j.id}: the 3D route has no stop called ${id}`);
+  // several days on one card show a height only when they reach the top
+  const high = !many || days[a - 1].altitude === j.data.facts.altitude ? d.altitude ?? 0 : 0;
+  return { path: c.path, day: many ? `${dayWord}s ${a} ${b - a > 1 ? 'to' : 'and'} ${b}` : `${dayWord} ${a}`, title: c.title ?? d.title, text: c.text ?? d.text, effort: many ? null : d.effort, high };
+});
+---
+<section class:list={['route3d dark', land.ride && 'has-dash']} data-route3d={`${to(`/terrain/${j.data.terrain}.json`)}?v=${stamp}`} aria-label={`The route of ${j.data.name}, day by day`}>
+  <div class="route3d-pin" aria-hidden={land.ride ? undefined : 'true'}>
+    <img class="route3d-flat" src={to(`/drawings/${j.data.terrain}-route.svg`)} alt="" loading="lazy" />
+    <canvas></canvas>
+    <div class="route3d-tags"></div>
+    <div class="route3d-hud"><span class="label" data-hud-day>Start</span><strong data-hud-alt>{metres(j.data.profile.points[0].altitude)}</strong>{climb && <span class="label" data-hud-gain>0 m above the start</span>}</div>
+    {climb && <ol class="height" style="--at:0">{marks.map((m) => <li data-stop={m.id} class:list={[m.pass && 'top']} style={`--h:${m.at.toFixed(3)};--l:${m.label.toFixed(3)}`}><span>{m.name}{m.alt && <small>{metres(m.alt)}</small>}</span></li>)}</ol>}
+    {land.ride && <RoadDash kind={j.data.activity === 'jeep' ? 'jeep' : 'bike'} ride={land.ride} places={land.places} />}
+    <p class="route3d-note label">{note}</p>
+  </div>
+  <div class="route3d-steps">
+    <div class="route3d-step first" data-step="0" data-path={cards[0].path.split(' ')[0]} data-day="Start"><div class="route3d-card"><p class="label kicker">{opening}, drawn in full</p><h2 class="opener">{j.data.name}</h2></div></div>
+    {cards.map((c, i) => <div class="route3d-step" data-step={i + 1} data-path={c.path} data-day={c.day}><div class="route3d-card"><p class="label kicker">{c.day}</p><h3 class="sub">{c.title}</h3><p>{c.text}</p>{(c.effort || c.high > 0) && <p class="label" style="margin-top:14px">{c.effort}{c.effort && c.high > 0 && ', '}{c.high > 0 && <span class="m">{metres(c.high)}</span>}</p>}{i === cards.length - 1 && land.status !== 'schematic' && <p class="route3d-credit label">Heights: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain Tiles</a>.{(land.status === 'mapped' || land.note.includes('OpenStreetMap')) && <> {climb ? 'Trail' : 'Roads'}: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.</>}</p>}</div></div>)}
+  </div>
+</section>

@@ -1,0 +1,175 @@
+{
+  "name": "Leh and Ladakh",
+  "activity": "jeep",
+  "order": 2,
+  "feature": true,
+  "region": "Manali, Lahaul, Ladakh, Kashmir",
+  "summary": "The great road north from Manali, to Pangong, Nubra and, if you like, on to Kashmir.",
+  "intro": "Finish in Leh, return to Manali, or carry on to Srinagar. The first days are the same.",
+  "facts": {
+    "days": "8-10 days",
+    "altitude": 5359,
+    "grade": null,
+    "gradeLevel": null,
+    "season": {
+      "label": "Jun-Sep",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "longestDay": "322 km, 10-11 hours",
+    "skill": null
+  },
+  "photo": "road",
+  "stops": [
+    "Manali",
+    "Lahaul",
+    "Ladakh",
+    "Kashmir"
+  ],
+  "itinerary": {
+    "status": "confirmed",
+    "note": "Taken from the Manali to Srinagar plan on the current website and shortened. Two shorter versions end in Leh (8 days) or return to Manali (10 days). Joydeep chose the current website as the source on 26 December 2026.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Arrive in Naggar",
+        "altitude": 1650,
+        "effort": null,
+        "text": "The castle, the Roerich Art Gallery and the old temples."
+      },
+      {
+        "title": "Naggar to Keylong or Jispa",
+        "altitude": 3978,
+        "effort": "115 km, 5-6 hours",
+        "text": "Over Rohtang and down to the Chandra river."
+      },
+      {
+        "title": "Keylong to Leh",
+        "altitude": 5350,
+        "effort": "322 km, 10-11 hours",
+        "text": "A long day and an early start: Baralacha La, Lachung La and Taglang La."
+      },
+      {
+        "title": "Around Leh",
+        "altitude": 3500,
+        "effort": null,
+        "text": "Leh Palace, Shey and the monasteries."
+      },
+      {
+        "title": "To Pangong Lake and back",
+        "altitude": 4267,
+        "effort": "154 km each way",
+        "text": "Over Chang La to the long blue lake."
+      },
+      {
+        "title": "Leh to Nubra",
+        "altitude": 5359,
+        "effort": "150 km, 5-6 hours",
+        "text": "Over Khardung La to Diskit and the dunes at Hundar."
+      },
+      {
+        "title": "Nubra to Leh",
+        "altitude": 3500,
+        "effort": "150 km, 5-6 hours",
+        "text": "Back over the pass."
+      },
+      {
+        "title": "Leh to Kargil",
+        "altitude": 4147,
+        "effort": "230 km, 7-8 hours",
+        "text": "Past Lamayuru and over Fotu La."
+      },
+      {
+        "title": "Kargil to Srinagar",
+        "altitude": 3450,
+        "effort": "204 km, 6-7 hours",
+        "text": "Through Drass and over Zoji La to Kashmir."
+      },
+      {
+        "title": "Leave Srinagar",
+        "altitude": 1585,
+        "effort": null,
+        "text": "The programme ends."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": [
+      {
+        "label": "Arrive in Naggar",
+        "at": 0,
+        "altitude": 1650
+      },
+      {
+        "label": "Naggar to Keylong or Jispa",
+        "at": 11.1,
+        "altitude": 3978
+      },
+      {
+        "label": "Keylong to Leh",
+        "at": 22.2,
+        "altitude": 5350
+      },
+      {
+        "label": "Around Leh",
+        "at": 33.3,
+        "altitude": 3500
+      },
+      {
+        "label": "To Pangong Lake and back",
+        "at": 44.4,
+        "altitude": 4267
+      },
+      {
+        "label": "Leh to Nubra",
+        "at": 55.6,
+        "altitude": 5359
+      },
+      {
+        "label": "Nubra to Leh",
+        "at": 66.7,
+        "altitude": 3500
+      },
+      {
+        "label": "Leh to Kargil",
+        "at": 77.8,
+        "altitude": 4147
+      },
+      {
+        "label": "Kargil to Srinagar",
+        "at": 88.9,
+        "altitude": 3450
+      },
+      {
+        "label": "Leave Srinagar",
+        "at": 100,
+        "altitude": 1585
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "8, 10 or 10 days",
+    "altitude": 5578,
+    "season": "June to September",
+    "grade": null
+  },
+  "oldAddresses": [
+    "/package/manali-leh-srinagar/",
+    "/package/manali-leh-manali/",
+    "/package/manali-leh-jeep-tours/"
+  ]
+}

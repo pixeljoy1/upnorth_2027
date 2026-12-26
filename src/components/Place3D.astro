@@ -1,0 +1,48 @@
+---
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import sky from '../data/skyline.json';
+import { metres, to } from '../lib/paths';
+import Arrow from './Arrow.astro';
+/** The ground around base camp, turned as you read. Data: `npm run place`. Drawing: src/scripts/place3d.ts. Not a way to reach us: that is Way.astro. */
+const file = fs.readFileSync('public/terrain/base-camp.json', 'utf8'), stamp = createHash('sha1').update(file).digest('hex').slice(0, 8);
+const land = JSON.parse(file) as { camp: number; times: number; places: { id: string; name: string; kind: string; alt: number | null; km: number; to: number; up: number }[] };
+const way = (b: number) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(b / 45) % 8];
+const cards = [
+  { id: 'all', kicker: 'Around base camp', title: 'Where we stand', text: 'Real ground, 50 km from end to end, turning around our own gate.' },
+  { id: 'river', kicker: 'The valley', title: 'Above the Beas', text: 'The river runs south, just below camp. On both sides the ridges pass 4,000 m within 14 km.' },
+  { id: 'day', kicker: 'The first easy day', title: 'Close to the gate', text: "A castle, a painter's house, an old temple and a waterfall, while your group gets used to the height." },
+  { id: 'valley', kicker: 'Up the valley', title: 'Manali and Solang', text: 'Deodar forest around Hadimba. Snow in winter and paragliding in season at Solang.' },
+  { id: 'pass', kicker: 'The trek', title: 'The pass above camp', text: 'Chanderkhani Pass is the high point of our marquee trek.', link: ['/treks/chanderkhani-pass/', 'See the trek'] },
+  { id: 'peak', kicker: 'The climbs', title: 'Three summits within 33 km', text: 'Each stands behind the first ridges. The skyline shows where to look.', link: ['/climbing/', 'See every climb'] },
+];
+// one turn of the skyline, one unit to a degree in both directions, drawn three times over so that it can go round
+const turn = (band: number[], k: number) => band.map((_, i) => `${i + k * 360} ${-Math.max(-3, band[i])}`).join('L');
+const ridge = (band: number[]) => [0, 1, 2].map((k) => turn(band, k)).join('L');
+const ticks = Array.from({ length: 73 }, (_, i) => i * 15);
+---
+<section class="route3d place dark" data-place3d={`${to('/terrain/base-camp.json')}?v=${stamp}`} aria-label="The ground around base camp">
+  <div class="route3d-pin" aria-hidden="true">
+    <img class="route3d-flat" src={to('/drawings/base-camp-ground.svg')} alt="" loading="lazy" />
+    <canvas></canvas>
+    <div class="route3d-tags"></div>
+    <div class="route3d-hud"><span class="label">Looking</span><strong data-place-way>N</strong><span class="label" data-place-deg>0°</span></div>
+    <div class="skyline">
+      <div class="skyline-view"><svg viewBox="0 -33 1080 41" preserveAspectRatio="none">
+        {sky.bands.map((_, i) => 3 - i).map((i) => <path class={`far${i}`} d={`M0 4L${ridge(sky.bands[i])}L1079 4Z`} />)}
+        {[0, 1, 2].map((k) => sky.marks.map((m, i) => <g class="skyline-mark" data-mark={m.id}><path d={`M${m.to + k * 360} ${-(i % 2 ? 25.4 : 29)}V${-m.edge}`} /><path class="behind" d={`M${m.to + k * 360} ${-m.edge}V${-m.a}`} /><text x={m.to + k * 360} y={-(i % 2 ? 26.2 : 29.8)}>{m.name}</text></g>))}
+        {ticks.map((t) => <g class="skyline-tick"><path d={`M${t} 4V${t % 45 ? 2.8 : 1.8}`} />{t % 45 === 0 && t < 1080 && <text x={t} y="7.6">{way(t % 360)}</text>}</g>)}
+      </svg></div>
+      <p class="label">The skyline from camp<span>, worked out from ground heights. Dotted: behind the ridge</span></p>
+    </div>
+    <p class="route3d-note label">Real ground. Heights drawn {land.times} times taller. Not for navigation.</p>
+  </div>
+  <div class="route3d-steps">
+    {cards.map((c, i) => { const list = land.places.filter((p) => p.kind === c.id); return <div class:list={['route3d-step', !i && 'first']} data-step={c.id}><div class="route3d-card">
+      <p class="label kicker">{c.kicker}</p>{i ? <h3 class="sub">{c.title}</h3> : <h2 class="opener">{c.title}</h2>}<p>{c.text}</p>
+      {list.length > 0 && <><ul class="place-list">{list.map((p) => <li><button type="button" data-see={p.id}><span>{p.name}{p.alt && <small>{metres(p.alt)}</small>}</span><span class="m">{p.km} km {way(p.to)}</span><span class="m">+{p.up.toLocaleString('en-IN')} m</span></button></li>)}</ul><p class="label place-key">Straight line from camp, and height above it</p></>}
+      {c.link && <a class="place-link" href={to(c.link[0])}>{c.link[1]} <Arrow /></a>}
+      {i === cards.length - 1 && <p class="route3d-credit label">Heights: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain Tiles</a>. River and places: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.</p>}
+    </div></div>; })}
+  </div>
+</section>

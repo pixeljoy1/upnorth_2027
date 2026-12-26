@@ -1,0 +1,21 @@
+---
+import Photo from './Photo.astro';
+import Button from './Button.astro';
+import Ridge from './Ridge.astro';
+import Film from './Film.astro';
+import Foot from './Foot.astro';
+import { to } from '../lib/paths';
+/** Home closes on the film, every other page on the glacier camp. The black grid after it is the same. */
+const { home = false } = Astro.props as { home?: boolean };
+---
+<footer>
+  {home ? <Film><Foot /></Film> : <Fragment>
+  <div class="foot-quote over">
+    <Photo name="glacier-camp-wide" class="fill shade" drift decorative />
+    <p class="quote" data-in>“…going to the mountains is going home…”</p>
+    <p class="label" style="color:#fff">John Muir<br />Our National Parks, 1901</p>
+    <div><Button href={to('/plan/')} look="white" text="Plan with us" /></div>
+    <Ridge seed={28} fill="var(--ink)" stroke="rgb(255 255 255 / 0.5)" />
+  </div>
+  <Foot /></Fragment>}
+</footer>

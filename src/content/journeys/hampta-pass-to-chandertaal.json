@@ -1,0 +1,112 @@
+{
+  "name": "Hampta Pass to Chandertaal",
+  "activity": "treks",
+  "order": 8,
+  "feature": false,
+  "region": "Kullu valley, Lahaul and Spiti",
+  "summary": "Out of the green Kullu valley, over a pass, and into the bare country of Lahaul.",
+  "intro": "An old shepherds' route. One side is forest and pasture, the other is rock and river, and it ends at the lake they call the moon lake.",
+  "facts": {
+    "days": "5 days",
+    "altitude": 4270,
+    "grade": "Moderate",
+    "gradeLevel": 2,
+    "season": {
+      "label": "Jun-Oct",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "longestDay": "7-8 hours",
+    "skill": null
+  },
+  "photo": "trek-chandertaal",
+  "itinerary": {
+    "status": "confirmed",
+    "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Naggar to Chhika",
+        "altitude": 3100,
+        "effort": "3-4 hours",
+        "text": "By road to Jobri Nala, then on foot through meadow, spruce and birch."
+      },
+      {
+        "title": "Chhika to Bhalu ka Ghera",
+        "altitude": 3530,
+        "effort": "4-5 hours",
+        "text": "Grassy banks and coloured rock below the pass. The name means the bear's den."
+      },
+      {
+        "title": "Over Hampta Pass to Shelaa Ghoru",
+        "altitude": 4270,
+        "effort": "7-8 hours",
+        "text": "A steep climb to the pass, with close views of Deo Tibba and Indrasan. A steep way down and a stream crossing to a cold camp (4,000 m)."
+      },
+      {
+        "title": "Shelaa Ghoru to Chhatru",
+        "altitude": 3500,
+        "effort": "4-5 hours",
+        "text": "An easy walk down to the Chandra river, with one stream to cross with care."
+      },
+      {
+        "title": "To Chandertaal and home",
+        "altitude": 4270,
+        "effort": null,
+        "text": "By road along the Chandra to the lake (43 km), then back over the hills to Manali and Naggar."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": [
+      {
+        "label": "Naggar to Chhika",
+        "at": 0,
+        "altitude": 3100
+      },
+      {
+        "label": "Chhika to Bhalu ka Ghera",
+        "at": 25,
+        "altitude": 3530
+      },
+      {
+        "label": "Over Hampta Pass to Shelaa Ghoru",
+        "at": 50,
+        "altitude": 4270
+      },
+      {
+        "label": "Shelaa Ghoru to Chhatru",
+        "at": 75,
+        "altitude": 3500
+      },
+      {
+        "label": "To Chandertaal and home",
+        "at": 100,
+        "altitude": 4270
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "5 days",
+    "altitude": 4270,
+    "season": "June to October",
+    "grade": "Moderate"
+  },
+  "oldAddresses": [
+    "/package/hamta-pass-chandertaal-lake-of-moon-trek-4270-mts/"
+  ]
+}

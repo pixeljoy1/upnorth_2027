@@ -1,0 +1,91 @@
+{
+  "name": "Beas Kund",
+  "activity": "treks",
+  "order": 6,
+  "feature": false,
+  "region": "Kullu valley",
+  "summary": "To the small glacier lake where the river Beas begins.",
+  "intro": "A short trek with big mountains on every side. The trail follows the river most of the way, through meadow, birch and rhododendron.",
+  "facts": {
+    "days": "3 days",
+    "altitude": 3660,
+    "grade": "Moderate",
+    "gradeLevel": 2,
+    "season": {
+      "label": "May-Oct",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "note": "Snow usually lies around the lake until the end of May."
+    },
+    "longestDay": "6-7 hours",
+    "skill": null
+  },
+  "photo": "trek-beas-kund",
+  "itinerary": {
+    "status": "confirmed",
+    "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Naggar to Dhundi and Bakerthatch",
+        "altitude": 3350,
+        "effort": null,
+        "text": "A drive through Solang to Dhundi (2,840 m), then a gentle climb over streams to camp at Bakerthatch."
+      },
+      {
+        "title": "To Beas Kund and back",
+        "altitude": 3660,
+        "effort": "6-7 hours",
+        "text": "Over moraine and loose rock to the lake, in sight of Friendship Peak and Hanuman Tibba. Back to camp."
+      },
+      {
+        "title": "Bakerthatch to Naggar",
+        "altitude": 1650,
+        "effort": "4-5 hours",
+        "text": "Down to Dhundi, then by vehicle."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": [
+      {
+        "label": "Naggar to Dhundi and Bakerthatch",
+        "at": 0,
+        "altitude": 3350
+      },
+      {
+        "label": "To Beas Kund and back",
+        "at": 50,
+        "altitude": 3660
+      },
+      {
+        "label": "Bakerthatch to Naggar",
+        "at": 100,
+        "altitude": 1650
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "3 days",
+    "altitude": 3660,
+    "season": "May to October",
+    "grade": "Moderate"
+  },
+  "oldAddresses": [
+    "/package/beas-kund-trek-3660-mts/"
+  ]
+}

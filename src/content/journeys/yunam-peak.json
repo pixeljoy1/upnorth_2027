@@ -1,0 +1,139 @@
+{
+  "name": "Yunam Peak",
+  "activity": "climbing",
+  "order": 3,
+  "feature": false,
+  "region": "Baralacha La, Lahaul",
+  "summary": "Over 6,000 m on snow and scree, with no technical climbing.",
+  "intro": "Base camp is close to the Manali to Leh road. What the climb asks for is fitness and patience with the height.",
+  "facts": {
+    "days": "8 days",
+    "altitude": 6110,
+    "grade": "Moderate",
+    "gradeLevel": 2,
+    "season": {
+      "label": "Jul-Sep",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "longestDay": null,
+    "skill": "None, but good fitness"
+  },
+  "photo": null,
+  "terrain": "yunam-peak",
+  "story": [
+    {"days": [1, 2], "title": "Naggar to Jispa", "text": "Preparation at base camp, then by road through Keylong. Night in a hotel.", "path": "bharatpur"},
+    {"days": [3], "path": "bharatpur"},
+    {"days": [4, 5], "title": "Up to camp 1", "text": "One load ferry, then the move up.", "path": "bharatpur camp1 bharatpur camp1"},
+    {"days": [6], "path": "camp1 summitcamp"},
+    {"days": [7], "path": "summitcamp top camp1"},
+    {"days": [8], "path": "camp1 bharatpur"}
+  ],
+  "itinerary": {
+    "status": "confirmed",
+    "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Arrive in Naggar",
+        "altitude": 1650,
+        "effort": null,
+        "text": "Acclimatisation walk and preparation."
+      },
+      {
+        "title": "Naggar to Jispa",
+        "altitude": 3200,
+        "effort": null,
+        "text": "By road through Keylong. Night in a hotel."
+      },
+      {
+        "title": "Jispa to Bharatpur",
+        "altitude": 4900,
+        "effort": null,
+        "text": "Over Baralacha La. Base camp near the road."
+      },
+      {
+        "title": "Carry to camp 1",
+        "altitude": null,
+        "effort": null,
+        "text": "Load ferry."
+      },
+      {
+        "title": "Move to camp 1",
+        "altitude": null,
+        "effort": null,
+        "text": "Set up camp 1."
+      },
+      {
+        "title": "Move to summit camp",
+        "altitude": null,
+        "effort": null,
+        "text": "Set up the high camp."
+      },
+      {
+        "title": "Summit day",
+        "altitude": 6110,
+        "effort": null,
+        "text": "To the top and back to camp 1."
+      },
+      {
+        "title": "Return to Naggar",
+        "altitude": 1650,
+        "effort": null,
+        "text": "Down to base camp, then by road."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": [
+      {
+        "label": "Arrive in Naggar",
+        "at": 0,
+        "altitude": 1650
+      },
+      {
+        "label": "Naggar to Jispa",
+        "at": 25,
+        "altitude": 3200
+      },
+      {
+        "label": "Jispa to Bharatpur",
+        "at": 50,
+        "altitude": 4900
+      },
+      {
+        "label": "Summit day",
+        "at": 75,
+        "altitude": 6110
+      },
+      {
+        "label": "Return to Naggar",
+        "at": 100,
+        "altitude": 1650
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "8 days",
+    "altitude": 6110,
+    "season": "July to September",
+    "grade": "Moderate (non technical)"
+  },
+  "oldAddresses": [
+    "/package/yunam-peak/"
+  ]
+}

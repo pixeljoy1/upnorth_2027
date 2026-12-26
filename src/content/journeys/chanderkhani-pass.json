@@ -1,0 +1,113 @@
+{
+  "name": "Chanderkhani Pass",
+  "activity": "treks",
+  "order": 1,
+  "feature": true,
+  "region": "Kullu valley",
+  "summary": "From old Naggar, through pine and oak, to long views of the Dhauladhar and Pir Panjal.",
+  "intro": "Every trek we run has a line like this: a village, a forest, a high camp and a pass. This one starts on foot from Naggar, minutes from our own base camp.",
+  "facts": {
+    "days": "4 days",
+    "altitude": 3600,
+    "grade": "Moderate",
+    "gradeLevel": 2,
+    "season": {
+      "label": "Apr-Oct",
+      "months": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "note": "Snow usually lies on the pass until the end of May."
+    },
+    "longestDay": "6-7 hours",
+    "skill": "None"
+  },
+  "photo": "trek-chanderkhani",
+  "terrain": "chanderkhani",
+  "itinerary": {
+    "status": "confirmed",
+    "note": "Four days as on the current website. Joydeep chose the current website as the source on 26 December 2026.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Naggar to Ghan Kraree",
+        "altitude": 2800,
+        "effort": "5-6 hours",
+        "text": "Old villages, meadows, then thick forest of pine and oak. First night in camp."
+      },
+      {
+        "title": "Ghan Kraree to Chaklani",
+        "altitude": 3260,
+        "effort": "4-5 hours",
+        "text": "A steep climb through pine, oak and birch, then gently up over grass to Chaklani, an open field with the ranges all around."
+      },
+      {
+        "title": "To the pass and back",
+        "altitude": 3600,
+        "effort": "6-7 hours",
+        "text": "Gradually uphill, on snow early in the season. The Dhauladhar and Pir Panjal stand in full view from the top. Back to Chaklani by evening."
+      },
+      {
+        "title": "Down to Naggar",
+        "altitude": 1650,
+        "effort": "5-6 hours",
+        "text": "Down through meadow, oak and pine, and past the old villages of the valley."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": true,
+    "points": [
+      {
+        "label": "Naggar",
+        "at": 0,
+        "altitude": 1650
+      },
+      {
+        "label": "Ghan Kraree",
+        "at": 25,
+        "altitude": 2800
+      },
+      {
+        "label": "Chaklani",
+        "at": 45.5,
+        "altitude": 3260
+      },
+      {
+        "label": "Chanderkhani Pass",
+        "at": 61.4,
+        "altitude": 3600
+      },
+      {
+        "label": "Chaklani",
+        "at": 75,
+        "altitude": 3260
+      },
+      {
+        "label": "Naggar",
+        "at": 100,
+        "altitude": 1650
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "4 days",
+    "altitude": 3600,
+    "season": "April to October",
+    "grade": "Moderate"
+  },
+  "oldAddresses": [
+    "/package/chanderkhani-pass-trek-3600-mts/"
+  ]
+}

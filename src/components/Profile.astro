@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { metres } from '../lib/paths';
+interface Props { profile: CollectionEntry<'journeys'>['data']['profile']; name: string }
+const { profile, name } = Astro.props;
+const P = profile.points;
+const lo = Math.floor((Math.min(...P.map((p) => p.altitude)) - 300) / 500) * 500;
+const hi = Math.ceil((Math.max(...P.map((p) => p.altitude)) + 100) / 500) * 500;
+const span = P[P.length - 1].at - P[0].at || 1;
+const W = 1100, top = 120, bottom = 400;
+const x = (a: number) => 60 + ((a - P[0].at) / span) * (W - 130);
+const y = (h: number) => bottom - ((h - lo) / (hi - lo)) * (bottom - top);
+const line = `M${P.map((p) => `${x(p.at).toFixed(1)} ${y(p.altitude).toFixed(1)}`).join('L')}`;
+const grid = []; for (let g = lo + (hi - lo > 2500 ? 1000 : 500); g < hi; g += hi - lo > 2500 ? 1000 : 500) grid.push(g);
+const long = P.length > 8;
+// The two ends are named under the line, the days between above it.
+const off = (i: number) => (i === 0 || i === P.length - 1 ? [24, 42] : i % 2 ? [-50, -32] : [-32, -14]);
+const show = (p: (typeof P)[number], i: number) => !long || p.pass || i === 0 || p.label === 'Leh';
+---
+<div class="profile" data-progress role="img" aria-label={`Height profile of ${name}: ${P.map((p) => `${p.label} ${p.altitude} metres`).join(', ')}.`} tabindex="0">
+  <svg viewBox={`0 0 ${W} 440`} aria-hidden="true">
+    {grid.map((g) => <><path d={`M0 ${y(g)}H${W}`} stroke="currentColor" stroke-opacity="0.16" /><text x="0" y={y(g) - 6}>{metres(g)}</text></>)}
+    <path class="area" d={`${line}L${x(P[P.length - 1].at)} ${bottom}L${x(P[0].at)} ${bottom}Z`} />
+    <path class="route" pathLength="1" d={line} />
+    {P.map((p, i) => <><circle class={p.pass ? 'pass' : ''} cx={x(p.at)} cy={y(p.altitude)} r={show(p, i) ? 5 : 3.5} />
+      {show(p, i) && (long && i > 0
+        ? <text class="name" transform={`translate(${x(p.at) + 4} ${y(p.altitude) - 14}) rotate(-42)`}>{p.label}</text>
+        : <><text class="name" x={x(p.at)} y={y(p.altitude) + off(i)[0]} text-anchor={i === 0 ? 'start' : i === P.length - 1 ? 'end' : 'middle'}>{p.label.length > 24 ? `Day ${i + 1}` : p.label}</text><text x={x(p.at)} y={y(p.altitude) + off(i)[1]} text-anchor={i === 0 ? 'start' : i === P.length - 1 ? 'end' : 'middle'}>{metres(p.altitude)}</text></>)}</>)}
+    {profile.unit === 'km' && <><text x={x(0)} y="428">0 KM</text>{P.filter((p) => p.label === 'Leh').map((p) => <text x={x(p.at)} y="428" text-anchor="middle">{p.at} KM</text>)}</>}
+  </svg>
+</div>

@@ -1,0 +1,35 @@
+{
+  "name": "up-north-website",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:content": "node scripts/check-content.mjs",
+    "test": "node tests/check.mjs",
+    "test:behaviour": "node tests/behaviour.mjs",
+    "photos:fetch": "node scripts/fetch-old-photos.mjs",
+    "photo": "node scripts/tone-photo.mjs",
+    "terrain": "node scripts/build-terrain.mjs",
+    "route": "node scripts/build-route.mjs",
+    "place": "node scripts/build-place.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.188.0",
+    "playwright": "^1.63.0",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  }
+}

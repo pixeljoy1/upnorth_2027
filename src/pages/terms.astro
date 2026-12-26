@@ -1,0 +1,28 @@
+---
+import Trail from '../components/Trail.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { booking, cancelling, house, houseLead, privacy, refunds, times } from '../data/terms';
+const parts = [['booking', 'Booking'], ['cancelling', 'Cancelling'], ['refunds', 'Refunds'], ['house-rules', 'House rules'], ['on-the-trail', 'On the trail'], ['privacy', 'Privacy']];
+const lines = (t: string | string[]) => [t].flat();
+---
+<Base plain title="Terms and policies" description="Booking, cancelling, refunds, house rules at base camp and privacy.">
+  <div class="wrap section" style="padding-top:calc(var(--head) + var(--nav) + 72px)">
+    <Trail here="Terms and policies" /><h1 class="title">Terms and policies</h1>
+    <div class="cols terms">
+      <nav class="c4 terms-nav" aria-label="On this page"><ul>{parts.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}</ul></nav>
+      <div class="terms-body">
+        <section id="booking"><h2 class="sub">Booking</h2>{booking.map((t) => <p>{t}</p>)}
+          <dl class="blocks two">{times.map((t) => <div><dt>{t.name}, {t.time}</dt><dd>{t.text}</dd></div>)}</dl></section>
+        <section id="cancelling"><h2 class="sub">Cancelling</h2><p>{cancelling.lead}</p>
+          <dl class="blocks">{cancelling.bands.map((b) => <div><dt>{b.when}</dt><dd>{b.back}</dd></div>)}</dl>
+          {cancelling.rest.map((t) => <p>{t}</p>)}<p>You can write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p></section>
+        <section id="refunds"><h2 class="sub">Refunds</h2>{refunds.map((t) => <p>{t}</p>)}</section>
+        <section id="house-rules"><h2 class="sub">House rules at base camp</h2><p>{houseLead}</p>
+          <dl class="blocks two">{house.map((r) => <div><dt>{r.name}</dt><dd>{lines(r.text).map((t) => <p>{t}</p>)}</dd></div>)}</dl></section>
+        <section id="on-the-trail"><h2 class="sub">On the trail</h2><p>We may change a programme because of weather, snow or road conditions. We strongly recommend insurance. Evacuation and hospital costs are not included.</p></section>
+        <section id="privacy"><h2 class="sub">Privacy</h2>{privacy.map((t) => <p>{t}</p>)}<p>The enquiry form on this website writes a WhatsApp message or an email, and nothing you type in it reaches us until you send it.</p></section>
+      </div>
+    </div>
+  </div>
+</Base>

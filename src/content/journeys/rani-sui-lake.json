@@ -1,0 +1,102 @@
+{
+  "name": "Rani Sui Lake",
+  "activity": "treks",
+  "order": 3,
+  "feature": false,
+  "region": "Kullu valley",
+  "summary": "A small mountain lake in high meadow, with the ranges all the way round.",
+  "intro": "The trek climbs from the old village of Shangchar, above a valley of many-coloured fields, to a quiet lake on the ridge.",
+  "facts": {
+    "days": "4 days",
+    "altitude": 3900,
+    "grade": "Moderate",
+    "gradeLevel": 2,
+    "season": {
+      "label": "May-Oct",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "note": "The upper part usually holds snow until the middle of June."
+    },
+    "longestDay": "6-7 hours",
+    "skill": null
+  },
+  "photo": "trek-rani-sui",
+  "itinerary": {
+    "status": "confirmed",
+    "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Naggar to Shangchar and Rizing",
+        "altitude": 2900,
+        "effort": "3-4 hours",
+        "text": "A drive to Shangchar (2,300 m), then uphill to the meadow at Rizing."
+      },
+      {
+        "title": "Rizing to Maili Thatch",
+        "altitude": 3200,
+        "effort": "3-4 hours",
+        "text": "Uphill again, through a forest of silver oak."
+      },
+      {
+        "title": "To Rani Sui Lake and back",
+        "altitude": 3900,
+        "effort": "6-7 hours",
+        "text": "A steady climb along scenic ridges to the lake, on snow early in the season. Back to Maili Thatch by evening."
+      },
+      {
+        "title": "Maili Thatch to Naggar",
+        "altitude": 1650,
+        "effort": "4-5 hours",
+        "text": "Down to the road, then by vehicle to Naggar or Manali."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": [
+      {
+        "label": "Naggar to Shangchar and Rizing",
+        "at": 0,
+        "altitude": 2900
+      },
+      {
+        "label": "Rizing to Maili Thatch",
+        "at": 33.3,
+        "altitude": 3200
+      },
+      {
+        "label": "To Rani Sui Lake and back",
+        "at": 66.7,
+        "altitude": 3900
+      },
+      {
+        "label": "Maili Thatch to Naggar",
+        "at": 100,
+        "altitude": 1650
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "4 days",
+    "altitude": 3900,
+    "season": "May to October",
+    "grade": "Moderate"
+  },
+  "oldAddresses": [
+    "/package/rani-sui-lake-trek-3900-mts/"
+  ]
+}

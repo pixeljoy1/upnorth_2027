@@ -1,0 +1,9 @@
+---
+import { quotes } from '../data/site';
+---
+<section class="section wrap">
+  <h2 class="title" data-in style="margin-bottom:48px">In other people's words</h2>
+  <div class="quotes">
+    {quotes.map((q, i) => <blockquote data-in style={`--d-in:${i}`}><p>“{q.text}”</p><footer class="label">{q.who}</footer></blockquote>)}
+  </div>
+</section>

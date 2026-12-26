@@ -1,0 +1,6 @@
+---
+/** Text whose letters roll upwards when the nearest .btn, .link or .rolls is hovered. Screen readers get the plain text. */
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<span class="sr">{text}</span><span class="roll" aria-hidden="true">{[...text].map((c, i) => <span style={`--i:${i}`}>{c}</span>)}</span>

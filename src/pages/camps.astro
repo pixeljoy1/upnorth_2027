@@ -1,0 +1,18 @@
+---
+import Trail from '../components/Trail.astro';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Ridge from '../components/Ridge.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import { camps } from '../data/site';
+import { to } from '../lib/paths';
+const do_ = [['climbing-wall', 'Climbing wall'], ['rope-course', 'High ropes'], ['users-three', 'Team games'], ['person-simple-hike', 'Forest walks']];
+const asks = [['Is it safe?', 'Safety shapes the route, the season and the pace.', '/safety/', 'Read about safety'], ['What will they learn?', 'Courage and responsibility.', '/about/', 'What we hold to'], ['Where will they sleep?', 'In huts, a dormitory or cottage tents on our own ground.', '/base-camp/', 'See base camp']];
+---
+<Base title={camps.title} description="Adventure camps for schools and colleges at our own base near Naggar and on the trail." image="forest-walk">
+  <section class="hero hero-page"><Photo name="forest-walk" class="fill shade" eager drift decorative /><Trail here="Adventure camps" /><h1 class="opener" style="max-width:9ch">Adventure camps</h1><p class="sub">{camps.line}</p><Ridge seed={24} /></section>
+  <section class="section wrap"><div class="cols"><h2 class="title c6" data-in>For schools and colleges</h2><p class="from7 sub" data-in>At our own base and on the trail. Students face something new, get through it together, and learn that they can.</p></div><ul class="fac" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:72px">{do_.map(([i, n], k) => <li data-in style={`--d-in:${k}`}><Icon name={i} size="84px" /><span>{n}</span></li>)}</ul></section>
+  <section class="cols wrap" style="gap:var(--gutter)"><div class="c7" ><div data-wipe><Photo name="group-morning" ratio="4/3" sizes="(min-width:900px) 58vw, 100vw" /></div></div><div class="c5"><div data-wipe><Photo name="rope-net" ratio="4/5" sizes="(min-width:900px) 40vw, 100vw" /></div></div></section>
+  <section class="section wrap cols told"><h2 class="title c5">What a head of school asks</h2><div class="from7"><ul class="told-rows">{asks.map(([q, t, h, b]) => <li><h3 class="sub">{q}</h3><p>{t}</p><a href={to(h)}>{b}</a></li>)}</ul><div style="margin-top:48px"><Button href={`${to('/plan/')}?journey=camp`} text="Plan a camp" look="ink" /></div></div></section>
+</Base>

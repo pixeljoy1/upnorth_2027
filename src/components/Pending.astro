@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import { isLive } from '../data/site';
+/** A fact UpNorth still has to supply. Visible in preview, left out when live. Never fill it with a guess. */
+interface Props { title: string; icon?: string }
+const { title, icon } = Astro.props;
+---
+{!isLive && <div class="come">{icon && <Icon name={icon} />}<div><p>{title}</p><p class="label">To come</p></div></div>}

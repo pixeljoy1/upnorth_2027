@@ -1,0 +1,123 @@
+{
+  "name": "Manali to Chandertaal",
+  "activity": "cycling",
+  "order": 3,
+  "feature": false,
+  "region": "Kullu valley, Lahaul and Spiti",
+  "summary": "Over Rohtang and along the Chandra river to the moon lake.",
+  "intro": "The green valley ends at the pass. After that it is rock, river and sky, all the way to the lake.",
+  "facts": {
+    "days": "6-7 days",
+    "altitude": 4250,
+    "grade": "Moderate to difficult",
+    "gradeLevel": 3,
+    "season": {
+      "label": "Jun-Sep",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "longestDay": "84 km",
+    "skill": null
+  },
+  "photo": "trek-chandertaal",
+  "itinerary": {
+    "status": "confirmed",
+    "note": "Taken from the current website, where the day numbers skip from 2 to 4. Joydeep chose the current website as the source on 26 December 2026.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Arrive in Naggar",
+        "altitude": 2050,
+        "effort": "12-15 km",
+        "text": "A short ride to the castle, the Roerich Art Gallery and Nashala."
+      },
+      {
+        "title": "Manali to Marhi",
+        "altitude": 3360,
+        "effort": "36 km, 5-6 hours",
+        "text": "Along the Beas, then 20 km of climbing."
+      },
+      {
+        "title": "Over Rohtang to Chhatru",
+        "altitude": 3979,
+        "effort": "48 km, 4-5 hours",
+        "text": "Up to the pass, then down to the Chandra river. Camp at 3,350 m."
+      },
+      {
+        "title": "Chhatru to Chandertaal",
+        "altitude": 4250,
+        "effort": "43 km, 6-7 hours",
+        "text": "Along the river through Batal to camp near the lake."
+      },
+      {
+        "title": "Chandertaal to Chhatru",
+        "altitude": 3350,
+        "effort": "43 km, 6-7 hours",
+        "text": "A morning at the lake, then back down the valley."
+      },
+      {
+        "title": "Chhatru to Manali",
+        "altitude": 2050,
+        "effort": "84 km, 6-7 hours",
+        "text": "A 16 km climb back to Rohtang, then down to Manali."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": [
+      {
+        "label": "Arrive in Naggar",
+        "at": 0,
+        "altitude": 2050
+      },
+      {
+        "label": "Manali to Marhi",
+        "at": 20,
+        "altitude": 3360
+      },
+      {
+        "label": "Over Rohtang to Chhatru",
+        "at": 40,
+        "altitude": 3979
+      },
+      {
+        "label": "Chhatru to Chandertaal",
+        "at": 60,
+        "altitude": 4250
+      },
+      {
+        "label": "Chandertaal to Chhatru",
+        "at": 80,
+        "altitude": 3350
+      },
+      {
+        "label": "Chhatru to Manali",
+        "at": 100,
+        "altitude": 2050
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "Not stated",
+    "altitude": 4250,
+    "season": "June to September",
+    "grade": "Moderate to difficult"
+  },
+  "oldAddresses": [
+    "/package/manali-to-chandertaal-lake-of-moon/"
+  ]
+}

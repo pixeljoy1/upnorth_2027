@@ -1,0 +1,170 @@
+{
+  "name": "Trans Himalayan",
+  "activity": "jeep",
+  "order": 1,
+  "feature": false,
+  "region": "Shimla, Kinnaur, Spiti, Manali",
+  "summary": "Up from the plains, through Kinnaur and Spiti, and home over Kunzum La.",
+  "intro": "Old monasteries, some of the highest villages in India, and a road that is an adventure of its own.",
+  "facts": {
+    "days": "9 days",
+    "altitude": 4590,
+    "grade": null,
+    "gradeLevel": null,
+    "season": {
+      "label": "Jun-Sep",
+      "months": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "longestDay": "191 km",
+    "skill": null
+  },
+  "photo": "trek-chandertaal",
+  "stops": [
+    "Chandigarh",
+    "Shimla",
+    "Kinnaur",
+    "Spiti",
+    "Manali"
+  ],
+  "terrain": "trans-himalayan",
+  "story": [
+    {"days": [1], "path": "shimla"},
+    {"days": [2], "path": "shimla sarahan"},
+    {"days": [3], "path": "sarahan sangla chitkul sangla2"},
+    {"days": [4], "path": "sangla2 nako"},
+    {"days": [5], "path": "nako tabo kungri mud"},
+    {"days": [6], "path": "mud key kibber kaza"},
+    {"days": [7], "path": "kaza langza hikkim komic kaza2"},
+    {"days": [8], "path": "kaza2 kunzum rohtang manali"},
+    {"days": [9], "path": "manali"}
+  ],
+  "itinerary": {
+    "status": "confirmed",
+    "note": "Taken from the 9-day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Arrive in Shimla",
+        "altitude": 2250,
+        "effort": null,
+        "text": "Night in a hotel."
+      },
+      {
+        "title": "Shimla to Sarahan",
+        "altitude": 1920,
+        "effort": "175 km",
+        "text": "An evening visit to the Bhimakali Temple."
+      },
+      {
+        "title": "Sarahan to Sangla",
+        "altitude": 2680,
+        "effort": "113 km",
+        "text": "With the villages of Rakchham and Chitkul."
+      },
+      {
+        "title": "Sangla to Nako",
+        "altitude": 3662,
+        "effort": "128 km",
+        "text": "Kamru Fort in the morning, then a village beside a small lake."
+      },
+      {
+        "title": "Nako to Mud",
+        "altitude": null,
+        "effort": "127 km",
+        "text": "By Tabo Monastery and Kungri Gompa into the Pin valley."
+      },
+      {
+        "title": "Mud to Kaza",
+        "altitude": 3600,
+        "effort": "86 km",
+        "text": "With Key Monastery and the village of Kibber (4,205 m)."
+      },
+      {
+        "title": "Around Kaza",
+        "altitude": 4520,
+        "effort": null,
+        "text": "Langza, Hikkim and Komic, villages above 4,300 m."
+      },
+      {
+        "title": "Kaza to Manali",
+        "altitude": 4590,
+        "effort": "191 km",
+        "text": "Over Kunzum La and Rohtang."
+      },
+      {
+        "title": "Leave Manali",
+        "altitude": 2050,
+        "effort": null,
+        "text": "The programme ends."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": [
+      {
+        "label": "Arrive in Shimla",
+        "at": 0,
+        "altitude": 2250
+      },
+      {
+        "label": "Shimla to Sarahan",
+        "at": 14.3,
+        "altitude": 1920
+      },
+      {
+        "label": "Sarahan to Sangla",
+        "at": 28.6,
+        "altitude": 2680
+      },
+      {
+        "label": "Sangla to Nako",
+        "at": 42.9,
+        "altitude": 3662
+      },
+      {
+        "label": "Mud to Kaza",
+        "at": 57.1,
+        "altitude": 3600
+      },
+      {
+        "label": "Around Kaza",
+        "at": 71.4,
+        "altitude": 4520
+      },
+      {
+        "label": "Kaza to Manali",
+        "at": 85.7,
+        "altitude": 4590
+      },
+      {
+        "label": "Leave Manali",
+        "at": 100,
+        "altitude": 2050
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "9 days",
+    "altitude": 4590,
+    "season": "June to September",
+    "grade": null
+  },
+  "oldAddresses": [
+    "/package/shimla-kinnour-spiti-manali-jeep-tours/"
+  ]
+}

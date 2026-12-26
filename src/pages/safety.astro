@@ -1,0 +1,31 @@
+---
+import Trail from '../components/Trail.astro';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Ridge from '../components/Ridge.astro';
+import Ring from '../components/Ring.astro';
+import Icon from '../components/Icon.astro';
+import Seal from '../components/Seal.astro';
+import Button from '../components/Button.astro';
+import Pending from '../components/Pending.astro';
+import { safety, safetyToCome } from '../data/site';
+import { to } from '../lib/paths';
+const id = (title: string) => title.toLowerCase().replaceAll(' ', '-');
+/** Every icon on the ring leads to its own words further down this page. */
+const fact = (icon: string) => { const s = safety.find((x) => x.icon === icon)!; return { icon, label: s.title, href: `#${id(s.title)}` }; };
+const ring = [{ icon: 'compass', label: 'The plan', href: '#the-plan' }, { icon: 'carabiner', label: 'Wall and ropes', href: '#wall-and-ropes' }, ...['van', 'cooking-pot', 'first-aid-kit', 'gauge'].map(fact)];
+const known = safetyToCome.filter((s) => s.text), waiting = safetyToCome.filter((s) => !s.text);
+---
+<Base title="Safety" description="Safety shapes the route, the season and the pace of every UpNorth trip." image="climbing-wall">
+  <section class="hero dark" style="background:var(--night)">
+    <div class="split" style="min-height:100%"><Photo name="climbing-wall" eager sizes="(min-width:900px) 50vw, 100vw" />
+      <div class="split-text" style="padding-top:calc(var(--head) + var(--nav) + 40px)"><Ring size="min(70vw, 380px)" items={ring}><Icon name="shield-check" size="34%" /></Ring><p class="label ring-hint">Choose an icon to read more</p><Trail here="Safety" /><h1 class="opener">Safety first</h1><p class="sub" style="max-width:26ch;padding-bottom:40px">It is where every plan starts: the ground, the season, the team and what travels with it.</p></div></div>
+    <Ridge seed={7} />
+  </section>
+  <section class="section wrap" id="the-plan"><div class="cols"><h2 class="title c6" data-in>Safety decides everything else.</h2><p class="from7 sub" data-in>It shapes the route, the season and the pace. The people who plan your trip are the people who answer for it.</p></div>
+    <ul class="grid2 grid4" style="margin-top:72px">{[...safety, ...known].map((s, i) => <li data-in id={id(s.title)} style={`--d-in:${i}`}><Seal icon={s.icon} size="92px" /><h3 class="item" style="margin-block:22px 8px">{s.title}</h3><p>{s.text}</p></li>)}</ul>
+    {waiting.length > 0 && <div class="grid2 grid4" style="margin-top:56px;gap:12px">{waiting.map((s) => <Pending title={s.title} icon={s.icon} />)}</div>}
+  </section>
+  <section class="split flip" id="wall-and-ropes"><Photo name="rope-net" sizes="(min-width:900px) 50vw, 100vw" /><div class="split-text"><h2 class="title">First, the easy height</h2><p>Groups gather at base camp, meet their guides and get used to the height before the trail starts. They can try the wall and the ropes with the same team.</p><Button href={to('/base-camp/')} text="See base camp" /></div></section>
+  <section class="section wrap stack"><h2 class="title">Ask us anything</h2><p class="measure">Weather, food, medicine, phones, washrooms, insurance. If you answer for other people's children, you should ask all of it.</p><Button href={to('/plan/')} text="Talk to us" look="ink" /></section>
+</Base>

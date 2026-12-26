@@ -1,0 +1,25 @@
+---
+import Recognised from './Recognised.astro';
+import { activities, camps, site } from '../data/site';
+import { to } from '../lib/paths';
+const lists: { title: string; links: [string, string][] }[] = [
+  { title: 'Journeys', links: [...Object.values(activities).map((a): [string, string] => [a.nav, `/${a.slug}/`]), [camps.title, `/${camps.slug}/`]] },
+  { title: 'UpNorth', links: [['Who we are', '/about/'], ['Meet the team', '/about/#team'], ['Safety', '/safety/'], ['Base camp', '/base-camp/'], ['Reaching us', '/reach/']] },
+];
+---
+<div class="foot">
+  <div class="cols foot-main">
+    <div class="c6 foot-talk">
+      <h2 class="title">Talk to us</h2>
+      <ul class="sub">{site.phones.map((p) => <li><a href={`tel:${p.replaceAll(' ', '')}`}>{p}</a></li>)}<li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>{site.instagram && <li><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">Instagram</a></li>}</ul>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      {lists.map((l) => <div><h3 class="item">{l.title}</h3><ul>{l.links.map(([text, path]) => <li><a href={to(path)}>{text}</a></li>)}</ul></div>)}
+    </nav>
+  </div>
+  <div class="cols foot-place">
+    <div class="c6 foot-home"><img class="logo" src={to('/logos/up-north-white.png')} alt="UpNorth, The Himalayan Experience" width="852" height="314" loading="lazy" /><address>{site.address.slice(1).map((l) => <span>{l}</span>)}</address></div>
+    <Recognised />
+  </div>
+  <div class="foot-end"><p>© 2026-27 UpNorth</p><ul><li><a href={to('/terms/')}>Terms and policies</a></li></ul></div>
+</div>

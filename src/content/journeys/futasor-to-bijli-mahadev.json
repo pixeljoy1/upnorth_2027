@@ -1,0 +1,91 @@
+{
+  "name": "Futasor to Bijli Mahadev",
+  "activity": "treks",
+  "order": 5,
+  "feature": false,
+  "region": "Kullu valley",
+  "summary": "Our easiest trek, open all year: forest, small lakes and a hilltop temple.",
+  "intro": "A gentle first trek. It ends at Bijli Mahadev, the temple that is said to be struck by lightning and made whole again with butter.",
+  "facts": {
+    "days": "3 days",
+    "altitude": 3000,
+    "grade": "Easy",
+    "gradeLevel": 1,
+    "season": {
+      "label": "All year",
+      "months": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": "Futasor usually holds snow until the end of April."
+    },
+    "longestDay": "6-7 hours",
+    "skill": null
+  },
+  "photo": "trek-futasor",
+  "itinerary": {
+    "status": "confirmed",
+    "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
+    "dayWord": "Day",
+    "days": [
+      {
+        "title": "Naggar to Jana and Matikochar",
+        "altitude": 2200,
+        "effort": "4-5 hours",
+        "text": "A short drive to Jana, then through pine, cedar and apple orchards to camp near the forest hut."
+      },
+      {
+        "title": "To Futasor and back",
+        "altitude": 3000,
+        "effort": "6-7 hours",
+        "text": "Through dense forest and meadow to the small natural lakes at Futasor, then back to Matikochar."
+      },
+      {
+        "title": "Matikochar to Bijli Mahadev and Naggar",
+        "altitude": 2460,
+        "effort": "4-5 hours",
+        "text": "Through forest to the temple, with the Kullu and Parvati valleys below, then down to Chansari and an hour by road."
+      }
+    ]
+  },
+  "profile": {
+    "unit": "none",
+    "exact": false,
+    "points": [
+      {
+        "label": "Naggar to Jana and Matikochar",
+        "at": 0,
+        "altitude": 2200
+      },
+      {
+        "label": "To Futasor and back",
+        "at": 50,
+        "altitude": 3000
+      },
+      {
+        "label": "Matikochar to Bijli Mahadev and Naggar",
+        "at": 100,
+        "altitude": 2460
+      }
+    ]
+  },
+  "currentWebsite": {
+    "days": "3 days",
+    "altitude": 3000,
+    "season": "January to December",
+    "grade": "Easy"
+  },
+  "oldAddresses": [
+    "/package/bijli-mahadev-trek-2460-mts/"
+  ]
+}

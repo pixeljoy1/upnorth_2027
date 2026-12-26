@@ -1,0 +1,79 @@
+---
+import Trail from '../../components/Trail.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Drawing from '../../components/Drawing.astro';
+import Photo from '../../components/Photo.astro';
+import Ridge from '../../components/Ridge.astro';
+import Icon from '../../components/Icon.astro';
+import Arrow from '../../components/Arrow.astro';
+import Button from '../../components/Button.astro';
+import Gauge from '../../components/Gauge.astro';
+import Profile from '../../components/Profile.astro';
+import Route3D from '../../components/Route3D.astro';
+import PeakPortrait from '../../components/PeakPortrait.astro';
+import JourneyCard from '../../components/JourneyCard.astro';
+import Pending from '../../components/Pending.astro';
+import { activities, included, isLive } from '../../data/site';
+import { to, metres } from '../../lib/paths';
+
+export async function getStaticPaths() {
+  const all = await getCollection('journeys');
+  return all.map((j) => ({ params: { activity: j.data.activity, slug: j.id }, props: { j } }));
+}
+const { j } = Astro.props as { j: CollectionEntry<'journeys'> };
+const d = j.data, f = d.facts, a = activities[d.activity], kit = included[d.activity];
+const all = (await getCollection('journeys', (x) => x.data.activity === d.activity)).sort((x, y) => x.data.order - y.data.order);
+const i = all.findIndex((x) => x.id === j.id);
+const next = all.length > 3 ? [1, 2, 3].map((k) => all[(i + k) % all.length]) : all.filter((x) => x.id !== j.id);
+const grades = ['Easy', 'Moderate', 'Difficult', 'Strenuous'];
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dark = d.feature && !d.terrain && j.id !== 'friendship-peak';
+const drawn = j.id === 'friendship-peak'; // the brochure's own drawing of this climb, on paper
+const waiting = d.itinerary.status !== 'confirmed';
+const top = `${f.altitudePrefix ?? ''}${metres(f.altitude)}`;
+const facts = [['calendar', f.days, 'Duration'], ['mountains', top, 'Highest point'], ['sun', f.season.label, 'Season'], f.grade ? ['gauge', f.grade, 'Grade'] : ['jeep', `${d.stops!.length} stages`, 'Route']];
+---
+<Base title={d.name} description={`${d.summary} ${f.days}, ${top}${f.grade ? `, ${f.grade.toLowerCase()}` : ''}.`} image={d.photo ?? a.photo}>
+  <section class="hero hero-page">
+    <Photo name={d.photo && !d.photo.startsWith('trek-') ? d.photo : a.photo} class="fill shade" eager drift decorative />
+    <Trail up={[{ name: a.nav, href: `/${d.activity}/` }]} here={d.region} page={d.name} /><h1 class="opener" style="max-width:14ch">{d.name}</h1><p class="sub" style="max-width:34ch">{d.summary}</p>
+    <Ridge seed={d.name.length} />
+  </section>
+  <div data-enq-range>
+  <ul class="usps"><li><Icon name="users-three" />One group, no strangers added</li><li><Icon name="handshake" />One team, start to finish</li><li><Icon name="shield-check" /><a href={to('/safety/')}>How we keep you safe</a></li></ul>
+  <section class="section wrap">
+    <div class="cols">
+      <div class="c5 stack"><h2 class="sub">{d.intro}</h2>
+        {f.season.note && <p>{f.season.note}</p>}
+        {d.photo?.startsWith('trek-') && <Photo name={d.photo} ratio="4/3" sizes="(min-width:900px) 40vw, 100vw" />}
+      </div>
+      <div class="from7">
+        <h2 class="sub">{a.one[0].toUpperCase() + a.one.slice(1)} details</h2>
+        {f.gradeLevel && <Gauge label="Grade" value={f.grade!} steps={grades} on={grades.map((_, k) => k < f.gradeLevel!)} />}
+        <Gauge label="When to go" value={f.season.label} steps={months} on={f.season.months} season />
+        <dl class="specs" style="margin-bottom:36px"><div><dt>Days</dt><dd>{f.days.replace(' days', '')}</dd></div><div><dt>Highest point</dt><dd class="m">{top}</dd></div>{f.longestDay && <div><dt>Longest day</dt><dd>{f.longestDay}</dd></div>}{f.skill && <div><dt>Climbing skill</dt><dd>{f.skill}</dd></div>}</dl>
+        <details class="acc"><summary>What is included<Arrow /></summary><div class="acc-body"><ul>{kit.yes.map((t) => <li>{t}</li>)}</ul></div></details>
+        <details class="acc"><summary>What is not included<Arrow /></summary><div class="acc-body"><ul>{kit.no.map((t) => <li>{t}</li>)}</ul></div></details>
+        <details class="acc"><summary>What to bring<Arrow /></summary><div class="acc-body"><ul>{kit.bring.map((t) => <li>{t}</li>)}</ul></div></details>
+      </div>
+    </div>
+  </section>
+  {d.terrain && <Route3D journey={j} />}
+  <section class:list={['section', dark ? 'dark' : '']}><div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end;margin-bottom:48px"><h2 class="title">{d.itinerary.dayWord === 'Ride' ? 'Six rides' : 'Day by day'}</h2>{waiting && !isLive && <p class="confirm">{d.itinerary.status === 'website' ? 'To be confirmed' : 'Suggested, to be confirmed'}</p>}</div>
+    {waiting && isLive && d.itinerary.status !== 'missing' && <p style="margin-bottom:32px">This is a typical plan. We set the final one with your group, the season and the weather.</p>}
+    {d.stops && <ol class="stops" style="margin-bottom:48px">{d.stops.map((s) => <li>{s}</li>)}</ol>}
+    {drawn && <Drawing name="friendship-route" class="on-paper-drawing" alt="Line drawing of the climb from Dhundi at 2,850 m by Lohali, Lady Leg and a summit camp to Friendship Peak at 5,289 m" />}
+    {!drawn && d.profile.points.length > 2 && <Profile profile={d.profile} name={d.name} />}
+    {d.itinerary.days.length ? (
+      <ol class="days blocks" style={`margin-top:48px;${dark ? '--rule:var(--night-rule);--ink-soft:#ecebe6' : ''}`}>{d.itinerary.days.map((x, k) => <li data-in><span class="label">{d.itinerary.dayWord} {k + 1}</span><h3 class="item">{x.title}</h3><p>{x.text}</p><p class="label end">{x.effort}{x.effort && x.altitude && <br />}{x.altitude && <span class="m">{metres(x.altitude)}</span>}</p></li>)}</ol>
+    ) : (isLive ? <p class="sub measure">We set the days with your group. Tell us when you would like to go.</p> : <Pending title={`The day plan for ${d.name}`} icon="calendar" />)}
+    {d.feature && <ul class="facts" style="margin-top:64px">{facts.map(([icon, v, l]) => <li><Icon name={icon} /><p class="item">{v}</p><p class="label">{l}</p></li>)}</ul>}
+  </div></section>
+  <div class="enq"><div class="enq-facts"><div><small>Duration</small>{f.days}</div><div><small>Highest point</small>{top}</div>{f.grade && <div><small>Grade</small>{f.grade}</div>}<div><small>Season</small>{f.season.label}</div></div><Button href={`${to('/plan/')}?journey=${j.id}`} text="Ask about this" look="ink" /></div>
+  </div>
+  <section class="section wrap"><h2 class="title" style="margin-bottom:48px">{all.length > 3 ? `More ${a.nav.toLowerCase()}` : 'You could also go'}</h2>
+    {d.activity === 'climbing' ? <ul class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">{next.map((n) => <li><a class="next-climb" href={to(`/climbing/${n.id}/`)}><PeakPortrait id={n.id} altitude={n.data.facts.altitude} /><p class="sub">{n.data.name}</p><p class="label" style="margin-top:8px"><span class="m">{metres(n.data.facts.altitude)}</span>, {n.data.facts.days}</p><span class="go"><Arrow /></span></a></li>)}</ul> : <div class:list={['cards', next.length < 3 && 'two']}>{next.map((n) => <JourneyCard journey={n} h="h3" />)}</div>}
+  </section>
+</Base>
