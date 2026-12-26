@@ -8,7 +8,6 @@ const by = (s) => js.filter((j) => j.itinerary.status === s).map((j) => j.name);
 say('Day plans still missing', by('missing')); say('Day plans suggested by us, to be confirmed', by('suggested')); say('Day plans taken from the current website, to be confirmed', by('website'));
 say('Brochure and current website differ', js.flatMap((j) => { const w = j.currentWebsite; if (!w) return []; const d = []; if (w.days !== j.facts.days) d.push(`days ${j.facts.days} / ${w.days}`); if (w.altitude !== j.facts.altitude) d.push(`height ${j.facts.altitude} m / ${w.altitude} m`); if (season(w.season) !== j.facts.season.label) d.push(`season ${j.facts.season.label} / ${w.season}`); if (w.grade && w.grade !== j.facts.grade) d.push(`grade ${j.facts.grade} / ${w.grade}`); return d.length ? [`${j.name}: ${d.join('; ')}`] : []; }));
 const site = fs.readFileSync('src/data/site.ts', 'utf8');
-say('Quotes waiting for permission', [...site.matchAll(/who: '([^']+)', permission: false/g)].map((m) => m[1]));
 say('Safety facts to come', [...site.matchAll(/title: '([^']+)', text: null/g)].map((m) => m[1]));
 say('3D routes that are drawings, not surveyed ground', fs.globSync('public/terrain/*.json').filter((f) => JSON.parse(fs.readFileSync(f, 'utf8')).status === 'schematic').map((f) => f.split(/[\\/]/).pop()));
 const small = []; for (const f of fs.globSync('src/assets/photos/*').sort()) { const m = await sharp(f).metadata(); if (Math.max(m.width, m.height) < 1200) small.push(`${f.split(/[\\/]/).pop()} ${m.width} x ${m.height}`); } say('Photos that need a larger original', small);

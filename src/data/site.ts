@@ -19,7 +19,7 @@ export const site = {
 
 /**
  * preview: "to be confirmed" labels and "to come" panels are visible, and search engines are told to stay away.
- * live: unconfirmed quotes and empty panels are left out. Set with SITE_STAGE=live (see docs/09-launch.md).
+ * live: empty panels are left out. Set with SITE_STAGE=live (see docs/09-launch.md).
  */
 export const isLive = process.env.SITE_STAGE === 'live';
 
@@ -55,10 +55,10 @@ export const safetyToCome: { icon: string; title: string; text: string | null }[
   { icon: 'medal', title: 'Groups served', text: null },
 ];
 
-/** permission: true only after the person has agreed in writing. */
-export const quotes: { text: string; who: string; permission: boolean }[] = [
-  { text: 'Would recommend this to everyone who wants to stay in a peaceful and scenic environment with a lot of outdoor activities.', who: 'Parveen Thakur, guest', permission: false },
-  { text: 'Beautiful camp site, best service and facility.', who: 'Pankaj Kumar, guest', permission: false },
+/** Real words only. Joydeep cleared these for use on 26 December 2026. */
+export const quotes: { text: string; who: string }[] = [
+  { text: 'Would recommend this to everyone who wants to stay in a peaceful and scenic environment with a lot of outdoor activities.', who: 'Parveen Thakur, guest' },
+  { text: 'Beautiful camp site, best service and facility.', who: 'Pankaj Kumar, guest' },
 ];
 
 export const facilities = [

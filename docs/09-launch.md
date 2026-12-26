@@ -9,7 +9,6 @@
 - [ ] `npm run check:content` read through with Up North, wrong facts fixed
 - [ ] openers and trek photos replaced
 - [ ] terms approved
-- [ ] quotes: permission in writing, or left out (they are hidden without it)
 - [ ] the page tried on a cheap Android phone on mobile data
 - [ ] WhatsApp and email buttons sent once for real
 

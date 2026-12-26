@@ -21,8 +21,7 @@ When one is approved, set `"status": "confirmed"` and the label goes. On the liv
 - Meet the team: about six more people. Chandan's portrait was supplied on 26 December 2026. Chandan's profile is edited from text supplied on 26 December 2026. It says over 28 years, since 1998; the rest of the site and the brochure say 27 years. Up North to choose one figure.
 - Reaching us: the four steps of the last stretch are worded from the brochure map (page 27). Up North to check them.
 - Guide qualifications, guide-to-guest ratio, evacuation plan, groups served (`safetyToCome` in `src/data/site.ts`).
-- Press quotes and a quote from a school principal.
-- Permission for the two guest quotes, taken from the current home page (`quotes`, `permission: false`).
+- Press quotes.
 - Terms: shortened from the current site, needs approval.
 - Prices: the site shows none. The current site's tariff is from 2021-22.
 - Vector logo.
@@ -55,9 +54,6 @@ Brochure and current website differ (6)
   Manali to Leh and Khardung La: height 5359 m / 5602 m
   Yunam Peak: grade Moderate / Moderate (non technical)
 
-Quotes waiting for permission (2)
-  Parveen Thakur, guest
-  Pankaj Kumar, guest
 
 Safety facts to come (4)
   Guide qualifications

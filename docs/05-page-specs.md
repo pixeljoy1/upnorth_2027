@@ -12,7 +12,7 @@ Every segment in order, with the brochure page it carries (images in `reference/
 | Chapters: Base camp, Safety, Schools and colleges | pinned, photographs wipe | 9, 7, 24 |
 | Five things we hold to | rows with seals | 5 |
 | Your group, your programme | half photograph, half text | 26 |
-| In other people's words | real quotes only; hidden at launch if none has permission | 6 |
+| In other people's words | real quotes only, two for now | 6 |
 
 ## Lists: treks, cycling, climbing, jeep
 Opener ("On foot", "On wheels", "On peaks", "By jeep"), one lead sentence, the list, then "Your group, your programme".
