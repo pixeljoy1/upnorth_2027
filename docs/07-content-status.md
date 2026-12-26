@@ -86,3 +86,6 @@ Photos that need a larger original (17)
 
 ## Treetops Cottage wording
 Joydeep, 26 December 2026: present it as exclusive, fully serviced luxury apartments in Naggar with a family feel, listed on Airbnb. The homes (studio to three-bedroom penthouse) are from its own website; daily housekeeping, meals to order and valley views are from its Airbnb page for the Bangloo. Do not call it "highest grade", star rated or award winning unless Up North supplies the certificate. It stays one small panel on the base camp page and one line in the director's profile.
+
+## Photos that need a better original
+`two-guests-ridge` is out of use since 26 December 2026: only a 1,280 px cut-out exists and it breaks up on a wide screen. `road`, `cycling` and `climbers-snow` had the same cut-out edge; their skylines were redrawn at twice the size, so they are clean but still soft. Wanted at 2,400 px or wider: climbers, road, cycling, team at high camp, forest walk, base camp at dusk, camp lawn.

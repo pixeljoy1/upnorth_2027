@@ -1,11 +1,11 @@
 # Page specs
 
-Every segment in order, with the brochure page it carries (images in `reference/brochure/pages/`). Every page has the header with the brochure download, a full-height opener with a ridge line (Terms excepted), and the footer: Muir quote on the glacier camp photograph, then ink on the twelve-column grid. Talk to us in large type on the left half, two equal lists on the right half; logo and address, recognitions on white tiles; a last line for terms. The brochure is offered in the header and the phone menu only, with no file type or size.
+Every segment in order, with the brochure page it carries (images in `reference/brochure/pages/`). Every page has the header with the brochure download, a full-height opener with a ridge line (Terms excepted), and the footer: Muir quote on the glacier camp photograph, then ink on the twelve-column grid. Talk to us in large type on the left half, two equal lists on the right half; logo with the address under it on the left half, recognitions on white tiles on the right half, both ending on one line; a last line for terms. The brochure is offered in the header and the phone menu only, with no file type or size.
 
 ## Home
 | Segment | Behaviour | Brochure |
 |---|---|---|
-| Opener: snow camp, compass ring with the logo and six linked icons, "27 years outdoors, together." | ring draws in and turns with the scroll; a name fades in as its icon passes the north arrow, and on hover. The camp then stays while four more lines take the first one's place, ending on safety, and the ridge dot walks along with them | 1 |
+| Opener: snow camp, compass ring with the logo and six linked icons, "Bring your people up north." | ring draws in and turns with the scroll; a name fades in as its icon passes the north arrow, and on hover. The camp then stays while four more lines take the first one's place, ending on the people, and the ridge dot walks along with them | 1 |
 | Namaste | heading left, three short paragraphs right | 4 |
 | Five ways to go | sideways run: foot, wheels and jeep stacked, peaks, camps | 3 |
 | Chanderkhani Pass | night panel, route drawing wipes up | 15 |
@@ -40,7 +40,7 @@ Opener at dusk (9). Ready the day you arrive, with three large numbers and the l
 This page must be the strongest on the site after Home. It is what convinces the person who signs.
 
 ## Safety
-Opener: climbing wall on one half, ring and "Safety first" on the other (7). "Safety decides everything else", four known facts, four panels to come (8). First, the easy height. Ask us anything, with a button.
+Opener: climbing wall on one half, ring and "Safety first" on the other (7). Each icon on the ring leads to its own words on this page, which are then underlined in orange. "Safety decides everything else", four known facts, four panels to come (8). First, the easy height. Ask us anything, with a button.
 
 ## Adventure camps
 Forest opener (24). For schools and colleges, four activities (24, 25). Two photographs. What a head of school asks: three questions, short answers, links (25).

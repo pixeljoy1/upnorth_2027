@@ -15,8 +15,8 @@ Fresh ground, Safety, Knowledge, Relationships, Experience. Exact words are in `
 ## Fixed lines
 | Where | Words |
 |---|---|
-| Home opener | 27 years outdoors, together. |
-| Home, after the opener | New treks, on fresh ground. / Planned by us, answered for by us. / The mountains, left as we found them. / Safety, above all else. |
+| Home opener | Bring your people up north. |
+| Home, after the opener | Fresh trails, wide open skies. / Arrive as a group. Leave as a team. / Mountains kept as wild as we found them. / The Himalaya, with people who call it home. |
 | Welcome | Namaste. We are Up North, and these are our home mountains. |
 | Safety | Safety first. / Safety decides everything else. |
 | Base camp | Everything runs from one base. |
@@ -24,6 +24,8 @@ Fresh ground, Safety, Knowledge, Relationships, Experience. Exact words are in `
 | Camps | The lesson they will still remember. |
 | Shackleton, "Shackleton in the Antarctic", 1911 | "Men go out into the void spaces of the world for various reasons. Some are incited simply by a love of adventure…" |
 | John Muir, "Our National Parks", 1901 | "…going to the mountains is going home…" |
+
+"27 years outdoors" is a fact for body text, never a headline or slogan. Safety is not an opening line either: it makes the work sound hazardous. Both from Joydeep, 26 December 2026.
 
 "We go where we know." was rejected for the cover. Do not bring it back as a headline.
 

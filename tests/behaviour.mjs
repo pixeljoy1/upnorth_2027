@@ -48,6 +48,17 @@ const tests = {
     }
     await p.goto(at); assert.equal(await p.locator('.trail').count(), 0); await p.context().close();
   },
+  'every icon on the safety ring leads to its own words': async () => {
+    for (const o of [desk, phone]) {
+      const p = await open(o, 'safety/'); const links = await p.$$eval('a.ring-item', (l) => l.map((a) => a.getAttribute('href'))); assert.equal(links.length, 6); assert.equal(new Set(links).size, 6);
+      for (const h of links) {
+        assert.equal(await p.locator(h).count(), 1, h); await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+        await p.locator(`a.ring-item[href="${h}"]`).click({ force: true });
+        await p.waitForFunction((q) => { const r = document.querySelector(q).getBoundingClientRect(); return location.hash === q && r.top > -4 && r.top < innerHeight * 0.8; }, h, { timeout: 15000 });
+      }
+      await p.context().close();
+    }
+  },
   'trek filter and sort': async () => {
     const p = await open(desk, 'treks/'); await p.evaluate(() => document.querySelector('#list').scrollIntoView()); await p.click('.tools summary');
     await p.click('[data-set="grade=1"]'); assert.match(await p.textContent('[data-count]'), /^[1-7] of 8$/);
@@ -133,18 +144,23 @@ const tests = {
     }
     const p = await open({ ...phone, reducedMotion: 'reduce' }, 'reach/'); assert.equal(await p.locator('.way.live').count(), 0); assert.equal(await p.locator('.way-dot.on').count(), 0);
   },
-  'opening lines follow one another and end on safety': async () => {
+  'opening fits the first screen with the logo, and its lines follow one another': async () => {
     for (const o of [desk, phone]) {
-      const p = await open(o, ''); const shown = () => p.$$eval('.opening-lines > .on', (l) => l.map((e) => e.textContent).join('|')); assert.equal(await shown(), '27 years outdoors, together.');
+      const p = await open(o, ''); const shown = () => p.$$eval('.opening-lines > .on', (l) => l.map((e) => e.textContent).join('|')); assert.equal(await shown(), 'Bring your people up north.');
+      assert.equal(await p.$eval('.head-logo', (e) => getComputedStyle(e).opacity), '1');
       const top = () => p.$eval('.ring', (e) => e.getBoundingClientRect().top); await p.evaluate(() => scrollTo(0, 60)); await p.waitForTimeout(200); const a = await top();
-      const lines = ['27 years outdoors, together.', 'New treks, on fresh ground.', 'Planned by us, answered for by us.', 'The mountains, left as we found them.', 'Safety, above all else.'];
+      const lines = ['Bring your people up north.', 'Fresh trails, wide open skies.', 'Arrive as a group. Leave as a team.', 'Mountains kept as wild as we found them.', 'The Himalaya, with people who call it home.'];
       for (const [i, line] of lines.entries()) {
         await p.evaluate((f) => { const e = document.querySelector('.opening'); scrollTo(0, scrollY + e.getBoundingClientRect().top + (e.offsetHeight - e.firstElementChild.offsetHeight) * f); }, (i + 0.5) / lines.length);
         await p.waitForFunction((l) => { const on = document.querySelectorAll('.opening-lines > .on'); return on.length === 1 && on[0].textContent === l && getComputedStyle(on[0]).opacity === '1'; }, line, { timeout: 15000 });
       }
       assert.ok(Math.abs((await top()) - a) < 40, 'the ring should stay while the lines change');
     }
-    const p = await open({ ...phone, reducedMotion: 'reduce' }, ''); assert.equal(await p.locator('.opening.live').count(), 0); assert.ok(await p.getByText('Safety, above all else.').isVisible());
+    for (const [width, height] of [[1366, 625], [1470, 700], [1920, 950], [2560, 1300]]) {
+      const p = await open({ viewport: { width, height } }, ''); const end = await p.$eval('.opening-lines .on', (e) => e.getBoundingClientRect().bottom);
+      assert.ok(end < height - 40, `the line ends at ${end} on a ${width} by ${height} screen`); await p.context().close();
+    }
+    const p = await open({ ...phone, reducedMotion: 'reduce' }, ''); assert.equal(await p.locator('.opening.live').count(), 0); assert.ok(await p.getByText('The Himalaya, with people who call it home.').isVisible());
   },
   'header stays black down the page': async () => {
     for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }

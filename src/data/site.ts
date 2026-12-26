@@ -2,10 +2,9 @@
 export const site = {
   name: 'Up North',
   line: 'The Himalayan Experience',
-  cover: '27 years outdoors, together.',
-  /** These follow the cover line on Home, in the same place and the same shape, as the page is scrolled. Safety comes last and stays. */
-  coverMore: ['New treks, on fresh ground.', 'Planned by us, answered for by us.', 'The mountains, left as we found them.', 'Safety, above all else.'],
-  years: 27,
+  cover: 'Bring your people up north.',
+  /** These follow the cover line on Home, in the same place and the same shape, as the page is scrolled. They greet a prospect: an invitation first, the people last. */
+  coverMore: ['Fresh trails, wide open skies.', 'Arrive as a group. Leave as a team.', 'Mountains kept as wild as we found them.', 'The Himalaya, with people who call it home.'],
   phones: ['+91 98160 53370', '+91 70182 66645'],
   whatsapp: '919816053370',
   email: 'contact@upnorth.co.in',
