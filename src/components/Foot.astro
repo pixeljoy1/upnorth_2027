@@ -11,7 +11,7 @@ const lists: { title: string; links: [string, string][] }[] = [
   <div class="cols foot-main">
     <div class="c6 foot-talk">
       <h2 class="title">Talk to us</h2>
-      <ul class="sub">{site.phones.map((p) => <li><a href={`tel:${p.replaceAll(' ', '')}`}>{p}</a></li>)}<li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a></li>{site.instagram && <li><a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener">Instagram</a></li>}</ul>
+      <ul class="sub">{site.phones.map((p) => <li><a href={`tel:${p.replaceAll(' ', '')}`}>{p}</a></li>)}<li><a href={`mailto:${site.email}`}>{site.email}</a></li><li><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></li>{site.instagram && <li><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">Instagram</a></li>}</ul>
     </div>
     <nav class="foot-nav" aria-label="Footer">
       {lists.map((l) => <div><h3 class="item">{l.title}</h3><ul>{l.links.map(([text, path]) => <li><a href={to(path)}>{text}</a></li>)}</ul></div>)}

@@ -48,3 +48,5 @@ No server. The form writes a WhatsApp message or an email that the visitor reads
 
 ## Standards
 Keyboard reaches everything, focus ring is orange, touch targets are at least 44 px, text contrast is 4.5 to 1, one `h1` a page. No sound, no autoplay video, no pop-ups, no chat bubble, no cookie banner (there are no cookies).
+
+Links that leave the site (Instagram, WhatsApp, Airbnb, Google Maps) always open a new tab, with `target="_blank" rel="noopener"`, so the visitor keeps our page. Links within the site never do.

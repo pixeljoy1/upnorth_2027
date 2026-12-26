@@ -186,6 +186,11 @@ const tests = {
     for (const path of ['', 'treks/', 'plan/', 'terms/']) { const p = await open(phone, path); assert.ok(await p.locator(`.foot a[href="${link}"]`).isVisible(), path); await p.tap('[data-menu-open]'); assert.ok(await p.locator(`[data-sheet] a[href="${link}"]`).isVisible(), path); await p.context().close(); }
     const p = await open(desk, ''); assert.equal(await p.locator(`.gram a[href="${link}"]`).count(), 7);
   },
+  'links that leave the site open a new tab and keep this one': async () => {
+    for (const path of ['', 'base-camp/', 'reach/', 'plan/']) { const p = await open(desk, path); const bad = await p.$$eval('a[href^="http"]', (l) => l.filter((a) => a.origin !== location.origin && (a.target !== '_blank' || !a.relList.contains('noopener'))).map((a) => a.href)); assert.deepEqual(bad, [], path); await p.context().close(); }
+    const p = await open(desk, ''); await p.context().route('https://www.instagram.com/**', (r) => r.fulfill({ contentType: 'text/html', body: 'ok' }));
+    const [tab] = await Promise.all([p.context().waitForEvent('page'), p.locator('.foot a[href*="instagram"]').click()]); await tab.waitForURL('https://www.instagram.com/upnorthhimalaya/'); assert.equal(p.url(), at);
+  },
   'header stays black down the page': async () => {
     for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }
   },

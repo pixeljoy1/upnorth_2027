@@ -8,9 +8,9 @@ const sizes = '(min-width: 900px) 15vw, 44vw';
 ---
 <section class="section wrap gram">
   <div class="gram-head"><h2 class="title">{name ? 'Join us on Instagram' : 'Out with UpNorth'}</h2>
-    {link ? <a href={link} rel="noopener">@{name}</a> : !isLive && <span class="label">Instagram account to come</span>}
+    {link ? <a href={link} target="_blank" rel="noopener">@{name}</a> : !isLive && <span class="label">Instagram account to come</span>}
   </div>
   <ul class="gram-row">
-    {photos.map((p) => <li>{link ? <a class="zoom" href={link} rel="noopener"><Photo name={p} ratio="10 / 13" sizes={sizes} /></a> : <Photo name={p} ratio="10 / 13" sizes={sizes} />}</li>)}
+    {photos.map((p) => <li>{link ? <a class="zoom" href={link} target="_blank" rel="noopener"><Photo name={p} ratio="10 / 13" sizes={sizes} /></a> : <Photo name={p} ratio="10 / 13" sizes={sizes} />}</li>)}
   </ul>
 </section>
