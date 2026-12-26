@@ -48,7 +48,7 @@ Opener: climbing wall on one half, ring and "Safety first" on the other (7). Eac
 Forest opener (24). For schools and colleges, four activities (24, 25). Two photographs. What a head of school asks: three questions, short answers, links (25).
 
 ## Who we are
-Welcome (4), a ground team, meet the team (Chandan Sharma first, then a grid; people are listed in `src/data/site.ts`), Shackleton quote on a full photograph (2), five things (5), fresh ground, quotes (6).
+Welcome (4), a ground team, meet the team (Chandan Sharma first, as a full-height story: name and role in mono, one short statement of fact, brief paragraphs in a narrow column, and a warm black and white portrait filling the other half to every edge; then a grid; people are listed in `src/data/site.ts`), Shackleton quote on a full photograph (2), five things (5), fresh ground, quotes (6).
 
 ## Plan with us
 Opener (26), four steps, then the form on stone with phone and email beside it (26).

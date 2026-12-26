@@ -191,6 +191,11 @@ const tests = {
     const p = await open(desk, ''); await p.context().route('https://www.instagram.com/**', (r) => r.fulfill({ contentType: 'text/html', body: 'ok' }));
     const [tab] = await Promise.all([p.context().waitForEvent('page'), p.locator('.foot a[href*="instagram"]').click()]); await tab.waitForURL('https://www.instagram.com/upnorthhimalaya/'); assert.equal(p.url(), at);
   },
+  'the lead profile fills half the screen to every edge': async () => {
+    const p = await open(desk, 'about/#team'); await p.waitForTimeout(600); const ph = await p.locator('.story .ph').boundingBox(), head = await p.locator('[data-head]').boundingBox();
+    assert.ok(Math.abs(ph.x - 680) < 1 && Math.abs(ph.width - 680) < 1, 'half the width, no margin'); assert.ok(Math.abs(ph.y - head.y - head.height) < 3, `the photo starts ${ph.y}, the header ends ${head.y + head.height}`); assert.ok(ph.height > 700);
+    const q = await open(phone, 'about/'); const m = await q.locator('.story .ph').boundingBox(); assert.ok(m.x === 0 && m.width === 390); assert.equal(await q.evaluate(() => document.documentElement.scrollWidth), 390);
+  },
   'header stays black down the page': async () => {
     for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }
   },

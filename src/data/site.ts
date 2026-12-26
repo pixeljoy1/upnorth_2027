@@ -93,9 +93,9 @@ export const steps = [
 
 /** Meet the team, in order. Portraits go in with `npm run photo`. Never write a line about a person that they have not supplied or published themselves.
  * Chandan's profile is edited from the text UpNorth supplied on 26 December 2026. */
-export const team: { name: string; role: string; photo: string | null; text: string | null; more?: string[] }[] = [
-  { name: 'Chandan Sharma', role: 'Director, UpNorth and Treetops', photo: 'chandan-sharma', text: 'Mountaineer, entrepreneur and founder of UpNorth. He has worked in the Himalaya since 1998.', more: [
-    'Chandan is from Naggar. His ground is trekking, mountaineering, cycling and outdoor learning, and each programme is built around the group that asked for it: friends, a school, an institution or a company.',
+export const team: { name: string; role: string; photo: string | null; /** A short statement of fact from their own profile, never a made-up quote. */ headline?: string; text: string | null; more?: string[] }[] = [
+  { name: 'Chandan Sharma', role: 'Director, UpNorth and Treetops', photo: 'chandan-sharma', headline: 'At work in the Himalaya since 1998.', text: 'Chandan is a mountaineer, an entrepreneur and the founder of UpNorth. He is from Naggar.', more: [
+    'His ground is trekking, mountaineering, cycling and outdoor learning. Each programme is built around the group that asked for it: friends, a school, an institution or a company.',
     'In every one, the weight is on safety, personal attention and an honest experience of the place.',
     'He also runs Treetops Cottage, a private address in Naggar: fully serviced luxury apartments, made for families.',
   ] },

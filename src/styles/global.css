@@ -566,10 +566,17 @@ li:target h3 { text-decoration: underline; text-decoration-color: var(--orange);
 .hub a:first-of-type .hub-name { top: auto; bottom: calc(100% + 8px); } .hub { padding-top: 24px; }
 
 /* ---------- meet the team ---------- */
-.team-lead { align-items: center; } .team-lead .ph { max-width: 420px; }
-.portrait-to-come { aspect-ratio: 4 / 3; background: var(--stone); color: #4a4a45; display: grid; place-content: center; justify-items: center; gap: 14px; }
-@media (min-width: 900px) { .portrait-to-come { aspect-ratio: 4 / 5; } }
-.team-rest { margin-top: 72px; row-gap: 56px; }
+.portrait-to-come { background: var(--stone); color: #4a4a45; display: grid; place-content: center; justify-items: center; gap: 14px; }
+/* the photograph fills its half to every edge, the words keep to a narrow column a little below the middle */
+.story .ph { min-height: 0; height: min(112vw, 78svh); } .story .split-text { gap: 40px; justify-content: flex-start; }
+.story-words { display: grid; gap: 22px; max-width: 32em; } .story-words .label { margin-bottom: -4px; }
+.story-line { font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 8px; }
+@media (min-width: 900px) {
+  .story { min-height: max(620px, calc(100svh - var(--head) - var(--nav))); } .story .ph { height: auto; }
+  .story .split-text { padding: 56px clamp(40px, 6vw, 110px) 72px clamp(var(--margin), 10vw, 190px); justify-content: space-between; }
+  .story-words { max-width: 27em; margin-block: auto 6svh; }
+}
+#team { scroll-margin-top: -16px; } @media (min-width: 900px) { #team { scroll-margin-top: -36px; } } .team-rest { row-gap: 56px; }
 .team-rest .ph { margin-bottom: 18px; } .team-rest .label { margin-block: 6px 10px; }
 
 /* ---------- the way to base camp: a pinned map that follows the road ---------- */

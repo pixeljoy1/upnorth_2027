@@ -18,7 +18,7 @@ Four places do not follow the website, because its own figures are inconsistent 
 When one is approved, set `"status": "confirmed"` and the label goes. On the live site an unconfirmed plan is introduced as a typical plan, not a promise. It is better to confirm than to rely on that.
 
 ## Missing
-- Meet the team: about six more people. Chandan's portrait (replaced on 26 December 2026) comes from a file only 272 px wide, so it is shown small on a plain dark ground: a larger original is wanted. Chandan's profile is edited from text supplied on 26 December 2026. It says over 28 years, since 1998; the rest of the site and the brochure say 27 years. UpNorth to choose one figure.
+- Meet the team: about six more people. Chandan's portrait (replaced on 26 December 2026) comes from a file only 272 px wide, so it is printed as a grainy black and white photograph, from the real pixels only: a larger original (1,700 px or more) is wanted and will be visibly sharper. Chandan's profile is edited from text supplied on 26 December 2026. It says over 28 years, since 1998; the rest of the site and the brochure say 27 years. UpNorth to choose one figure.
 - Reaching us: the four steps of the last stretch are worded from the brochure map (page 27). UpNorth to check them.
 - Guide qualifications, guide-to-guest ratio, evacuation plan, groups served (`safetyToCome` in `src/data/site.ts`).
 - Press quotes.
