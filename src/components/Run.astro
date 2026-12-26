@@ -14,10 +14,10 @@ const btn: Record<string, string> = { '/treks/': 'See the treks', '/cycling/': '
     <div class="run-track">
       {groups.map((g) => {
         const panels = g.map((x) => (
-          <a class="run-panel zoom rolls" href={to(x.href)}>
+          <div class="run-panel">
             <Photo name={x.p} class="fill shade" sizes="(min-width:900px) 62vw, 84vw" decorative />
-            <div class="run-body reveal-body"><p class="label" style="color:#fff">{x.count}</p><h3 class="title" style="margin-block:10px 8px">{x.title}</h3><p style="max-width:36ch">{x.line}</p><Button as="span" look="white" text={btn[x.href]} /></div>
-          </a>));
+            <a class="run-body rolls" href={to(x.href)}><p class="label" style="color:#fff">{x.count}</p><h3 class="title" style="margin-block:10px 8px">{x.title}</h3><p style="max-width:36ch">{x.line}</p><Button as="span" look="white" text={btn[x.href]} /></a>
+          </div>));
         return g.length > 1 ? <div class="run-pair">{panels}</div> : panels;
       })}
     </div>

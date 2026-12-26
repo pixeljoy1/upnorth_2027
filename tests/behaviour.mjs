@@ -24,6 +24,20 @@ const tests = {
     await p.tap('[data-menu-close]'); assert.equal(await p.locator('[data-sheet][open]').count(), 0);
     await p.tap('[data-menu-open]'); await p.tap('[data-sheet] a[href$="/base-camp/"]'); await p.waitForURL('**/base-camp/');
   },
+  'every card shows its arrow, and only the photo and name open the page': async () => {
+    for (const size of [desk, phone]) {
+      const p = await open(size, 'treks/'); const cards = await p.locator('[data-card]').count();
+      assert.equal(await p.locator('[data-card] .card-top .go:visible').count(), cards);
+      const card = p.locator('[data-card]').first();
+      await card.locator('.specs').click(); await card.locator('.card-body > p:not(.label)').click(); await p.waitForTimeout(300);
+      assert.match(p.url(), /\/treks\/$/);
+      await card.locator('.go').click(); await p.waitForURL(/\/treks\/[a-z-]+\/$/); await p.context().close();
+    }
+    const h = await open(phone, ''); assert.equal(await h.locator('.run-panel .btn').count(), 5);
+    const first = h.locator('.run-panel').first(); await first.scrollIntoViewIfNeeded();
+    await first.click({ position: { x: 150, y: 60 } }); await h.waitForTimeout(300); assert.equal(h.url(), at);
+    await first.locator('.btn').click(); await h.waitForURL('**/treks/'); await h.context().close();
+  },
   'trek filter and sort': async () => {
     const p = await open(desk, 'treks/'); await p.evaluate(() => document.querySelector('#list').scrollIntoView()); await p.click('.tools summary');
     await p.click('[data-set="grade=1"]'); assert.match(await p.textContent('[data-count]'), /^[1-7] of 8$/);

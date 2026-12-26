@@ -21,6 +21,7 @@ Long, soft landings. Things arrive once, from below, and stay. Neighbours step b
 | Photos rest slightly enlarged and settle when pointed at | 1.03 to 1 | `.zoom` |
 | In a set, the others dim | Others drop to 0.45 | menus, ring, peaks |
 | Text block on a photo rises and a button is revealed from its lower edge | Same | Run, JourneyCard |
+| Cards that open a page | A square 48 px arrow (`.go`) is always visible at the corner of the photo, on phones too, and turns ink on hover. Only the photo and the name are links; text, facts and gaps are not. On the full-height panels on the home page only the words and the button are the link, never the open photo | JourneyCard, Run, ListPage |
 | Collection page: hero, cards in threes with place in mono, title, line, rows of facts on a quiet ground; filter bar pinned at the foot of the screen | Same. Filter by grade and month, sort by our order, shortest, highest. Count updates as you choose | ListPage |
 | Product page: facts and the buy button pinned to the foot | Days, height, grade, season and "Ask about this" | `.enq` |
 | Three short promises under the hero | One group; one team; how we keep you safe | `.usps` |

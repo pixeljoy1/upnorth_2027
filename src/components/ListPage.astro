@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from './Photo.astro';
 import Ridge from './Ridge.astro';
 import Button from './Button.astro';
+import Arrow from './Arrow.astro';
 import JourneyCard from './JourneyCard.astro';
 import PeakGlyph from './PeakGlyph.astro';
 import { getCollection } from 'astro:content';
@@ -24,7 +25,7 @@ const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
   <section class="section wrap">
     <p class="sub measure" data-in style="margin-bottom:64px">{intro}</p>
     {activity === 'climbing' ? (
-      <ul class="peaks">{[...list].sort((x, y) => y.data.facts.altitude - x.data.facts.altitude).map((j) => <li data-in><a class="peak" href={to(`/climbing/${j.id}/`)}><PeakGlyph altitude={j.data.facts.altitude} /><h2 class="sub">{j.data.name}</h2><p>{j.data.summary}</p><p class="label">{j.data.facts.days}<br />{j.data.facts.grade}, {j.data.facts.season.label}</p><span class="alt">{metres(j.data.facts.altitude)}</span></a></li>)}</ul>
+      <ul class="peaks">{[...list].sort((x, y) => y.data.facts.altitude - x.data.facts.altitude).map((j) => <li data-in><a class="peak" href={to(`/climbing/${j.id}/`)}><PeakGlyph altitude={j.data.facts.altitude} /><h2 class="sub">{j.data.name}</h2><p>{j.data.summary}</p><p class="label">{j.data.facts.days}<br />{j.data.facts.grade}, {j.data.facts.season.label}</p><span class="alt">{metres(j.data.facts.altitude)}</span><span class="go"><Arrow /></span></a></li>)}</ul>
     ) : <div class:list={['cards', list.length === 2 && 'two']} id="list">{list.map((j) => <JourneyCard journey={j} />)}</div>}
     {activity === 'treks' && (
       <details class="tools" data-tools="#list">
