@@ -40,6 +40,7 @@ npm run photos:fetch      copies the photos from the current site
 npm run photo -- <file> <name> --alt "..."        tones a photo and adds it
 npm run terrain -- <track.gpx> <name> "<Title>"   makes a real 3D route
 npm run route -- <name>   rebuilds a long road or climb from scripts/tracks
+npm run place             rebuilds the ground and skyline around base camp
 ```
 Run build, both tests and `check:content` before you say something is finished, and look at the page yourself at 1360 px and 390 px wide.
 

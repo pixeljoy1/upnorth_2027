@@ -101,6 +101,17 @@ const tests = {
     p = await open(phone, 'jeep/trans-himalayan/'); await at(p, 0.4); await p.waitForSelector('.route3d.live', { timeout: 20000 }); await at(p, 8.5); await p.waitForFunction(() => parseFloat(document.querySelector('[data-d=trip]').textContent) > 660);
     assert.equal(await p.locator('.dash-book li.on').count(), 1); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   },
+  'the ground around base camp turns with its skyline': async () => {
+    const go = (p, n) => p.evaluate((v) => { const r = document.querySelectorAll('.place .route3d-step')[Math.floor(v)].getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (v % 1) * r.height - 0.45 * innerHeight, behavior: 'instant' }); }, n);
+    for (const size of [desk, phone]) {
+      const p = await open(size, 'base-camp/'); await go(p, 0.4); await p.waitForSelector('.place.live', { timeout: 20000 }); await go(p, 4.5);
+      await p.waitForFunction(() => document.querySelector('[data-place-way]').textContent === 'SE' && document.querySelector('[data-mark=pass].on')); // the pass lies south-east
+      await go(p, 5.5); await p.waitForFunction(() => document.querySelectorAll('.skyline-mark.on').length === 9); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (size === desk) { await p.click('[data-see=deo-tibba]'); await p.waitForFunction(() => document.querySelector('[data-place-deg]').textContent === '65°'); assert.equal(await p.getAttribute('[data-see=deo-tibba]', 'aria-pressed'), 'true'); }
+      await p.close();
+    }
+    const p = await open({ ...desk, reducedMotion: 'reduce' }, 'base-camp/'); await p.evaluate(() => document.querySelector('.place').scrollIntoView()); await p.waitForSelector('.place.flat'); assert.ok(await p.locator('.place .route3d-flat').isVisible()); await p.close();
+  },
   'long 3D routes stop at their passes and top': async () => {
     for (const [path, card, name, height] of [['cycling/manali-to-leh/', 11.4, 'Khardung La', '5,359 m'], ['climbing/manirang/', 7.9, 'Manirang', '6,593 m'], ['jeep/trans-himalayan/', 0.4, 'Start', '2,250 m']]) {
       const p = await open(desk, path); const go = (n) => p.evaluate((v) => scrollTo({ top: document.querySelector('[data-route3d]').getBoundingClientRect().top + scrollY + (v - 0.45) * innerHeight, behavior: 'instant' }), n);

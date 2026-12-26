@@ -351,11 +351,11 @@ if (form) {
 }
 
 /* ---- 3D route: loaded only when it is close ---- */
-$$('[data-route3d]').forEach((el) => {
+$$('[data-route3d], [data-place3d]').forEach((el) => {
   const near = new IntersectionObserver(async ([e]) => {
     if (!e.isIntersecting) return;
     near.disconnect();
-    try { if (calm) throw new Error('calm'); const { startRoute } = await import('./route3d'); followers.push(await startRoute(el, ask)); ask(); }
+    try { if (calm) throw new Error('calm'); followers.push(await (el.dataset.place3d ? (await import('./place3d')).startPlace(el, ask) : (await import('./route3d')).startRoute(el, ask))); ask(); }
     catch { el.classList.add('flat'); }
   }, { rootMargin: '600px' });
   near.observe(el);

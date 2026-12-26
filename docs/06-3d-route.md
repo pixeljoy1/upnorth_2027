@@ -50,6 +50,13 @@ Ground heights are real on all of them. Roads come from OpenStreetMap by way of 
 To change one: edit `scripts/tracks/<name>.json` (the line, the stops, how it is seen) and run `npm run route -- <name>`. That writes the terrain file and the flat drawing.
 The cards are the `story` in the journey's JSON: which days, and `path`, the stops the line passes on that card. Titles and texts come from the itinerary unless several days share a card. The build fails if a path names a stop that does not exist. A stop marked `pass` in the track file gets a rest, a closer view and its name above the height.
 
+## The ground around base camp
+Base camp has its own piece, `src/components/Place3D.astro` with `src/scripts/place3d.ts`. It answers "what stands around the camp?" and never "how do I get there?", which belongs to Reaching us. The camp stays in the middle and the view turns: valley, first easy day, Manali and Solang, the pass, the climbs. Orange sight lines run to each place, rings mark 5, 10 and 20 km, and pressing a name looks at it.
+- `npm run place` reads `scripts/tracks/base-camp.json` (camp, places, river) and writes `public/terrain/base-camp.json`, `public/drawings/base-camp-ground.svg` and `src/data/skyline.json`.
+- Distances are straight lines from camp. "Height above" uses the height on our own pages where there is one, otherwise the ground under the place less the ground at camp, to the nearest 10 m.
+- The skyline is worked out from ground heights for every degree of the compass, true to scale, without trees or buildings. By this data the three summits and the pass stand behind nearer ridges, so never write that they can be seen from camp unless UpNorth says so.
+- The shading turns as a drawing device. It is not the sun at any hour.
+
 ## Another trek
 With a GPS track, use `npm run terrain` as above, add `"terrain": "<name>"` to the journey's JSON and add `public/drawings/<name>-route.svg`. That story assumes one place for each day going up and one day down, which suits Rani Sui, Beas Kund and Deo Tibba base. For treks that cross and finish elsewhere (Hampta, Dhana Kunnu, Bijli Mahadev) write a track file and a `story` instead.
 

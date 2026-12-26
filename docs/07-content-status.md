@@ -8,7 +8,7 @@ The current website is the source for days, heights, seasons, grades, day plans 
 Four places do not follow the website, because its own figures are inconsistent or known to be wrong:
 - **Khardung La**: shown as 5,359 m, the surveyed figure. The website gives 5,550, 5,578 and 5,602 m on different lines.
 - **Hanuman Tibba**: shown as 5,982 m. The website's 5,892 m has two digits swapped; its Beas Kund page says 5,990 m.
-- **Base camp**: shown as 1,650 m, as in the brochure and on the website's trek pages. Its expedition pages say 1,750 m.
+- **Base camp**: shown as 1,650 m, as in the brochure and on the website's trek pages. Its expedition pages say 1,750 m. The ground at the map position we use is about 1,575 m, so please confirm the exact position of the gate too.
 - **Manali to Chandertaal**: the website states no length, so the brochure's 6-7 days stay.
 
 ## Day plans

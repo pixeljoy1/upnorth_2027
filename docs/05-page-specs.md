@@ -38,6 +38,8 @@ Big journeys: Chanderkhani (15, 16), Manali to Leh and Khardung La (19, dark, pa
 To make a journey page richer, in this order: its own large photographs (one opener, three to five along the way), a real 3D route, a note from a guide who walks it, what the ground is like underfoot, water and signal, how to stop early. All from UpNorth, none guessed.
 
 ## Base camp
+After the opening facts, the ground around the camp in 3D (`Place3D`, see 06). It must stay different from the map on Reaching us.
+
 Opener at dusk (9). Ready the day you arrive, with three large numbers and the lawn (9, 11). Everything runs from one base: hub and ten facilities, on stone (10). The court full of people, and the climbing wall. Chapters: huts, inside, tents (11, 12). Where you sleep: table with bed icons (12). Treetops: one line, one link (12). A good day before the trail: six places nearby with distances (13). Buttons: ask about a stay, and Reaching us.
 This page must be the strongest on the site after Home. It is what convinces the person who signs.
 
