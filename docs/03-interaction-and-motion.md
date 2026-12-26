@@ -15,7 +15,7 @@ Long, soft landings. Things arrive once, from below, and stay. Neighbours step b
 | Shackleton | Up North | Where |
 |---|---|---|
 | Black announcement bar, then a header that lies clear over the hero with white text and hairlines | Same. Bar says "Planning for a group?" | Header |
-| Header becomes shorter and solid once the hero has passed; the large logo gives way to a small mark | Always on black, never white, as the owner asked: clear over the photograph at the very top, ink with the white logo from the first scroll. On phones the logo sits left and all icons together on the right, the menu last. On Home the header logo is absent until the ring has scrolled away | `[data-head]` in main.ts |
+| Header becomes shorter and solid once the hero has passed; the large logo gives way to a small mark | Always on black, never white, as the owner asked: clear over the photograph at the very top, ink with the white logo from the first scroll. On phones the menu is in the top left corner with the logo beside it, and brochure, phone and directions are together on the right. On Home the header logo is absent until the ring has scrolled away | `[data-head]` in main.ts |
 | Large menu: ink panel with links on the left, two photo cards on the right, page dimmed, other links fade | Same, for Journeys and Treks. Opens on hover or Enter, stays 180 ms after you leave, Escape closes it | Header |
 | Button text rolls up letter by letter; the arrow leaves by the top right as another arrives; hairline before the arrow | Same: 0.6 s, 10 ms a letter | Button, Roll |
 | Photos rest slightly enlarged and settle when pointed at | 1.03 to 1 | `.zoom` |
@@ -32,7 +32,7 @@ Long, soft landings. Things arrive once, from below, and stay. Neighbours step b
 
 ## Our own, in the same spirit
 - **Ridge dot**: walks along the ridge line as the opener scrolls by.
-- **Compass ring**: draws itself in 1.6 s, then its four circles turn about one centre at different paces, the icons at 0.7 degrees a second. A finger or mouse can spin it and it settles back. The logo and the orange north arrow never move. It rests when out of view, when a name is pointed at, and with reduced motion.
+- **Compass ring**: draws itself in 1.6 s, then its four circles turn about one centre at different paces, the icons at 0.9 degrees a second and the outer markers against the inner ones. A finger or mouse can spin it and it settles back. On a phone with a compass the orange arrow and its N stay on magnetic north, swinging like a needle; tilting leans the circles like a gimbal, twisting drags them, a shake spins them. Phones that must ask first get a small "Find north" button. With no compass the arrow points up. A mouse makes the ring lean towards it. The logo never moves. Sensor readings are used on the page only and are never stored or sent. It rests when out of view, when a name is pointed at, and with reduced motion.
 - **Height profile**: the orange line draws at reading pace.
 - **3D route**: see `06-3d-route.md`.
 

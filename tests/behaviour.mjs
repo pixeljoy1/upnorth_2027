@@ -79,6 +79,18 @@ const tests = {
     await p.waitForFunction(async () => { const v = () => parseFloat(document.querySelector('.ring').style.getPropertyValue('--turn')), t = performance.now(), a = v(); await new Promise((r) => setTimeout(r, 400)); return Math.abs(v() - a) / ((performance.now() - t) / 1000) < 1.2; }, null, { timeout: 20000 });
     const name = await p.locator('.ring-item[aria-label="Treks"]').boundingBox(); await p.mouse.click(name.x + name.width / 2, name.y + name.height / 2); await p.waitForURL('**/treks/');
   },
+  'compass arrow finds north, and the ring answers to tilt and shake': async () => {
+    const p = await open(phone, ''); const v = (k) => p.$eval('.ring', (r, k) => parseFloat(r.style.getPropertyValue(k)), k);
+    const hold = (alpha, beta, gamma) => p.evaluate(([alpha, beta, gamma]) => { clearInterval(window.held); const f = () => dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute', { alpha, beta, gamma, absolute: true })); f(); window.held = setInterval(f, 16); }, [alpha, beta, gamma]);
+    const points = (deg) => p.waitForFunction((d) => { const n = parseFloat(document.querySelector('.ring').style.getPropertyValue('--north')); return Math.abs(((((n - d + 180) % 360) + 360) % 360) - 180) < 2; }, deg, { timeout: 15000 });
+    assert.ok(await p.locator('[data-find-north]').isHidden()); await hold(90, 30, 0); await points(90);   // top edge faces west, so north is to the right
+    await hold(270, 88, 0); await points(270); // held upright, facing east: north is to the left
+    await hold(350, 30, 0); await points(350); await hold(10, 30, 0); await points(10); // across north without going the long way
+    await hold(10, 30, 25); await p.waitForFunction(() => Math.abs(parseFloat(document.querySelector('.ring').style.getPropertyValue('--roll'))) > 5, null, { timeout: 15000 });
+    const before = await v('--turn'); await p.evaluate(() => dispatchEvent(new DeviceMotionEvent('devicemotion', { acceleration: { x: 20, y: 0, z: 0 }, rotationRate: { alpha: 0, beta: 0, gamma: 0 }, interval: 16 })));
+    await p.waitForFunction((b) => Math.abs(parseFloat(document.querySelector('.ring').style.getPropertyValue('--turn')) - b) > 25, before, { timeout: 15000 });
+    const pace = await p.$$eval('.ring-layer', (l) => l.map((e) => +e.style.getPropertyValue('--pace'))); assert.ok(pace[0] * pace[1] < 0, 'outer and inner markers must turn against each other');
+  },
   'header stays black down the page': async () => {
     for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }
   },
