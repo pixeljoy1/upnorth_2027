@@ -64,26 +64,14 @@ const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIn
 $$('[data-in], [data-gauge]').forEach((el) => seen.observe(el));
 $$('[data-wipe]').forEach((el) => seen.observe(el.parentElement!));
 
-/* ---- the compass ring: turns slowly by itself and by hand; its arrow finds real north, and it answers to tilt, twist and shake ---- */
+/* ---- the compass ring: turns slowly by itself and by hand, and answers to tilt, twist and shake; the north arrow at the top never moves ---- */
 type Asks = { requestPermission?: () => Promise<'granted' | 'denied'> };
-type Compass = DeviceOrientationEvent & { webkitCompassHeading?: number };
 const near = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180; // the short way round
-/** Which way the top of the screen faces, in degrees from north. Null if this reading holds no compass. */
-function heading(e: Compass) {
-  const screenTurn = screen.orientation?.angle ?? 0;
-  if (typeof e.webkitCompassHeading === 'number') return e.webkitCompassHeading < 0 ? null : e.webkitCompassHeading + screenTurn;
-  if (e.alpha === null || !(e.absolute || e.type === 'deviceorientationabsolute')) return null;
-  const [z, x, y] = [e.alpha, e.beta ?? 0, e.gamma ?? 0].map((d) => (d * Math.PI) / 180), { sin, cos } = Math;
-  // Lying down, the top edge leads. Held upright that edge points at the sky, so the back of the phone takes over.
-  const up = clamp(((e.beta ?? 0) - 55) / 25), east = -cos(x) * sin(z) - up * (cos(y) * sin(z) * sin(x) + cos(z) * sin(y)), north = cos(z) * cos(x) - up * (sin(z) * sin(y) - cos(z) * cos(y) * sin(x));
-  return (Math.atan2(east, north) * 180) / Math.PI + screenTurn;
-}
 function turnRing(el: HTMLElement) {
   const idle = 0.9; // degrees a second; the other circles run at their own multiple of it (--pace in Ring.astro)
   const names = $$('a.ring-item', el).map((a, i, all) => ({ a, tag: $$('.ring-names span', el)[i], at: ((i + 0.5) * 360) / all.length, shown: 0 }));
   // with names to show, start with one about to reach the arrow, so the first appears within a few seconds
   let angle = names.length ? 180 / names.length - 9 : 0, aimed: HTMLElement | null = null, speed = idle, last = 0, frame = 0, y = scrollY, held: number | null = null, from = 0, moved = 0, rest = false;
-  let north = 0, goal = 0, swing = 0; // the arrow, where north is, and how fast the arrow is swinging
   let tip = 0, roll = 0, tipGoal = 0, rollGoal = 0, base: [number, number] | null = null, shaken = 0, way = 1;
   if (names.length) el.classList.add('names');
   const bearing = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI; };
@@ -92,18 +80,13 @@ function turnRing(el: HTMLElement) {
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
     if (held === null) { speed += ((rest ? 0 : idle) - speed) * Math.min(1, dt * 1.4); angle += speed * dt; } else speed *= Math.exp(-dt * 6);
     angle += (scrollY - y) * 0.03; y = scrollY;
-    // a real needle swings a little past north before it settles
-    swing += (near(goal - north) * 55 - swing * 8) * dt; north += swing * dt;
     const ease = Math.min(1, dt * 7); tip += (tipGoal - tip) * ease; roll += (rollGoal - roll) * ease;
-    put('--turn', angle); put('--north', north); put('--tip', tip); put('--roll', roll);
+    put('--turn', angle); put('--tip', tip); put('--roll', roll);
     // a name fades in as its icon reaches the arrow and out as it leaves; one passing in a fast spin barely lights
     for (const n of names) {
-      const off = Math.abs(near(n.at + angle - north)), goal = aimed ? Number(n.a === aimed) : clamp((7 - off) / 4.5);
-      const where = ((n.at + angle) * Math.PI) / 180;
-      // above the logo or below it, whichever side the icon is on, chosen before the name shows so that it never jumps
-      if (n.shown < 0.02) n.tag.style.setProperty('--ny', Math.cos(where) > -0.1 ? '-22' : '22');
+      const off = Math.abs(near(n.at + angle)), goal = aimed ? Number(n.a === aimed) : clamp((7 - off) / 4.5);
       n.shown += (goal - n.shown) * Math.min(1, dt * 6);
-      n.tag.style.setProperty('--nx', clamp(Math.sin(where) * 22, -4, 4).toFixed(2)); n.tag.style.setProperty('--name', n.shown.toFixed(3));
+      n.tag.style.setProperty('--nx', clamp(Math.sin(((n.at + angle) * Math.PI) / 180) * 22, -4, 4).toFixed(2)); n.tag.style.setProperty('--name', n.shown.toFixed(3));
     }
     frame = requestAnimationFrame(step);
   };
@@ -111,9 +94,9 @@ function turnRing(el: HTMLElement) {
   /* the phone in the hand */
   const spin = (by: number) => { if (held === null) speed = clamp(speed + by, -240, 240); };
   const lean = (e: Event) => {
-    const o = e as Compass, h = heading(o);
-    if (h !== null) { goal = -h; el.classList.add('has-north'); find?.setAttribute('hidden', ''); }
+    const o = e as DeviceOrientationEvent;
     if (o.beta === null || o.gamma === null) return;
+    ask?.setAttribute('hidden', '');
     // what counts as level is however this person is holding the phone, and it follows them slowly
     const side = near(o.gamma) * Math.cos((o.beta * Math.PI) / 180);
     base ??= [o.beta, side]; base[0] += near(o.beta - base[0]) * 0.006; base[1] += (side - base[1]) * 0.006;
@@ -122,20 +105,20 @@ function turnRing(el: HTMLElement) {
   const stir = (e: DeviceMotionEvent) => {
     const twist = e.rotationRate?.alpha ?? 0, a = e.acceleration;
     if (Math.abs(twist) > 12) spin(clamp(twist, -400, 400) * -0.014); // the circles are left behind for a moment, like water in a turned cup
-    if (a && Math.hypot(a.x ?? 0, a.y ?? 0, a.z ?? 0) > 13 && performance.now() - shaken > 600) { shaken = performance.now(); way = -way; spin(way * 190); swing += way * 420; }
+    if (a && Math.hypot(a.x ?? 0, a.y ?? 0, a.z ?? 0) > 13 && performance.now() - shaken > 600) { shaken = performance.now(); way = -way; spin(way * 190); }
   };
-  const find = $('[data-find-north]', el);
+  const ask = $('[data-motion]', el);
   const Orient = window.DeviceOrientationEvent as unknown as Asks | undefined, Motion = window.DeviceMotionEvent as unknown as Asks | undefined;
   const listen = (on: boolean) => {
     const f = on ? addEventListener : removeEventListener;
-    f('deviceorientationabsolute', lean); f('deviceorientation', lean); f('devicemotion', stir as EventListener);
+    f('deviceorientation', lean); f('devicemotion', stir as EventListener);
   };
   // some phones, iPhones above all, let a page feel movement only after a tap and a yes: offer that if nothing has been felt
-  if (find && Orient?.requestPermission && matchMedia('(pointer: coarse)').matches) {
-    setTimeout(() => { if (!base) find.removeAttribute('hidden'); }, 1500);
-    find.addEventListener('click', async () => {
+  if (ask && Orient?.requestPermission && matchMedia('(pointer: coarse)').matches) {
+    setTimeout(() => { if (!base) ask.removeAttribute('hidden'); }, 1500);
+    ask.addEventListener('click', async () => {
       const said = await Promise.all([Orient.requestPermission!(), Motion?.requestPermission?.()]).catch(() => ['denied']);
-      find.setAttribute('hidden', ''); if (said[0] === 'granted') { listen(false); listen(true); }
+      ask.setAttribute('hidden', ''); if (said[0] === 'granted') { listen(false); listen(true); }
     });
   }
   // with a mouse, the ring leans towards it

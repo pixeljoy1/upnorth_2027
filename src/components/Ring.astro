@@ -1,8 +1,8 @@
 ---
 import Icon from './Icon.astro';
 interface Item { icon: string; label: string; href?: string }
-interface Props { items: Item[]; size?: string; /** Offer iPhones, which must ask first, a button that turns the compass on. */ find?: boolean }
-const { items, size, find = false } = Astro.props;
+interface Props { items: Item[]; size?: string; /** Offer iPhones, which must ask first, a button that lets the ring feel movement. */ motion?: boolean }
+const { items, size, motion = false } = Astro.props;
 const R = 39;
 const step = 360 / items.length;
 const placed = items.map((it, i) => { const a = ((i + 0.5) * step * Math.PI) / 180; return { ...it, x: R * Math.sin(a), y: -R * Math.cos(a) }; });
@@ -14,7 +14,7 @@ const ticks = Array.from({ length: 72 }, (_, k) => `M${at(k * 5, 43.5)}L${at(k *
 const fine = Array.from({ length: 90 }, (_, k) => `M${at(k * 4, 30.9)}L${at(k * 4, k % 15 === 0 ? 32.3 : 31.6)}`).join('');
 const inner = [0, 120, 240].map((d) => arc(d, d + 74, 29.6)).join('');
 /** Each circle is its own layer, turning about the one shared centre at its own pace (--pace), the outer markers against the inner ones,
- * and leaning by its own amount (--lean) when the phone is tilted. The arrow points to real north where the device has a compass. The middle never moves.
+ * and leaning by its own amount (--lean) when the phone is tilted. The arrow at the top and the middle never move.
  * As an icon passes the arrow its name fades in between it and the logo, and out again as it moves on. */
 ---
 <div class="ring" style={size && `--d:${size}`} data-turn>
@@ -30,5 +30,5 @@ const inner = [0, 120, 240].map((d) => arc(d, d + 74, 29.6)).join('');
       : <div class="ring-item" style={`--x:${p.x.toFixed(2)};--y:${p.y.toFixed(2)}`}><Icon name={p.icon} /></div>)}
   </div>
   {placed.some((p) => p.href) && <div class="ring-names" aria-hidden="true">{placed.map((p) => <span>{p.label}</span>)}</div>}
-  {find && <button class="ring-find" type="button" data-find-north hidden>Find north</button>}
+  {motion && <button class="ring-motion" type="button" data-motion hidden>Turn on motion</button>}
 </div>

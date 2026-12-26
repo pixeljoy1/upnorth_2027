@@ -79,28 +79,23 @@ const tests = {
     await p.waitForFunction(async () => { const v = () => parseFloat(document.querySelector('.ring').style.getPropertyValue('--turn')), t = performance.now(), a = v(); await new Promise((r) => setTimeout(r, 400)); return Math.abs(v() - a) / ((performance.now() - t) / 1000) < 1.2; }, null, { timeout: 20000 });
     const name = await p.locator('.ring-item[aria-label="Treks"]').boundingBox(); await p.mouse.click(name.x + name.width / 2, name.y + name.height / 2); await p.waitForURL('**/treks/');
   },
-  'compass arrow finds north, and the ring answers to tilt and shake': async () => {
+  'ring answers to tilt and shake while the north arrow stays upright': async () => {
     const p = await open(phone, ''); const v = (k) => p.$eval('.ring', (r, k) => parseFloat(r.style.getPropertyValue(k)), k);
-    const hold = (alpha, beta, gamma) => p.evaluate(([alpha, beta, gamma]) => { clearInterval(window.held); const f = () => dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute', { alpha, beta, gamma, absolute: true })); f(); window.held = setInterval(f, 16); }, [alpha, beta, gamma]);
-    const points = (deg) => p.waitForFunction((d) => { const n = parseFloat(document.querySelector('.ring').style.getPropertyValue('--north')); return Math.abs(((((n - d + 180) % 360) + 360) % 360) - 180) < 2; }, deg, { timeout: 15000 });
-    assert.ok(await p.locator('[data-find-north]').isHidden()); await hold(90, 30, 0); await points(90);   // top edge faces west, so north is to the right
-    await hold(270, 88, 0); await points(270); // held upright, facing east: north is to the left
-    await hold(350, 30, 0); await points(350); await hold(10, 30, 0); await points(10); // across north without going the long way
-    await hold(10, 30, 25); await p.waitForFunction(() => Math.abs(parseFloat(document.querySelector('.ring').style.getPropertyValue('--roll'))) > 5, null, { timeout: 15000 });
+    const arrow = () => p.$eval('.ring-north path', (e) => { const r = e.getBoundingClientRect(), d = document.querySelector('.ring').getBoundingClientRect(); return [r.x + r.width / 2 - d.x - d.width / 2, r.y - d.y, r.width, r.height].map((n) => +n.toFixed(2)); });
+    const first = await arrow(); assert.ok(Math.abs(first[0]) < 0.6 && first[1] < 0 && first[3] > first[2], 'the arrow stands upright at the top');
+    assert.ok(await p.locator('[data-motion]').isHidden());
+    await p.evaluate(() => { let n = 0; setInterval(() => { n += 3; for (const t of ['deviceorientation', 'deviceorientationabsolute']) dispatchEvent(new DeviceOrientationEvent(t, { alpha: n % 360, beta: 30, gamma: Math.min(25, n / 3), absolute: t.endsWith('absolute') })); }, 16); });
+    await p.waitForFunction(() => Math.abs(parseFloat(document.querySelector('.ring').style.getPropertyValue('--roll'))) > 5, null, { timeout: 15000 }); assert.deepEqual(await arrow(), first);
     const before = await v('--turn'); await p.evaluate(() => dispatchEvent(new DeviceMotionEvent('devicemotion', { acceleration: { x: 20, y: 0, z: 0 }, rotationRate: { alpha: 0, beta: 0, gamma: 0 }, interval: 16 })));
-    await p.waitForFunction((b) => Math.abs(parseFloat(document.querySelector('.ring').style.getPropertyValue('--turn')) - b) > 25, before, { timeout: 15000 });
+    await p.waitForFunction((b) => Math.abs(parseFloat(document.querySelector('.ring').style.getPropertyValue('--turn')) - b) > 25, before, { timeout: 15000 }); assert.deepEqual(await arrow(), first);
     const pace = await p.$$eval('.ring-layer', (l) => l.map((e) => +e.style.getPropertyValue('--pace'))); assert.ok(pace[0] * pace[1] < 0, 'outer and inner markers must turn against each other');
   },
   'a name shows only while its icon passes the arrow': async () => {
     const p = await open(phone, '');
-    const names = () => p.$$eval('a.ring-item', (l) => { const r = document.querySelector('.ring').style, t = parseFloat(r.getPropertyValue('--turn')) - parseFloat(r.getPropertyValue('--north')); return l.map((a, i) => ({ off: Math.abs(((((i + 0.5) * 360 / l.length + t + 180) % 360) + 360) % 360 - 180), seen: +getComputedStyle(document.querySelectorAll('.ring-names span')[i]).opacity })); });
-    const lit = () => p.waitForFunction(() => [...document.querySelectorAll('.ring-names span')].some((s) => getComputedStyle(s).opacity > 0.9), null, { timeout: 25000 });
-    await lit(); let all = await names(); assert.equal(all.filter((n) => n.seen > 0.1).length, 1); assert.ok(all.find((n) => n.seen > 0.9).off < 5);
-    // north moves away: that name goes, and the one now at the arrow shows
-    const to = (await p.$eval('.ring', (r) => parseFloat(r.style.getPropertyValue('--turn')))) + 90;
-    await p.evaluate((n) => setInterval(() => dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute', { alpha: n, beta: 0, gamma: 0, absolute: true })), 16), to);
-    await p.waitForFunction((n) => Math.abs(parseFloat(document.querySelector('.ring').style.getPropertyValue('--north')) - n) < 2, to, { timeout: 15000 });
-    await lit(); all = await names(); for (const n of all) if (n.off > 12) assert.ok(n.seen < 0.1, `a name shows ${n.off} degrees from the arrow`);
+    await p.waitForFunction(() => [...document.querySelectorAll('.ring-names span')].some((s) => getComputedStyle(s).opacity > 0.9), null, { timeout: 25000 });
+    const all = await p.$$eval('.ring-names span', (l) => { const t = parseFloat(document.querySelector('.ring').style.getPropertyValue('--turn')); return l.map((s, i) => ({ off: Math.abs((((((i + 0.5) * 360) / l.length + t + 180) % 360) + 360) % 360 - 180), seen: +getComputedStyle(s).opacity })); });
+    assert.equal(all.filter((n) => n.seen > 0.1).length, 1); assert.ok(all.find((n) => n.seen > 0.9).off < 5);
+    await p.waitForFunction(() => [...document.querySelectorAll('.ring-names span')].every((s) => getComputedStyle(s).opacity < 0.05), null, { timeout: 25000 }); // and it goes again
   },
   'header stays black down the page': async () => {
     for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }

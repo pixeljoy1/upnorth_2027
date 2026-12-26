@@ -187,9 +187,9 @@ p { text-wrap: pretty; }
 .ring { position: relative; width: var(--d, min(80vw, 56vh, 560px)); aspect-ratio: 1; perspective: 900px; }
 .ring-layer, .ring-north, .ring-orbit svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ring-layer { transform: rotateX(calc(var(--tip, 0) * var(--lean) * 1deg)) rotateY(calc(var(--roll, 0) * var(--lean) * 1deg)) rotateZ(calc(var(--turn, 0) * var(--pace) * 1deg)); will-change: transform; pointer-events: none; }
-.ring-north { transform: rotate(calc(var(--north, 0) * 1deg)); will-change: transform; pointer-events: none; }
-.ring-n { font: 400 5px var(--mono); rotate: calc(var(--north, 0) * -1deg); }
-.ring-find { position: absolute; top: 100%; left: 50%; translate: -50% 0; min-height: 44px; padding-inline: 16px; background: none; border: 0; color: #fff; font: 400 0.8125rem / 1 var(--mono); text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; cursor: pointer; }
+.ring-north { pointer-events: none; }
+.ring-n { font: 400 5px var(--mono); }
+.ring-motion { position: absolute; top: 100%; left: 50%; translate: -50% 0; min-height: 44px; padding-inline: 16px; background: none; border: 0; color: #fff; font: 400 0.8125rem / 1 var(--mono); text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; cursor: pointer; }
 .ring[data-turn] { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .js .ring[data-turn] { cursor: grab; } .js .ring.held, .js .ring.held a { cursor: grabbing; }
 .ring .arc { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s var(--out) 0.25s forwards; }
@@ -199,9 +199,9 @@ p { text-wrap: pretty; }
 .ring-item span:not(.icon) { position: absolute; top: 100%; white-space: nowrap; font: 400 0.8125rem / 1 var(--mono); text-transform: uppercase; opacity: 0; translate: 0 6px; transition: opacity var(--quick), translate var(--quick); }
 .ring:hover .ring-item:not(:hover) .icon { opacity: 0.45; }
 .ring-item:is(:hover, :focus-visible) span:not(.icon) { opacity: 1; translate: 0; }
-/* the name of the icon at the arrow, inside the ring where nothing crosses it; the script sets where and how strongly */
+/* the name of the icon at the arrow, inside the ring where nothing crosses it; the script sets how strongly */
 .ring-names { position: absolute; inset: 0; pointer-events: none; visibility: hidden; } .ring.names .ring-names { visibility: visible; }
-.ring-names span { position: absolute; left: calc(50% + var(--nx, 0) * 1%); top: calc(50% + var(--ny, -22) * 1%); translate: -50% calc(-50% + (1 - var(--name, 0)) * 6px); white-space: nowrap; font: 400 0.8125rem / 1 var(--mono); text-transform: uppercase; color: #fff; opacity: var(--name, 0); }
+.ring-names span { position: absolute; left: calc(50% + var(--nx, 0) * 1%); top: 28%; translate: -50% calc(-50% + (1 - var(--name, 0)) * 6px); white-space: nowrap; font: 400 0.8125rem / 1 var(--mono); text-transform: uppercase; color: #fff; opacity: var(--name, 0); }
 .ring.names .ring-item span:not(.icon) { display: none; }
 .ring-item:hover .icon { transform: scale(1.1); }
 .ring-mid { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
