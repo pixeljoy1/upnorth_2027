@@ -15,6 +15,7 @@ Fresh ground, Safety, Knowledge, Relationships, Experience. Exact words are in `
 ## Fixed lines
 | Where | Words |
 |---|---|
+| Header, top left, every page | Higher, together (Joydeep asked for a line with the larger vision, 26 December 2026) |
 | Home opener | The Himalayas, with people who call it home. |
 | Home, after the opener | Bring your people up north. / Fresh trails, wide open skies. / Arrive as a group. Leave as a team. / Mountains kept as wild as we found them. |
 | Welcome | Namaste. We are UpNorth, and these are our home mountains. |
