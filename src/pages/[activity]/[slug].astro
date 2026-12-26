@@ -66,7 +66,7 @@ const facts = [['calendar', f.days, 'Duration'], ['mountains', top, 'Highest poi
     {drawn && <Drawing name="friendship-route" class="on-paper-drawing" alt="Line drawing of the climb from Dhundi at 2,850 m by Lohali, Lady Leg and a summit camp to Friendship Peak at 5,289 m" />}
     {!drawn && d.profile.points.length > 2 && <Profile profile={d.profile} name={d.name} />}
     {d.itinerary.days.length ? (
-      <ol class:list={['days']} style={`margin-top:48px;${dark ? '--rule:var(--night-rule);--ink-soft:#ecebe6' : ''}`}>{d.itinerary.days.map((x, k) => <li data-in><span class="label">{d.itinerary.dayWord} {k + 1}</span><h3 class="item">{x.title}</h3><p>{x.text}</p><p class="label end">{x.effort}{x.effort && x.altitude && <br />}{x.altitude && <span class="m">{metres(x.altitude)}</span>}</p></li>)}</ol>
+      <ol class="days blocks" style={`margin-top:48px;${dark ? '--rule:var(--night-rule);--ink-soft:#ecebe6' : ''}`}>{d.itinerary.days.map((x, k) => <li data-in><span class="label">{d.itinerary.dayWord} {k + 1}</span><h3 class="item">{x.title}</h3><p>{x.text}</p><p class="label end">{x.effort}{x.effort && x.altitude && <br />}{x.altitude && <span class="m">{metres(x.altitude)}</span>}</p></li>)}</ol>
     ) : (isLive ? <p class="sub measure">We set the days with your group. Tell us when you would like to go.</p> : <Pending title={`The day plan for ${d.name}`} icon="calendar" />)}
     {d.feature && <ul class="facts" style="margin-top:64px">{facts.map(([icon, v, l]) => <li><Icon name={icon} /><p class="item">{v}</p><p class="label">{l}</p></li>)}</ul>}
   </div></section>

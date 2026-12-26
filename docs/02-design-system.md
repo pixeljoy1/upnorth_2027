@@ -69,3 +69,5 @@ Left aligned. Only the home opener is centred. The font files here are cut down 
 
 ## Logo
 White on photographs, ink, the header and the footer. Blue and black on paper only. Clear space on every side: the height of the U. Nothing touches it. The files are PNG; ask for a vector before using it larger than 420 px wide.
+
+**Names and their words stay together.** A name and the sentence that explains it never sit at the two ends of a wide row. Use a heading at the left with stacked rows at the right (`.told`), or a grid of blocks (`.blocks`): days, distances, house rules.

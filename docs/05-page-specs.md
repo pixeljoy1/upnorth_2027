@@ -10,7 +10,7 @@ Every segment in order, with the brochure page it carries (images in `reference/
 | Five ways to go | sideways run: foot, wheels and jeep stacked, peaks, camps | 3 |
 | Chanderkhani Pass | night panel, route drawing wipes up | 15 |
 | Chapters: Base camp, Safety, Schools and colleges | pinned, photographs wipe | 9, 7, 24 |
-| Five things we hold to | rows with seals | 5 |
+| Five things we hold to | heading at the left, stays; five rows at the right, each a seal with its name and its sentence directly under it | 5 |
 | Your group, your programme | half photograph, half text | 26 |
 | In other people's words | real quotes only, two for now | 6 |
 | Photo row | six equal portrait photographs in one row, a heading at the left and the Instagram account at the right; swiped sideways on a phone. The account is `site.instagram`, also linked in the footer and the phone menu of every page | none |
@@ -57,7 +57,7 @@ Opener (26), four steps, then the form on stone with phone and email beside it (
 The last stretch on night (27): the map stays put while four short steps are read, and the orange road draws itself from Kullu to base camp. On a phone the map sits above the steps, on desktop beside them. Then by road, rail and air, and the address. Link to Google Maps at the last step.
 
 ## Terms
-Plain page: booking, cancelling, base camp rules, trail, your details. Shortened from the current site; needs a yes from UpNorth.
+Plain page with an index that stays at the left: booking, cancelling, refunds, house rules, trail, privacy. The full text of the current site's House Rules and Disclaimer & Policies, in `src/data/terms.ts`. Change no figure or condition without UpNorth.
 
 ## Not found
 "Off the path." One button back.

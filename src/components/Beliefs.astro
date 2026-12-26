@@ -2,4 +2,6 @@
 import Seal from './Seal.astro';
 import { beliefs } from '../data/site';
 ---
-<ul class="list-rows wide">{beliefs.map((b, i) => <li data-in style={`--d-in:${i}`}><Seal icon={b.icon} /><h3 class="item">{b.title}</h3><p>{b.text}</p></li>)}</ul>
+<section class="section wrap cols told"><h2 class="title c5" data-in>Five things we hold to</h2>
+  <ul class="list-rows from7">{beliefs.map((b, i) => <li data-in style={`--d-in:${i}`}><Seal icon={b.icon} /><h3 class="item">{b.title}</h3><p>{b.text}</p></li>)}</ul>
+</section>

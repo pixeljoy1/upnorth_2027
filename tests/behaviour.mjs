@@ -196,6 +196,17 @@ const tests = {
     assert.ok(Math.abs(ph.x - 680) < 1 && Math.abs(ph.width - 680) < 1, 'half the width, no margin'); assert.ok(Math.abs(ph.y - head.y - head.height) < 3, `the photo starts ${ph.y}, the header ends ${head.y + head.height}`); assert.ok(ph.height > 700);
     const q = await open(phone, 'about/'); const m = await q.locator('.story .ph').boundingBox(); assert.ok(m.x === 0 && m.width === 390); assert.equal(await q.evaluate(() => document.documentElement.scrollWidth), 390);
   },
+  'names stand right above their words': async () => {
+    for (const [path, name, words] of [['', '.list-rows .item', '.list-rows p'], ['camps/', '.told-rows .sub', '.told-rows p'], ['reach/', '.far .item', '.far .title'], ['treks/chanderkhani-pass/', '.days .item', '.days p'], ['terms/', '.blocks dt', '.blocks dd']]) {
+      const p = await open(desk, path); const a = await p.locator(name).first().boundingBox(), b = await p.locator(words).first().boundingBox();
+      assert.ok(Math.abs(a.x - b.x) < 2 && b.y - a.y - a.height < 24 && b.y > a.y, `${path} ${name}`); await p.context().close();
+    }
+  },
+  'old rules and disclaimer addresses open the full terms': async () => {
+    const p = await open(phone, 'rules/'); await p.waitForURL(at + 'terms/#house-rules'); const t = await p.textContent('main');
+    for (const part of ['50% advance payment', '80% of the advance', '50% of the advance', 'Kullu jurisdiction', '2 to 4 weeks', 'Pets are not allowed', '7 to 11 AM', 'right of privacy']) assert.ok(t.includes(part), part);
+    const q = await open(phone, 'disclaimer-policy/'); await q.waitForURL(at + 'terms/');
+  },
   'header stays black down the page': async () => {
     for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }
   },

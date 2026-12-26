@@ -23,7 +23,7 @@ When one is approved, set `"status": "confirmed"` and the label goes. On the liv
 - Guide qualifications, guide-to-guest ratio, evacuation plan, groups served (`safetyToCome` in `src/data/site.ts`).
 - Press quotes.
 - Our own film for the end of Home. The six clips there now are stock from Pexels (free for business use, no credit asked), some of them filmed in Nepal, and they play from Pexels' own address. Before launch replace them with UpNorth footage, stored with the site: level, 1920 px wide or more, six to ten seconds each, no sound needed. The list with sources is in `src/data/film.ts`. Joydeep (26 December 2026): no label on the film, UpNorth's own copyrighted footage is on its way.
-- Terms: shortened from the current site, needs approval.
+- Terms: the full House Rules and Disclaimer & Policies were brought over at Joydeep's request on 26 December 2026. To decide: the refund text speaks of credit cards and "the hotel's cancellation policy", while booking is by bank transfer or cash and the house rules say "we do not run a hotel"; the privacy text says visits are recorded automatically and names a Marketing Department and "all companies of UpNorth", while the new site records nothing; nothing states an advance or cancellation terms for treks, rides, climbs and jeep journeys, only for a stay.
 - Prices: the site shows none. The current site's tariff is from 2021-22.
 - Vector logo.
 

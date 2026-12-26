@@ -8,6 +8,6 @@ import { to } from '../lib/paths';
 ---
 <Base title="Reaching us" description="Base camp is at Ghurdaur near Naggar, 30 km from Bhuntar airport and 540 km from Delhi by road." image="huts-garden">
   <Way />
-  <section class="section-tight wrap"><ul class="table far-table">{reach.map((r) => <li><h2 class="sub">{r.by}</h2><p>{r.text}</p><p class="title">{r.far}</p></li>)}</ul></section>
+  <section class="section-tight wrap"><ul class="blocks far">{reach.map((r) => <li><h2 class="item">{r.by}</h2><p class="title">{r.far}</p><p>{r.text}</p></li>)}</ul></section>
   <section class="split flip way-home"><Photo name="huts-garden" sizes="(min-width:900px) 50vw, 100vw" /><div class="split-text"><h2 class="title">Halfway between Kullu and Manali</h2><p>UpNorth, Ghurdaur, Naggar, Kullu 175130, Himachal Pradesh. On the left bank of the Beas.</p><Button href={to('/base-camp/')} text="See base camp" /></div></section>
 </Base>

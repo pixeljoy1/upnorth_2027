@@ -38,7 +38,7 @@
   "/services/": "/",
   "/activities/": "/",
   "/upcoming-treks/": "/treks/",
-  "/rules/": "/terms/",
+  "/rules/": "/terms/#house-rules",
   "/disclaimer-policy/": "/terms/",
   "/professional-studio/": "/base-camp/",
   "/cycle-store/": "/cycling/",
