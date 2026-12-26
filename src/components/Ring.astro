@@ -8,7 +8,7 @@ const step = 360 / items.length;
 const placed = items.map((it, i) => { const a = ((i + 0.5) * step * Math.PI) / 180; return { ...it, x: R * Math.sin(a), y: -R * Math.cos(a) }; });
 const at = (deg: number, r: number) => `${(r * Math.sin((deg * Math.PI) / 180)).toFixed(2)} ${(-r * Math.cos((deg * Math.PI) / 180)).toFixed(2)}`;
 const arc = (from: number, till: number, r: number) => `M${at(from, r)}A${r} ${r} 0 0 1 ${at(till, r)}`;
-const gap = 13;
+const gap = 10.5;
 const arcs = items.map((_, i) => arc((i - 0.5) * step + gap, (i + 0.5) * step - gap, R));
 const ticks = Array.from({ length: 72 }, (_, k) => `M${at(k * 5, 43.5)}L${at(k * 5, k % 6 === 0 ? 47 : 45.4)}`).join('');
 const fine = Array.from({ length: 90 }, (_, k) => `M${at(k * 4, 30.9)}L${at(k * 4, k % 15 === 0 ? 32.3 : 31.6)}`).join('');
