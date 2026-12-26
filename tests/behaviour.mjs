@@ -83,9 +83,9 @@ const tests = {
     const p = await open(phone, ''); const v = (k) => p.$eval('.ring', (r, k) => parseFloat(r.style.getPropertyValue(k)), k);
     const arrow = () => p.$eval('.ring-north path', (e) => { const r = e.getBoundingClientRect(), d = document.querySelector('.ring').getBoundingClientRect(); return [r.x + r.width / 2 - d.x - d.width / 2, r.y - d.y, r.width, r.height].map((n) => +n.toFixed(2)); });
     const first = await arrow(); assert.ok(Math.abs(first[0]) < 0.6 && first[1] < 0 && first[3] > first[2], 'the arrow stands upright at the top');
-    assert.ok(await p.locator('[data-motion]').isHidden());
     await p.evaluate(() => { let n = 0; setInterval(() => { n += 3; for (const t of ['deviceorientation', 'deviceorientationabsolute']) dispatchEvent(new DeviceOrientationEvent(t, { alpha: n % 360, beta: 30, gamma: Math.min(25, n / 3), absolute: t.endsWith('absolute') })); }, 16); });
     await p.waitForFunction(() => Math.abs(parseFloat(document.querySelector('.ring').style.getPropertyValue('--roll'))) > 5, null, { timeout: 15000 }); assert.deepEqual(await arrow(), first);
+    await p.waitForTimeout(1600); assert.ok(await p.locator('[data-motion]').isHidden(), 'no need to ask once movement is felt');
     const before = await v('--turn'); await p.evaluate(() => dispatchEvent(new DeviceMotionEvent('devicemotion', { acceleration: { x: 20, y: 0, z: 0 }, rotationRate: { alpha: 0, beta: 0, gamma: 0 }, interval: 16 })));
     await p.waitForFunction((b) => Math.abs(parseFloat(document.querySelector('.ring').style.getPropertyValue('--turn')) - b) > 25, before, { timeout: 15000 }); assert.deepEqual(await arrow(), first);
     const pace = await p.$$eval('.ring-layer', (l) => l.map((e) => +e.style.getPropertyValue('--pace'))); assert.ok(pace[0] * pace[1] < 0, 'outer and inner markers must turn against each other');
