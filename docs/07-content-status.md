@@ -90,3 +90,5 @@ Joydeep, 26 December 2026: present it as exclusive, fully serviced luxury apartm
 
 ## Photos that need a better original
 `two-guests-ridge` is out of use since 26 December 2026: only a 1,280 px cut-out exists and it breaks up on a wide screen. `road`, `cycling` and `climbers-snow` had the same cut-out edge; their skylines were redrawn at twice the size, so they are clean but still soft. Wanted at 2,400 px or wider: climbers, road, cycling, team at high camp, forest walk, base camp at dusk, camp lawn.
+
+`base-camp-dusk` is an upright picture, 1,240 px wide in the brochure, the largest copy we have. On wide screens it fills half of the Base camp opener (`.hero-page.half`) instead of the full width, where it broke up. It was enlarged to 2,000 px from its own pixels; nothing was added. A landscape original of 2,400 px or more could go back to full width. The current website holds two large hut photographs, `2021/05/777.jpg` (4,000 px) and `huts1.jpg` (2,072 px).

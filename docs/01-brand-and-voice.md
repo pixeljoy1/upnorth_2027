@@ -15,8 +15,8 @@ Fresh ground, Safety, Knowledge, Relationships, Experience. Exact words are in `
 ## Fixed lines
 | Where | Words |
 |---|---|
-| Home opener | Bring your people up north. |
-| Home, after the opener | Fresh trails, wide open skies. / Arrive as a group. Leave as a team. / Mountains kept as wild as we found them. / The Himalaya, with people who call it home. |
+| Home opener | The Himalayas, with people who call it home. |
+| Home, after the opener | Bring your people up north. / Fresh trails, wide open skies. / Arrive as a group. Leave as a team. / Mountains kept as wild as we found them. |
 | Welcome | Namaste. We are UpNorth, and these are our home mountains. |
 | Safety | Safety first. / Safety decides everything else. |
 | Base camp | Everything runs from one base. |

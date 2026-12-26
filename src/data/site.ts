@@ -2,9 +2,9 @@
 export const site = {
   name: 'UpNorth',
   line: 'The Himalayan Experience',
-  cover: 'Bring your people up north.',
-  /** These follow the cover line on Home, in the same place and the same shape, as the page is scrolled. They greet a prospect: an invitation first, the people last. */
-  coverMore: ['Fresh trails, wide open skies.', 'Arrive as a group. Leave as a team.', 'Mountains kept as wild as we found them.', 'The Himalaya, with people who call it home.'],
+  cover: 'The Himalayas, with people who call it home.',
+  /** These follow the cover line on Home, in the same place and the same shape, as the page is scrolled. They greet a prospect: the place and its people first (Joydeep, 26 December 2026), then the invitation. */
+  coverMore: ['Bring your people up north.', 'Fresh trails, wide open skies.', 'Arrive as a group. Leave as a team.', 'Mountains kept as wild as we found them.'],
   phones: ['+91 98160 53370', '+91 70182 66645'],
   whatsapp: '919816053370',
   email: 'contact@upnorth.co.in',
@@ -28,7 +28,7 @@ export const activities = {
   treks: { slug: 'treks', nav: 'Treks', title: 'On foot', line: 'Eight treks, from forest ridges to high passes.', count: '8 treks', icon: 'person-simple-hike', photo: 'range-wide', photoTall: 'range-tall', one: 'trek' },
   cycling: { slug: 'cycling', nav: 'Cycling', title: 'On wheels', line: 'Three rides, from the valley floor to Khardung La.', count: '3 rides', icon: 'bicycle', photo: 'cycling', photoTall: 'cycling', one: 'ride' },
   climbing: { slug: 'climbing', nav: 'Climbing', title: 'On peaks', line: 'Seven climbs, 5,050 m to 6,593 m.', count: '7 climbs', icon: 'ice-axe', photo: 'climbers-snow', photoTall: 'climbers-snow', one: 'climb' },
-  jeep: { slug: 'jeep', nav: 'Jeep journeys', title: 'By jeep', line: 'Two long roads through the high Himalaya.', count: '2 jeep journeys', icon: 'jeep', photo: 'road', photoTall: 'road', one: 'journey' },
+  jeep: { slug: 'jeep', nav: 'Jeep journeys', title: 'By jeep', line: 'Two long roads through the high Himalayas.', count: '2 jeep journeys', icon: 'jeep', photo: 'road', photoTall: 'road', one: 'journey' },
 } as const;
 export type Activity = keyof typeof activities;
 
@@ -94,7 +94,7 @@ export const steps = [
 /** Meet the team, in order. Portraits go in with `npm run photo`. Never write a line about a person that they have not supplied or published themselves.
  * Chandan's profile is edited from the text UpNorth supplied on 26 December 2026. */
 export const team: { name: string; role: string; photo: string | null; /** A short statement of fact from their own profile, never a made-up quote. */ headline?: string; text: string | null; more?: string[] }[] = [
-  { name: 'Chandan Sharma', role: 'Director, UpNorth and Treetops', photo: 'chandan-sharma', headline: 'At work in the Himalaya since 1998.', text: 'Chandan is a mountaineer, an entrepreneur and the founder of UpNorth. He is from Naggar.', more: [
+  { name: 'Chandan Sharma', role: 'Director, UpNorth and Treetops', photo: 'chandan-sharma', headline: 'At work in the Himalayas since 1998.', text: 'Chandan is a mountaineer, an entrepreneur and the founder of UpNorth. He is from Naggar.', more: [
     'His ground is trekking, mountaineering, cycling and outdoor learning. Each programme is built around the group that asked for it: friends, a school, an institution or a company.',
     'In every one, the weight is on safety, personal attention and an honest experience of the place.',
     'He also runs Treetops Cottage, a private address in Naggar: fully serviced luxury apartments, made for families.',

@@ -240,6 +240,8 @@ li:target h3 { text-decoration: underline; text-decoration-color: var(--orange);
 .hero-home { place-items: center; padding: calc(var(--head) + var(--nav) + 76px) var(--margin) 110px; align-content: center; gap: 40px; text-align: center; }
 .hero-page { min-height: min(86svh, 860px); align-content: end; padding: calc(var(--head) + var(--nav) + 56px) var(--margin) 128px; gap: 18px; }
 .hero-page.sky { align-content: start; }
+/* an upright photograph fills one half of a wide screen at close to its real size; stretched across it would blur */
+@media (min-width: 900px) { .hero-page.half { background: var(--ink); min-height: min(calc(100svh - var(--bar)), 1100px); align-content: center; } .hero-page.half > .ph { left: 50%; top: calc(var(--head) + var(--nav)); --focus: 50% 72%; } .hero-page.half > .shade::after { background: linear-gradient(transparent 80%, rgb(19 19 19 / 0.3)); } .hero-page.half > :is(.opener, .sub) { max-width: calc(50vw - 2 * var(--margin)) !important; } .hero-page.half > .sub { max-width: 26ch !important; } }
 .hero-low { min-height: 56svh; }
 .hero .label { color: #fff; }
 [data-drift] img { will-change: transform; }

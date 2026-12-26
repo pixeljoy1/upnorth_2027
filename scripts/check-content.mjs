@@ -22,6 +22,7 @@ for (const f of fs.globSync('{src,public}/**/*.{astro,css,ts,svg,json}')) {
   if (/\b(purple|violet|magenta|indigo)\b/i.test(t.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, ''))) bad.push(`${f}: names a violet colour`);
   if (!f.endsWith('.svg')) for (const [r] of t.matchAll(/border-radius:\s*[^;}]+/g)) if (!/:\s*(0|50%)/.test(r)) bad.push(`${f}: rounded corners (${r})`);
   if (/Up\s+North/.test(t)) bad.push(`${f}: the name is written UpNorth`);
+  if (/Himalaya\b/.test(t)) bad.push(`${f}: write the Himalayas`);
   if (!f.endsWith('.svg') && /—/.test(t)) bad.push(`${f}: long dash in the text`);
 }
 console.log(bad.length ? `\nDesign rules broken (${bad.length})\n  ${[...new Set(bad)].join('\n  ')}` : '\nDesign rules: nothing broken.'); process.exit(bad.length ? 1 : 0);

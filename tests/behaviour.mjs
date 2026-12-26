@@ -147,10 +147,10 @@ const tests = {
   },
   'opening fits the first screen with the logo, and its lines follow one another': async () => {
     for (const o of [desk, phone]) {
-      const p = await open(o, ''); const shown = () => p.$$eval('.opening-lines > .on', (l) => l.map((e) => e.textContent).join('|')); assert.equal(await shown(), 'Bring your people up north.');
+      const p = await open(o, ''); const shown = () => p.$$eval('.opening-lines > .on', (l) => l.map((e) => e.textContent).join('|')); assert.equal(await shown(), 'The Himalayas, with people who call it home.');
       assert.equal(await p.$eval('.head-logo', (e) => getComputedStyle(e).opacity), '1');
       const top = () => p.$eval('.ring', (e) => e.getBoundingClientRect().top); await p.evaluate(() => scrollTo(0, 60)); await p.waitForTimeout(200); const a = await top();
-      const lines = ['Bring your people up north.', 'Fresh trails, wide open skies.', 'Arrive as a group. Leave as a team.', 'Mountains kept as wild as we found them.', 'The Himalaya, with people who call it home.'];
+      const lines = ['The Himalayas, with people who call it home.', 'Bring your people up north.', 'Fresh trails, wide open skies.', 'Arrive as a group. Leave as a team.', 'Mountains kept as wild as we found them.'];
       for (const [i, line] of lines.entries()) {
         await p.evaluate((f) => { const e = document.querySelector('.opening'); scrollTo(0, scrollY + e.getBoundingClientRect().top + (e.offsetHeight - e.firstElementChild.offsetHeight) * f); }, (i + 0.5) / lines.length);
         await p.waitForFunction((l) => { const on = document.querySelectorAll('.opening-lines > .on'); return on.length === 1 && on[0].textContent === l && getComputedStyle(on[0]).opacity === '1'; }, line, { timeout: 15000 });
@@ -161,7 +161,7 @@ const tests = {
       const p = await open({ viewport: { width, height } }, ''); const end = await p.$eval('.opening-lines .on', (e) => e.getBoundingClientRect().bottom);
       assert.ok(end < height - 40, `the line ends at ${end} on a ${width} by ${height} screen`); await p.context().close();
     }
-    const p = await open({ ...phone, reducedMotion: 'reduce' }, ''); assert.equal(await p.locator('.opening.live').count(), 0); assert.ok(await p.getByText('The Himalaya, with people who call it home.').isVisible());
+    const p = await open({ ...phone, reducedMotion: 'reduce' }, ''); assert.equal(await p.locator('.opening.live').count(), 0); assert.ok(await p.getByText('Mountains kept as wild as we found them.').isVisible());
   },
   'film before the footer changes, pauses, and falls back to the photograph': async () => {
     const clip = fs.readFileSync('tests/clip.webm');
