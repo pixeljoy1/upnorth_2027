@@ -1,6 +1,6 @@
 # Page specs
 
-Every segment in order, with the brochure page it carries (images in `reference/brochure/pages/`). Every page has the header with the brochure download, a full-height opener with a ridge line (Terms excepted), and the footer: Muir quote on the glacier camp photograph, then ink on the twelve-column grid. Talk to us in large type on the left half, two equal lists on the right half; logo and address, recognitions on white tiles; a last line for terms and the brochure.
+Every segment in order, with the brochure page it carries (images in `reference/brochure/pages/`). Every page has the header with the brochure download, a full-height opener with a ridge line (Terms excepted), and the footer: Muir quote on the glacier camp photograph, then ink on the twelve-column grid. Talk to us in large type on the left half, two equal lists on the right half; logo and address, recognitions on white tiles; a last line for terms. The brochure is offered in the header and the phone menu only, with no file type or size.
 
 ## Home
 | Segment | Behaviour | Brochure |

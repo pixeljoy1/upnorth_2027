@@ -32,6 +32,6 @@ const lists: { title: string; links: [string, string][] }[] = [
       <div class="c6 foot-home"><img class="logo" src={to('/logos/up-north-white.png')} alt="Up North, The Himalayan Experience" width="852" height="314" loading="lazy" /><address>{site.address.slice(1).map((l) => <span>{l}</span>)}</address></div>
       <Recognised />
     </div>
-    <div class="foot-end"><p>© {new Date().getFullYear()} Up North</p><ul><li><a href={to('/terms/')}>Terms and policies</a></li><li><a href={to(site.brochure.file)} download={site.brochure.saveAs}>Brochure, PDF, {site.brochure.size}</a></li></ul></div>
+    <div class="foot-end"><p>© {new Date().getFullYear()} Up North</p><ul><li><a href={to('/terms/')}>Terms and policies</a></li></ul></div>
   </div>
 </footer>
