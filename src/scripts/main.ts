@@ -157,6 +157,18 @@ $$('[data-progress]').forEach((el) => followers.push(() => {
   const r = el.getBoundingClientRect();
   el.style.setProperty('--p', calm ? '1' : clamp((innerHeight * 0.92 - r.top) / (innerHeight * 0.75)).toFixed(3));
 }));
+/* ---- the opening lines on Home: one follows another in the same place while the camp stays ---- */
+const opening = $('[data-opening]');
+let opened = 0; // how far through the lines, 0 to 1; the dot on the ridge below walks with it
+if (opening && !calm) {
+  const lines = $$('.opening-lines > *', opening); let now = 0;
+  opening.classList.add('live');
+  followers.push(() => {
+    opened = clamp(-opening.getBoundingClientRect().top / (opening.offsetHeight - opening.firstElementChild!.clientHeight));
+    const n = Math.min(lines.length - 1, Math.floor(opened * lines.length)); if (n === now) return;
+    now = n; lines.forEach((l, i) => { l.classList.toggle('on', i === n); l.classList.toggle('past', i < n); });
+  });
+}
 $$<SVGSVGElement>('[data-ridge]').forEach((svg) => {
   const line = $<SVGPathElement>('.ln', svg)!;
   const dot = $('.dot-path', svg)!;
@@ -164,7 +176,7 @@ $$<SVGSVGElement>('[data-ridge]').forEach((svg) => {
   followers.push(() => {
     const r = svg.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight + 60) return;
-    const t = calm ? 0.9 : 0.08 + 0.84 * clamp(1 - r.top / innerHeight);
+    const t = calm ? 0.9 : 0.08 + 0.84 * (opening?.contains(svg) ? opened : clamp(1 - r.top / innerHeight));
     const f = t * (pts.length - 1); const i = Math.min(pts.length - 2, Math.floor(f)); const k = f - i;
     dot.setAttribute('d', `M${(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k).toFixed(1)} ${(pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k).toFixed(1)}h0`);
   });

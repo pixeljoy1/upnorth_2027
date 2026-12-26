@@ -5,7 +5,7 @@ Every segment in order, with the brochure page it carries (images in `reference/
 ## Home
 | Segment | Behaviour | Brochure |
 |---|---|---|
-| Opener: snow camp, compass ring with the logo and six linked icons, "27 years outdoors, together." | ring draws in and turns with the scroll; a name fades in as its icon passes the north arrow, and on hover | 1 |
+| Opener: snow camp, compass ring with the logo and six linked icons, "27 years outdoors, together." | ring draws in and turns with the scroll; a name fades in as its icon passes the north arrow, and on hover. The camp then stays while four more lines take the first one's place, ending on safety, and the ridge dot walks along with them | 1 |
 | Namaste | heading left, three short paragraphs right | 4 |
 | Five ways to go | sideways run: foot, wheels and jeep stacked, peaks, camps | 3 |
 | Chanderkhani Pass | night panel, route drawing wipes up | 15 |

@@ -17,12 +17,12 @@ const ring = [
 ];
 ---
 <Base home title="Home" description="For 27 years Up North has taken groups into the high country around the Kullu valley: on foot, on wheels, on ropes and by jeep.">
-  <section class="hero hero-home">
+  <div class="opening" data-opening style={`--n:${site.coverMore.length}`}><section class="hero hero-home">
     <Photo name="cover-wide" class="fill shade" eager drift decorative />
     <Ring items={ring} motion><img src={to('/logos/up-north-white.png')} alt="Up North, The Himalayan Experience" width="852" height="314" /></Ring>
-    <h1 class="title">{site.cover}</h1>
+    <div class="opening-lines"><h1 class="title on">{site.cover}</h1>{site.coverMore.map((l) => <p class="title">{l}</p>)}</div>
     <Ridge seed={1} />
-  </section>
+  </section></div>
   <section class="section wrap">
     <div class="cols"><h2 class="title c7" data-in>Namaste. We are Up North, and these are our home mountains.</h2>
       <div class="from7 stack" data-in style="--d-in:1"><p>For 27 years we have taken groups into the high country around the Kullu valley: on foot, on wheels, on ropes and by jeep.</p><p>We are a ground team. We plan the route, guide it, cook on it and pitch the tents on it, and one team is with you from start to finish.</p><p>We work only with groups, and only in places where we have full knowledge and control. If we do not know a place well enough, we do not take you there.</p><Button href={to('/about/')} text="Who we are" /></div></div>

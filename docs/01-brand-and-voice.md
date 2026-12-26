@@ -16,6 +16,7 @@ Fresh ground, Safety, Knowledge, Relationships, Experience. Exact words are in `
 | Where | Words |
 |---|---|
 | Home opener | 27 years outdoors, together. |
+| Home, after the opener | New treks, on fresh ground. / Planned by us, answered for by us. / The mountains, left as we found them. / Safety, above all else. |
 | Welcome | Namaste. We are Up North, and these are our home mountains. |
 | Safety | Safety first. / Safety decides everything else. |
 | Base camp | Everything runs from one base. |

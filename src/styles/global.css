@@ -183,6 +183,14 @@ p { text-wrap: pretty; }
 .sheet .icon { --s: 34px; }
 .sheet-foot { padding: 28px var(--margin) 40px; border-top: 1px solid var(--night-rule); }
 
+/* ---------- the opening lines on Home: the camp and the ring stay, the line changes ---------- */
+.opening { background: var(--paper); } .opening-lines { display: grid; gap: 8px; } .opening-lines p { font-size: var(--t-sub); }
+.opening.live { height: calc(100svh - var(--bar) + var(--n) * 38svh); } .opening.live .hero { position: sticky; top: 0; }
+.opening.live .opening-lines > * { grid-area: 1 / 1; font-size: var(--t-title); opacity: 0; transform: translateY(14px); transition: opacity 0.25s, transform 0s 0.25s; }
+@media (max-width: 899px) and (min-height: 700px) { .opening.live .hero-home { gap: 17svh; padding-bottom: 48px; } }
+.opening.live .opening-lines > .past { transform: translateY(-14px); }
+.opening.live .opening-lines > .on { opacity: 1; transform: none; transition: opacity 0.6s 0.2s, transform var(--slow) var(--out) 0.2s; }
+
 /* ---------- compass ring ---------- */
 .ring { position: relative; width: var(--d, min(80vw, 56vh, 560px)); aspect-ratio: 1; perspective: 900px; }
 .ring-layer, .ring-north, .ring-orbit > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }

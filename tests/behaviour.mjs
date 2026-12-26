@@ -109,6 +109,19 @@ const tests = {
     }
     const p = await open({ ...phone, reducedMotion: 'reduce' }, 'reach/'); assert.equal(await p.locator('.way.live').count(), 0); assert.equal(await p.locator('.way-dot.on').count(), 0);
   },
+  'opening lines follow one another and end on safety': async () => {
+    for (const o of [desk, phone]) {
+      const p = await open(o, ''); const shown = () => p.$$eval('.opening-lines > .on', (l) => l.map((e) => e.textContent).join('|')); assert.equal(await shown(), '27 years outdoors, together.');
+      const top = () => p.$eval('.ring', (e) => e.getBoundingClientRect().top); await p.evaluate(() => scrollTo(0, 60)); await p.waitForTimeout(200); const a = await top();
+      const lines = ['27 years outdoors, together.', 'New treks, on fresh ground.', 'Planned by us, answered for by us.', 'The mountains, left as we found them.', 'Safety, above all else.'];
+      for (const [i, line] of lines.entries()) {
+        await p.evaluate((f) => { const e = document.querySelector('.opening'); scrollTo(0, scrollY + e.getBoundingClientRect().top + (e.offsetHeight - e.firstElementChild.offsetHeight) * f); }, (i + 0.5) / lines.length);
+        await p.waitForFunction((l) => { const on = document.querySelectorAll('.opening-lines > .on'); return on.length === 1 && on[0].textContent === l && getComputedStyle(on[0]).opacity === '1'; }, line, { timeout: 15000 });
+      }
+      assert.ok(Math.abs((await top()) - a) < 40, 'the ring should stay while the lines change');
+    }
+    const p = await open({ ...phone, reducedMotion: 'reduce' }, ''); assert.equal(await p.locator('.opening.live').count(), 0); assert.ok(await p.getByText('Safety, above all else.').isVisible());
+  },
   'header stays black down the page': async () => {
     for (const o of [desk, phone]) { const p = await open(o, 'treks/'); await p.evaluate(() => scrollTo(0, 1600)); await p.waitForFunction(() => getComputedStyle(document.querySelector('[data-head]')).backgroundColor === 'rgb(19, 19, 19)', null, { timeout: 15000 }); }
   },
