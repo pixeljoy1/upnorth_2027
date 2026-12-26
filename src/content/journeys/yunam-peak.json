@@ -32,6 +32,15 @@
     "skill": "None, but good fitness"
   },
   "photo": null,
+  "terrain": "yunam-peak",
+  "story": [
+    {"days": [1, 2], "title": "Naggar to Jispa", "text": "Preparation at base camp, then by road through Keylong. Night in a hotel.", "path": "bharatpur"},
+    {"days": [3], "path": "bharatpur"},
+    {"days": [4, 5], "title": "Up to camp 1", "text": "One load ferry, then the move up.", "path": "bharatpur camp1 bharatpur camp1"},
+    {"days": [6], "path": "camp1 summitcamp"},
+    {"days": [7], "path": "summitcamp top camp1"},
+    {"days": [8], "path": "camp1 bharatpur"}
+  ],
   "itinerary": {
     "status": "confirmed",
     "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",

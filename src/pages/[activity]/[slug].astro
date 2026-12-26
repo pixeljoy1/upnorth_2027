@@ -11,6 +11,7 @@ import Button from '../../components/Button.astro';
 import Gauge from '../../components/Gauge.astro';
 import Profile from '../../components/Profile.astro';
 import Route3D from '../../components/Route3D.astro';
+import PeakPortrait from '../../components/PeakPortrait.astro';
 import JourneyCard from '../../components/JourneyCard.astro';
 import Pending from '../../components/Pending.astro';
 import { activities, included, isLive } from '../../data/site';
@@ -73,6 +74,6 @@ const facts = [['calendar', f.days, 'Duration'], ['mountains', top, 'Highest poi
   <div class="enq"><div class="enq-facts"><div><small>Duration</small>{f.days}</div><div><small>Highest point</small>{top}</div>{f.grade && <div><small>Grade</small>{f.grade}</div>}<div><small>Season</small>{f.season.label}</div></div><Button href={`${to('/plan/')}?journey=${j.id}`} text="Ask about this" look="ink" /></div>
   </div>
   <section class="section wrap"><h2 class="title" style="margin-bottom:48px">{all.length > 3 ? `More ${a.nav.toLowerCase()}` : 'You could also go'}</h2>
-    {d.activity === 'climbing' ? <ul class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">{next.map((n) => <li><a class="next-climb" href={to(`/climbing/${n.id}/`)}><p class="sub">{n.data.name}</p><p class="label" style="margin-top:8px"><span class="m">{metres(n.data.facts.altitude)}</span>, {n.data.facts.days}</p><span class="go"><Arrow /></span></a></li>)}</ul> : <div class:list={['cards', next.length < 3 && 'two']}>{next.map((n) => <JourneyCard journey={n} h="h3" />)}</div>}
+    {d.activity === 'climbing' ? <ul class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">{next.map((n) => <li><a class="next-climb" href={to(`/climbing/${n.id}/`)}><PeakPortrait id={n.id} altitude={n.data.facts.altitude} /><p class="sub">{n.data.name}</p><p class="label" style="margin-top:8px"><span class="m">{metres(n.data.facts.altitude)}</span>, {n.data.facts.days}</p><span class="go"><Arrow /></span></a></li>)}</ul> : <div class:list={['cards', next.length < 3 && 'two']}>{next.map((n) => <JourneyCard journey={n} h="h3" />)}</div>}
   </section>
 </Base>

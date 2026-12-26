@@ -6,7 +6,8 @@ import Ridge from './Ridge.astro';
 import Button from './Button.astro';
 import Arrow from './Arrow.astro';
 import JourneyCard from './JourneyCard.astro';
-import PeakGlyph from './PeakGlyph.astro';
+import PeakPortrait from './PeakPortrait.astro';
+import peaks from '../data/peaks.json';
 import { getCollection } from 'astro:content';
 import { activities, type Activity } from '../data/site';
 import { to, metres } from '../lib/paths';
@@ -15,6 +16,7 @@ const { activity, intro, description } = Astro.props;
 const a = activities[activity];
 const list = (await getCollection('journeys', (j) => j.data.activity === activity)).sort((x, y) => x.data.order - y.data.order);
 const grades = [[1, 'Easy'], [2, 'Moderate'], [3, 'Difficult'], [4, 'Strenuous']].filter(([n]) => list.some((j) => j.data.facts.gradeLevel === n));
+const gain = (id: string) => { const p = (peaks as Record<string, { from: string; gain: number; exact: boolean }>)[id]; return p && `${p.exact ? '' : 'About '}${metres(p.gain).replace(' ', '\u00a0')} from ${p.from}`; };
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 ---
 <Base title={a.nav} description={description} image={a.photo}>
@@ -25,9 +27,9 @@ const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
   </section>
   <section class="section wrap">
     <p class="sub measure" data-in style="margin-bottom:64px">{intro}</p>
-    {activity === 'climbing' ? (
-      <ul class="peaks">{[...list].sort((x, y) => y.data.facts.altitude - x.data.facts.altitude).map((j) => <li data-in><a class="peak" href={to(`/climbing/${j.id}/`)}><PeakGlyph altitude={j.data.facts.altitude} /><h2 class="sub">{j.data.name}</h2><p>{j.data.summary}</p><p class="label">{j.data.facts.days}<br />{j.data.facts.grade}, {j.data.facts.season.label}</p><span class="alt">{metres(j.data.facts.altitude)}</span><span class="go"><Arrow /></span></a></li>)}</ul>
-    ) : <div class:list={['cards', list.length === 2 && 'two']} id="list">{list.map((j) => <JourneyCard journey={j} />)}</div>}
+    {activity === 'climbing' ? (<>
+      <ul class="peaks">{[...list].sort((x, y) => y.data.facts.altitude - x.data.facts.altitude).map((j) => <li data-in><a class="peak" href={to(`/climbing/${j.id}/`)}><PeakPortrait id={j.id} altitude={j.data.facts.altitude} /><div class="peak-name"><h2 class="title">{j.data.name}</h2><p>{j.data.summary}</p></div><p class="alt">{metres(j.data.facts.altitude)}</p><dl class="peak-facts">{gain(j.id) && <div><dt>Climb</dt><dd>{gain(j.id)}</dd></div>}<div><dt>Time</dt><dd>{j.data.facts.days}</dd></div><div><dt>Grade</dt><dd>{j.data.facts.grade}</dd></div><div><dt>Season</dt><dd>{j.data.facts.season.label}</dd></div></dl><span class="go"><Arrow /></span></a></li>)}</ul><p class="label peak-note">Drawn from real ground heights, seen from the side of the approach. The lines are indicative and not a guide to the climb. The scale beside each drawing runs from 1,500 to 7,000 m. Heights: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain Tiles</a>. Trails: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+    </>) : <div class:list={['cards', list.length === 2 && 'two']} id="list">{list.map((j) => <JourneyCard journey={j} />)}</div>}
     {activity === 'treks' && (
       <details class="tools" data-tools="#list">
         <summary><span>Filter and sort</span><span class="label" style="color:#fff" data-count aria-live="polite">{list.length} of {list.length}</span></summary>

@@ -1,0 +1,17 @@
+---
+import peaks from '../data/peaks.json';
+import { to } from '../lib/paths';
+import { isLive } from '../data/site';
+/** A mountain drawn from its real ground, seen from the approach, with the line of the climb. Made by scripts/build-route.mjs. */
+interface Props { id: string; altitude: number }
+const { id, altitude } = Astro.props;
+const p = (peaks as Record<string, { line: string; top: number[]; from: string; gain: number; exact: boolean }>)[id];
+// one scale for every climb, 1,500 to 7,000 m, so that heights can be compared down the page
+const at = (m: number) => `${(((m - 1500) / 5500) * 100).toFixed(1)}%`;
+---
+<span class:list={['portrait', !p && 'bare']} aria-hidden="true">
+  {p ? <><img src={to(`/drawings/${id}-peak.svg`)} alt="" width="640" height="400" loading="lazy" decoding="async" />
+    <svg viewBox="0 0 640 400" fill="none"><path class="line" pathLength="1" d={p.line} /><circle cx={p.top[0]} cy={p.top[1]} r="7" /></svg></>
+    : !isLive && <span class="label">Drawing to come</span>}
+  <span class="portrait-scale">{[2000, 3000, 4000, 5000, 6000].map((m) => <i style={`bottom:${at(m)}`}></i>)}{p && <b style={`bottom:${at(altitude - p.gain)};height:calc(${at(altitude)} - ${at(altitude - p.gain)})`}></b>}<em style={`bottom:${at(altitude)}`}></em></span>
+</span>

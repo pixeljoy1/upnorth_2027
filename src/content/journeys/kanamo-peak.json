@@ -32,6 +32,14 @@
     "skill": "Not technical"
   },
   "photo": null,
+  "terrain": "kanamo-peak",
+  "story": [
+    {"days": [1, 2], "title": "Manali to Kaza", "text": "Two days to prepare and get used to the height, then by vehicle.", "path": "kibber"},
+    {"days": [3], "path": "kibber"},
+    {"days": [4], "path": "kibber base"},
+    {"days": [5], "path": "base top base"},
+    {"days": [6, 7], "title": "Down and home", "text": "On foot to Kibber, then by vehicle to Manali.", "path": "base kibber"}
+  ],
   "itinerary": {
     "status": "confirmed",
     "note": "The website plan starts with a bus from Delhi. Shortened here from Manali. Joydeep chose the current website as the source on 26 December 2026.",

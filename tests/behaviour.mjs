@@ -88,6 +88,12 @@ const tests = {
     await go(0); await p.waitForSelector('.route3d canvas'); await go(2600); await p.waitForFunction(() => parseInt(document.querySelector('[data-hud-alt]').textContent.replace(/\D/g, '')) > 3200, null, { timeout: 15000 });
     assert.equal(await p.locator('.route3d.flat').count(), 0);
   },
+  'every climb has its height scale and portrait, with the same summit height': async () => {
+    const p = await open(desk, 'climbing/');
+    const rows = await p.locator('.peak').evaluateAll((l) => l.map((e) => ({ href: e.href, alt: e.querySelector('.alt').textContent.trim(), line: !!e.querySelector('.line') })));
+    const drawn = rows.filter((r) => r.line); assert.equal(rows.length, 7); assert.equal(drawn.length, 6);
+    for (const r of drawn) { await p.goto(r.href); assert.equal((await p.locator('.height li.top small').last().textContent()).trim(), r.alt, r.href); }
+  },
   'long 3D routes stop at their passes and top': async () => {
     for (const [path, card, name, height] of [['cycling/manali-to-leh/', 11.4, 'Khardung La', '5,359 m'], ['climbing/manirang/', 7.9, 'Manirang', '6,593 m'], ['jeep/trans-himalayan/', 0.4, 'Start', '2,250 m']]) {
       const p = await open(desk, path); const go = (n) => p.evaluate((v) => scrollTo({ top: document.querySelector('[data-route3d]').getBoundingClientRect().top + scrollY + (v - 0.45) * innerHeight, behavior: 'instant' }), n);

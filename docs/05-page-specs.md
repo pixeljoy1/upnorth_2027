@@ -27,7 +27,7 @@ Opener ("On foot", "On wheels", "On peaks", "By jeep"), one lead sentence, the l
 | Opener | place, name, one line. Uses the section photo until this journey has its own large one |
 | Three promises | one group, one team, safety link |
 | Introduction and details | lead text and photo left; grade, months, facts and three accordions right |
-| 3D route | Chanderkhani, Manali to Leh, Trans Himalayan and Manirang; others when their data is ready |
+| 3D route | Chanderkhani, Manali to Leh, Trans Himalayan and every climb except Jagatsukh Peak; others when their data is ready |
 | Day by day | height profile, then days with hours and height. "To be confirmed" label in preview |
 | Fact icons | big journeys only: Chanderkhani, Manali to Leh, Friendship Peak |
 | Pinned bar | four facts and "Ask about this"; days only on phones |

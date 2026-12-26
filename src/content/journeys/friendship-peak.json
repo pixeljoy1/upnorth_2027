@@ -32,6 +32,13 @@
     "skill": "Rope, axe and crampons"
   },
   "photo": "climbers-snow",
+  "terrain": "friendship-peak",
+  "story": [
+    {"days": [1], "path": "dhundi lohali"},
+    {"days": [2], "path": "lohali ladyleg"},
+    {"days": [3], "path": "ladyleg summitcamp"},
+    {"days": [4], "path": "summitcamp top"}
+  ],
   "itinerary": {
     "status": "suggested",
     "note": "Suggested camps from published itineraries, not from UpNorth. To be confirmed.",

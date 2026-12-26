@@ -19,15 +19,23 @@ The four stages and their heights (from the current website; the pass height too
 The script has been tested on made-up ground, not on a real track yet.
 
 ## Long roads and climbs
-The lead journey of each type has a 3D route (Joydeep, 26 December 2026): Chanderkhani, Manali to Leh and Khardung La, Trans Himalayan, Manirang.
+The lead journey of each type has a 3D route (Joydeep, 26 December 2026): Chanderkhani, Manali to Leh and Khardung La, Trans Himalayan, Manirang. Later the same day Joydeep asked for it on every climb, with height as the lead idea: contours every 500 m, one bright contour that rises with the climber, and a height scale with each camp at its height.
 
 | Journey | The line | How close |
 |---|---|---|
 | Manali to Leh and Khardung La | the mapped road, over Rohtang and not through the tunnel | 470 km to Leh on the map, 478 km on the page. Zing-Zing Bar and Whisky Nalla are camp spots, placed by distance and by the stream |
 | Trans Himalayan | the mapped road by Sangla, Chitkul, Nako, Tabo, Mud, Ki, Kibber, Komic, Kunzum La and Rohtang | day distances agree with the page to within about 15 percent, except the first (154 km against 175 km) |
 | Manirang | **indicative**, drawn as dots | worked out from the shape of the ground between Mane, the lake, Manirang Pass and the summit, following published accounts. Camps are approximate. Replace it when UpNorth has a track from its own climb |
+| Friendship Peak | **indicative**, dots | trail mapped on OpenStreetMap all the way from Dhundi to the top. Camps at the page's heights |
+| Yunam Peak | **indicative**, dots | trail mapped on OpenStreetMap from Bharatpur to the top. Camp 1 and summit camp are approximate |
+| Kanamo Peak | **indicative**, dots | trail mapped on OpenStreetMap from Kibber to the western top, which matches the page's 5,964 m. The eastern top is a little higher on the ground data |
+| Deo Tibba | **indicative**, dots | the valley walk and the upper trail to about 5,660 m are largely mapped; the rest, and the last part to the summit, is worked out from the ground |
+| Hanuman Tibba | **indicative**, dots | mapped to Beas Kund; above it worked out from the ground by way of Tentu Pass and the south-east ridge, following a published account. The least certain of the six |
+| Jagatsukh Peak | none | no reliable location: published heights differ and none comes with coordinates. Needs a track or coordinates from UpNorth |
 
-Ground heights are real on all three. Roads come from OpenStreetMap by way of Overture Maps (open data, credit required: it is on the last card). The height that counts up follows the real ground, eased so that every named stop reads exactly what the journey's page says. Manirang's camps have no height on the page, so none is printed beside them, and the counter is rounded to 100 m.
+`npm run route` also makes the picture for the climbing list (`public/drawings/<name>-peak.svg`, `src/data/peaks.json`): the real summit seen from the side of the approach, with the same line, broken where a nearer ridge hides it.
+
+Ground heights are real on all of them. Roads come from OpenStreetMap by way of Overture Maps (open data, credit required: it is on the last card). The height that counts up follows the real ground, eased so that every named stop reads exactly what the journey's page says. Manirang's camps have no height on the page, so none is printed beside them, and the counter is rounded to 100 m.
 
 To change one: edit `scripts/tracks/<name>.json` (the line, the stops, how it is seen) and run `npm run route -- <name>`. That writes the terrain file and the flat drawing.
 The cards are the `story` in the journey's JSON: which days, and `path`, the stops the line passes on that card. Titles and texts come from the itinerary unless several days share a card. The build fails if a path names a stop that does not exist. A stop marked `pass` in the track file gets a rest, a closer view and its name above the height.

@@ -55,4 +55,22 @@ const taken = []; for (const p of [...places].sort((a, b) => (b.pass ? 1 : 0) - 
   if (taken.some((t) => b[0] < t[0] + t[2] && t[0] < b[0] + b[2] && b[1] < t[1] + t[3] && t[1] < b[1] + b[3])) continue; taken.push(b);
   svg += `<circle cx="${px}" cy="${py}" r="4.5" fill="#e8932f" stroke-width="2"/><text x="${left ? px - 10 : px + 10}" y="${+(py + 5).toFixed(1)}"${left ? ' text-anchor="end"' : ''}>${p.name}${p.alt ? `<tspan fill="#b9b6ad" font-size="13" dx="6">${p.alt.toLocaleString('en-IN')} m</tspan>` : ''}</text>`; }
 fs.writeFileSync(`public/drawings/${name}-route.svg`, svg + '</g></svg>\n');
+// a portrait of the summit for the list of climbs: the land from the side of the approach, nearest rows largest
+if (!road) {
+  const PW = 640, PH = 400, N = 58, M = 120, near = 5.2, far = 2.6, [sx, sy] = path.at(-1), rows = [];
+  for (let r = 0; r <= N; r++) rows.push(await Promise.all(Array.from({ length: M + 1 }, (_, c) => { const v = -near + (r / N) * (near + far), wide = 4.4 + ((v + near) / (near + far)) * 2.2; return height(lonlat([sx + (c / M - 0.5) * 2 * wide, sy + v]), 12); })));
+  // seen from a point 13 km back and well above the camps, true to scale
+  const top0 = await height(lonlat([sx, sy]), 12), eye = { v: -13, h: top0 / 1000 + 1.6 }, f = 1150;
+  const see = (x, v, h) => { const d = v - eye.v; return [PW / 2 + ((x - sx) / d) * f, ((eye.h - h / 1000) / d) * f]; };
+  const crown = see(sx, 0, top0)[1], fit = ([x, y]) => [Math.round(x), Math.round((y - crown) * 1.15 + 74)];
+  let art = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}"><rect width="${PW}" height="${PH}" fill="#151716"/><g fill="#151716" stroke="#e6e2d8" stroke-width="1">`;
+  for (let r = N; r >= 0; r--) { const v = -near + (r / N) * (near + far), wide = 4.4 + ((v + near) / (near + far)) * 2.2; let d = '', last = null; rows[r].forEach((h, c) => { const [x, y] = fit(see(sx + (c / M - 0.5) * 2 * wide, v, h)); d += last ? `l${x - last[0]} ${y - last[1]}` : `M${x} ${y}`; last = [x, y]; }); art += `<path stroke-opacity="${(0.34 + 0.4 * (1 - Math.abs(v) / near)).toFixed(2)}" d="${d}V${PH + 9}H-9Z"/>`; }
+  fs.writeFileSync(`public/drawings/${name}-peak.svg`, art + '</g></svg>\n');
+  const crest = rows.map((row, r) => { const v = -near + (r / N) * (near + far), wide = 4.4 + ((v + near) / (near + far)) * 2.2; return { v, at: row.map((h, c) => fit(see(sx + (c / M - 0.5) * 2 * wide, v, h))) }; });
+  const hidden = ([x, y], v) => crest.some((row) => row.v < v - 0.25 && row.at.some((p, c) => c && Math.min(p[0], row.at[c - 1][0]) <= x && x <= Math.max(p[0], row.at[c - 1][0]) && Math.min(p[1], row.at[c - 1][1]) < y - 5)); // behind a nearer ridge
+  const seen = []; for (let i = route.length - 1; i >= 0; i--) { const [x, y] = path.length ? points[i].p : [0, 0]; if (y - sy < -near) break; const q = fit(see(x, y - sy, points[i].ground + 25)); if (q[1] > PH + 10 || q[0] < -10 || q[0] > PW + 10) break; seen.unshift([...q, hidden(q, y - sy)]); }
+  const all = JSON.parse(fs.readFileSync('src/data/peaks.json', 'utf8')), from = places[0], known = from.alt != null, low = known ? from.alt : route[0][2], high = places.at(-1).alt;
+  all[name] = { line: seen.map((q, i) => (q[2] ? '' : `${i && !seen[i - 1][2] ? 'L' : 'M'}${q[0]} ${q[1]}`)).join(''), top: fit(see(sx, 0, top0)), from: from.name, gain: known ? high - low : Math.round((high - low) / 100) * 100, exact: known, km: +total.toFixed(1) };
+  fs.writeFileSync('src/data/peaks.json', JSON.stringify(all, null, 1) + '\n');
+}
 console.log(`Saved ${name}: ${Math.round(total)} km, ${COLS} x ${ROWS}, ground ${Math.min(...all)} to ${Math.max(...all)} m, drawn ${view.times} times true height\n${places.map((p) => `  ${p.name}: ground ${route[p.at][2]} m${p.alt ? `, page ${p.alt} m` : ''}`).join('\n')}`);

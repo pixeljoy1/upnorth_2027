@@ -42,14 +42,28 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   const uAt = (c: number) => mix(data.u[0], data.u[1], c / (data.cols - 1));
   const vAt = (r: number) => mix(data.v[0], data.v[1], r / (data.rows - 1));
   for (let r = 0; r < data.rows; r++) for (let c = 0; c < data.cols; c++) { const p = at(uAt(c), vAt(r), data.heights[r][c]); pos.setXYZ(r * data.cols + c, p.x, p.y, p.z); }
-  scene.add(new Mesh(land, new MeshBasicMaterial({ color: NIGHT, side: 2, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 })));
+  const ground = new MeshBasicMaterial({ color: NIGHT, side: 2, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 });
+  // on a climb, height is the story: a faint contour every 500 m, and a bright one that rises with the climber
+  const climb = data.status === 'indicative', level = { value: 0 };
+  if (climb) ground.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, { uLevel: level, uBase: { value: base }, uTall: { value: TALL } });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vUp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvUp = position.y;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vUp; uniform float uLevel, uBase, uTall;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float metre = vUp / uTall + uBase, px = max(fwidth(metre), 0.0001);
+        float step500 = abs(fract(metre / 500.0 - 0.5) - 0.5) * 500.0;
+        float rule = 1.0 - smoothstep(0.6, 1.7, step500 / px);
+        float now = abs(metre - uLevel), lit = 1.0 - smoothstep(1.0, 2.4, now / px), glow = exp(-now / 38.0) * 0.2;
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.90, 0.88, 0.83), clamp(rule * 0.27 + lit * 0.95 + glow, 0.0, 1.0));`);
+  };
+  scene.add(new Mesh(land, ground));
 
   // contour rows, in one draw
   const pairs: number[] = [];
   for (let r = 0; r < data.rows; r++) for (let c = 1; c < data.cols; c++) pairs.push(r * data.cols + c - 1, r * data.cols + c);
   const lift = new Float32Array(pos.array as Float32Array); for (let i = 1; i < lift.length; i += 3) lift[i] += 0.006;
   const rows = new BufferGeometry(); rows.setAttribute('position', new BufferAttribute(lift, 3)); rows.setIndex(pairs);
-  scene.add(new LineSegments(rows, new LineBasicMaterial({ color: PALE, transparent: true, opacity: long ? 0.42 : 0.62 })));
+  scene.add(new LineSegments(rows, new LineBasicMaterial({ color: PALE, transparent: true, opacity: climb ? 0.3 : long ? 0.42 : 0.62 })));
 
   // route: a faint full line, and a bright one that grows. Lifted to clear the land between rows.
   const landAt = (u: number, v: number) => {
@@ -62,10 +76,10 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
   const line = data.route.map(([u, v, h]) => at(u, v, Math.max(h, landAt(u, v)) + clear));
   const curve = new CatmullRomCurve3(line);
   if (long) curve.arcLengthDivisions = line.length * 4;
-  const SEG = long ? 1400 : 420, RAD = 6, dotted = data.status === 'indicative';
+  const SEG = long ? 1400 : 420, RAD = 6, dotted = climb;
   scene.add(new Mesh(new TubeGeometry(curve, SEG, 0.011, 4), new MeshBasicMaterial({ color: ORANGE, transparent: true, opacity: dotted ? 0.22 : 0.4 })));
   // an indicative line is drawn as dots, so that nobody takes it for a surveyed track
-  const DOTS = 150, tube = dotted ? new SphereGeometry(0.028, 10, 8) : new TubeGeometry(curve, SEG, long ? 0.018 : 0.03, RAD);
+  const DOTS = Math.round(Math.min(260, curve.getLength() / 0.1)), tube = dotted ? new SphereGeometry(0.028, 10, 8) : new TubeGeometry(curve, SEG, long ? 0.018 : 0.03, RAD);
   const paint = new MeshBasicMaterial({ color: ORANGE, fog: false });
   const dots = dotted ? new InstancedMesh(tube, paint, DOTS + 1) : null;
   if (dots) for (let i = 0; i <= DOTS; i++) dots.setMatrixAt(i, new Matrix4().setPosition(curve.getPointAt(i / DOTS)));
@@ -121,6 +135,10 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
     if (long) { const x = curve.getUtoTmapping(s, 0) * (line.length - 1), i = Math.min(line.length - 2, Math.floor(x)); return mix(data.route[i][3]!, data.route[i + 1][3]!, x - i); }
     let i = 1; while (i < places.length - 1 && s > stops[i]) i++; const k = Math.min(1, Math.max(0, (s - stops[i - 1]) / (stops[i] - stops[i - 1]))); return mix(places[i - 1].alt!, places[i].alt!, k);
   };
+  // the ground under the line, for the contour that rises
+  const groundAt = (s: number) => { const x = curve.getUtoTmapping(s, 0) * (line.length - 1), i = Math.min(line.length - 2, Math.floor(x)), q = (j: number) => landAt(data.route[j][0], data.route[j][1]); return mix(q(i), q(i + 1), x - i); };
+  const scale = box.querySelector<HTMLElement>('.height'), hudGain = box.querySelector('[data-hud-gain]');
+  const lowest = places[0].alt ?? altitude(0), highest = places[places.length - 1].alt ?? 0, startKnown = places[0].alt != null;
   // a slow, smoothed sense of which way the road runs, so that the view leans with it and never spins
   const LEAN = 120, lean = Array.from({ length: LEAN + 1 }, (_, i) => { const a = curve.getPointAt(Math.max(0, i / LEAN - 0.05)), b = curve.getPointAt(Math.min(1, i / LEAN + 0.05)); return (b.x - a.x) / (Math.hypot(b.x - a.x, b.z - a.z) || 1); });
   const leanAt = (s: number) => { const x = Math.min(LEAN - 0.001, s * LEAN), i = Math.floor(x); return mix(lean[i], lean[i + 1], x - i); };
@@ -144,7 +162,7 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
       if (p.again) continue;
       const q = p.w.clone().project(camera), x = (q.x * 0.5 + 0.5) * w, y = (-q.y * 0.5 + 0.5) * h, half = p.wide / 2 + 8;
       const room = [x - half, y - 62, x + half, y - 10], card = !small && near > 0.5 && x - half < 470 && y > h * 0.25 && y < h * 0.8;
-      const inside = q.z < 1 && x > half + 12 && x < w - half - 12 && y > (!small ? 176 : near < 0.4 ? 290 : 200) && y < h - 40 && !card && !(y < 250 && x + half > w - (small ? 200 : 330)) && (near < 0.4 || p.w.distanceTo(walker.position) < 5.5)
+      const inside = q.z < 1 && x > half + 12 && x < w - half - 12 && y > (!small ? 176 : near < 0.4 ? 290 : 200) && y < h - 40 && !card && !(climb && !small && x + half > w - 250) && !(y < 250 && x + half > w - (small ? 200 : 330)) && (near < 0.4 || p.w.distanceTo(walker.position) < 5.5)
         && !boxes.some((b) => room[0] < b[2] && b[0] < room[2] && room[1] < b[3] && b[1] < room[3]);
       if (inside) boxes.push(room);
       p.el.style.opacity = inside ? '1' : '0';
@@ -183,8 +201,9 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
     const f = Math.max(0, Math.min(steps.length - 0.001, (-r.top + innerHeight * 0.45) / innerHeight));
     const n = Math.min(steps.length - 1, Math.floor(f));
     const last = n === steps.length - 1;
-    const go = Math.min(1, Math.max(0, (f - n) / 0.86)), k = ease(go);
-    const story = lines[Math.min(n, lines.length - 1)];
+    const go = Math.min(1, Math.max(0, (f - n) / 0.86));
+    const story = lines[Math.min(n, lines.length - 1)], summit = long && last && story.length > 1 && !!places[story[story.length - 1][2]].pass; // the last card may end on top: climb, then draw back
+    const k = ease(summit ? Math.min(1, go / 0.6) : go);
     let q = 1; while (q < story.length - 1 && k > story[q][0]) q++;
     const [t0, s0, p0] = story[Math.max(0, q - 1)], [t1, s1, p1] = story[Math.min(q, story.length - 1)];
     const part = t1 > t0 ? (k - t0) / (t1 - t0) : 0;
@@ -194,10 +213,16 @@ export async function startRoute(box: HTMLElement, ask: () => void) {
     curve.getPointAt(s, spot); walker.position.copy(spot);
     const here = rest >= 0 ? places[rest] : null, tall = here?.alt ?? altitude(s), about = dotted && !here?.alt;
     hudAlt.textContent = `${(about ? Math.round(tall / 100) * 100 : Math.round(tall)).toLocaleString('en-IN')} m`;
+    if (climb) {
+      level.value = groundAt(s);
+      scale?.style.setProperty('--at', String(Math.max(0, Math.min(1, (tall - lowest) / (highest - lowest)))));
+      if (hudGain) { const gain = Math.max(0, tall - lowest), round = about || !startKnown ? 100 : 10; hudGain.textContent = `${(Math.round(gain / round) * round).toLocaleString('en-IN')} m above the start`; }
+      scale?.querySelectorAll<HTMLElement>('li').forEach((li) => li.classList.toggle('on', li.dataset.stop === here?.id));
+    }
     hudDay.textContent = here?.pass ? here.name : steps[n].dataset.day ?? (n === 0 ? 'Start' : `Day ${n}`);
 
     // overview first, then close behind the walker, then back out for the way down
-    const near = n === 0 ? 0 : n === 1 ? k : last ? 1 - k * 0.85 : 1;
+    const near = n === 0 ? 0 : n === 1 ? k : last ? 1 - (summit ? ease(Math.max(0, (go - 0.6) / 0.4)) : k) * 0.85 : 1;
     const small = w < 900;
     if (long) {
       const side = small ? 0 : -1.1 * near;

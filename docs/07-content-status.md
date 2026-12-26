@@ -37,6 +37,11 @@ Sources, best first:
 Ask people who are recognisable, and the parents or school for children, before using a picture.
 
 ## Open items on 26 December 2026
+Raised while placing the climbs on real ground:
+- Jagatsukh Peak: coordinates or a GPS track are needed, and its height (the page says 5,050 m; other sources say 4,892 and 5,350 m).
+- Hanuman Tibba: the page says 5,982 m; most published figures are 5,928 to 5,932 m.
+- Hanuman Tibba, Deo Tibba and Manirang: a GPS track from an UpNorth climb would replace the worked-out parts of the lines.
+
 ```
 Day plans still missing (2)
   Jagatsukh Peak

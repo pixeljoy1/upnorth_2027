@@ -48,7 +48,7 @@ Left aligned. Only the home opener is centred. The font files here are cut down 
 - **Ridge** (`Ridge`): torn mountain line at the foot of each opener, with one orange dot that walks along it as you scroll. In the brochure it runs from page to page.
 - **Seal** (`Seal`): a small ticked circle round an icon, for the five beliefs, safety facts and nearby places.
 - **Contour rows**: pale lines on night. Only for maps and the 3D route.
-- **Peak glyph** (`PeakGlyph`): one line per climb, height drawn to scale.
+- **Peak portrait** (`PeakPortrait`): the real mountain in contour rows, seen from the approach, with the line of the climb and one height scale for all climbs. Made by `npm run route`.
 - **To come panel** (`Pending`): stone, thin icon, "To come". Preview only.
 - **Icons**: Phosphor Thin (MIT, licence beside the files) and a few drawn to match. 28 to 84 px, one stroke weight.
 

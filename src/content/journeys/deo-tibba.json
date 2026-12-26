@@ -32,6 +32,17 @@
     "skill": null
   },
   "photo": "trek-deo-tibba",
+  "terrain": "deo-tibba",
+  "story": [
+    {"days": [1], "path": "jagatsukh"},
+    {"days": [2], "path": "jagatsukh chhika"},
+    {"days": [3], "path": "chhika seri"},
+    {"days": [4, 5], "title": "Seri to Tenta base camp", "text": "On foot, then a day to rest and prepare.", "path": "seri base"},
+    {"days": [6, 8], "title": "Up to camp 1", "text": "Open the route and carry loads, then move up to the camp on the Duhangan Col.", "path": "base camp1 base camp1"},
+    {"days": [9, 10], "title": "Up to summit camp", "text": "One load ferry, then the climb.", "path": "camp1 summitcamp camp1 summitcamp"},
+    {"days": [11, 12], "title": "Summit attempt", "text": "The first summit day and a spare one, then back to camp 1.", "path": "summitcamp top camp1"},
+    {"days": [13, 14], "title": "Down and home", "text": "Descend to base camp, go down through Chhika, then by road to Naggar.", "path": "camp1 jagatsukh"}
+  ],
   "itinerary": {
     "status": "confirmed",
     "note": "Taken from the day plan on the current website and shortened. Joydeep chose the current website as the source on 26 December 2026.",
