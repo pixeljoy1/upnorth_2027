@@ -25,4 +25,4 @@ jobs:
           HOST_USER: ${{ secrets.HOST_USER }}
           HOST_PASSWORD: ${{ secrets.HOST_PASSWORD }}
           HOST_FOLDER: ${{ vars.HOST_FOLDER }}
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp && scripts/upload.sh && npm run check:live
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp && bash scripts/upload.sh && npm run check:live

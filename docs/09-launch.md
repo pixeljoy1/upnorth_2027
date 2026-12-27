@@ -11,6 +11,8 @@ The site is plain files. It needs no database, no WordPress and no PHP, and runs
 **So nothing about the domain changes at launch.** Do not touch the name servers, MX or TXT records, and do not cancel the hosting: email would stop.
 
 ## A test copy first, on a subdomain
+**Where it stands:** on 27 December 2026 the test copy was put up at https://newsite.upnorth.co.in and Joydeep reported it running. The files had been uploaded to a folder called `ver01`. upnorth.co.in still shows the old site until the launch steps below are done.
+
 The hosting is with HostGator. The same `upnorth-live-site.zip` works unchanged on a subdomain of upnorth.co.in, such as `test.upnorth.co.in`:
 1. Make a new folder, such as `upnorth1`, and unpack the zip straight into it: `index.html` and `.htaccess` sit directly inside.
 2. Make the subdomain with that folder as its Document Root. The site must be opened by the subdomain: `upnorth.co.in/upnorth1/` looks broken.

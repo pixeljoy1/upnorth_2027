@@ -7,6 +7,8 @@ UpNorth takes groups into the Himalayas from its own base camp near Naggar, Kull
 2. `docs/03-interaction-and-motion.md` before touching menus, scrolling, hover or 3D.
 3. `docs/05-page-specs.md` for the page you are working on.
 4. `docs/07-content-status.md` before writing or changing any fact.
+5. `docs/11-owner-decisions.md` before redesigning or rewording anything: much of it is already settled.
+
 Look at the matching brochure page in `reference/brochure/pages/` too. When this code and a doc disagree, ask.
 
 ## Rules that are never broken
@@ -53,6 +55,9 @@ The live site is https://upnorth.co.in, on UpNorth's cPanel hosting. A push to `
 - Never change name servers, MX or TXT records: UpNorth's email depends on them.
 - Never delete anything on the hosting outside `_astro/`: another website may share the folder.
 - `.htaccess` is made by `scripts/build-live.mjs`. Change that, or `src/data/redirects.json`.
+
+## First time on a computer
+Needs Node.js 24 and Git. On Windows, with the person's yes: `winget install OpenJS.NodeJS.LTS` (check that it is 22.23 or later) and `winget install Git.Git`, then restart the Claude app so they are found. After that `npm ci`, `npx playwright install chromium`, `npm run dev`. If PowerShell refuses to run npm, call `npm.cmd`. If this folder has no `package.json` beside this file, the wrong folder is open.
 
 ## Where things are
 - `src/content/journeys/*.json`: one file per journey, 20 in all. The page is built from it.

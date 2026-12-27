@@ -5,12 +5,24 @@ For Chandan Sharma, or whoever UpNorth asks to do it. You do not need to write c
 ## Set up once (about an hour)
 
 ### 1. The website folder
-Unzip `upnorth-website-handover.zip` somewhere you will keep it, such as Documents. It is the whole website: pages, photographs, 3D routes, design rules, brochure and full history.
+On Windows:
+1. Copy `upnorth-website-handover.zip` into the folder you already use for Claude Code. Avoid a folder that OneDrive syncs: the thousands of small files slow it down.
+2. Right-click the zip, choose **Extract All**, and wait until it finishes. Opening the zip by double-clicking is not enough.
+3. Find the folder `upnorth-website` with `START-HERE.md` directly inside it. Extract All may put it one level down. That folder is the project.
+
+It is the whole website: pages, photographs, 3D routes, design rules, brochure and full history.
 
 ### 2. Claude
-Your Claude Pro plan includes Claude Code. Install the Claude app for Windows or Mac from claude.com/download and sign in with your Pro account. Open Claude Code in it, choose the unzipped folder, and paste:
+Your Claude Pro plan includes Claude Code.
+1. Open the Claude desktop app and choose the **Code** tab.
+2. Start a new session. Under the message box choose **Local**, then the folder control, **Open folder**, and pick `upnorth-website` itself, not the folder around it.
+3. Paste:
 
-> Read CLAUDE.md, START-HERE.md and docs/10-handover.md. Set up what this computer needs, run the website and show it to me. Explain things simply, I am not a programmer.
+> Read CLAUDE.md, START-HERE.md, docs/10-handover.md and docs/11-owner-decisions.md. This is a Windows computer and I am not a programmer. Check whether Node.js 24 and Git are installed, and install what is missing after asking me. Then set up the project, run the website and show it to me. Run the checks, and tell me in plain words whether everything works.
+
+Windows may ask for permission to install Node.js and Git: these two are expected. If Claude cannot find them right after installing, close the Claude app completely, open it again and say "continue". The first setup downloads a few hundred megabytes.
+
+It works when you see the same website as the test copy, https://newsite.upnorth.co.in, with small "to come" labels here and there. Those labels show only on your computer, never on the live site.
 
 ### 3. GitHub
 GitHub keeps every version safe and publishes the site. Make a free account at github.com, with two-step sign-in. Best is an account in UpNorth's name, on an email UpNorth will always own. Then tell Claude:
@@ -55,7 +67,7 @@ Things you can say:
 - If the website changes hands, change the hosting, FTP, GitHub and Google passwords.
 
 ## Still open at handover
-The full list is in docs/07-content-status.md. The ones visitors could trip over:
+These do not hold up the launch. Work through them with Claude: say "Take me through docs/07-content-status.md, five at a time." The full list is there. The ones visitors could trip over:
 - **Terms:** the refund text speaks of credit cards and a hotel, while booking is by bank transfer or cash. No advance or cancellation terms are stated for treks, rides, climbs and jeep journeys.
 - **Privacy:** the text says visits are recorded automatically. This site records nothing.
 - **Figures:** heights of Hanuman Tibba and Jagatsukh Peak; distances on the Manali to Leh page; 27 or 28 years.
