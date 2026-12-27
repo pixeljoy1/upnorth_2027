@@ -10,6 +10,13 @@ The site is plain files. It needs no database, no WordPress and no PHP, and runs
 
 **So nothing about the domain changes at launch.** Do not touch the name servers, MX or TXT records, and do not cancel the hosting: email would stop.
 
+## A test copy first, on a subdomain
+The hosting is with HostGator. The same `upnorth-live-site.zip` works unchanged on a subdomain of upnorth.co.in, such as `test.upnorth.co.in`:
+1. Make a new folder, such as `upnorth1`, and unpack the zip straight into it: `index.html` and `.htaccess` sit directly inside.
+2. Make the subdomain with that folder as its Document Root. The site must be opened by the subdomain: `upnorth.co.in/upnorth1/` looks broken.
+3. The old site stays where it is. The rules file keeps the test copy out of search engines, and old addresses forward within the test copy.
+4. When all is well, follow the launch steps below, then remove the subdomain and its folder.
+
 ## Launch day, by hand in cPanel (about half an hour)
 Use the ready file `upnorth-live-site.zip`, or make it: `npm run build:live`, then zip what is inside `dist/`, including the hidden `.htaccess` files.
 

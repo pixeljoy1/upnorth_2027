@@ -18,6 +18,14 @@ fs.writeFileSync('dist/.htaccess', `# Made by scripts/build-live.mjs. Change tha
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# A test copy on a subdomain, such as test.upnorth.co.in, stays out of search engines
+<IfModule mod_setenvif.c>
+<IfModule mod_headers.c>
+SetEnvIfNoCase Host "^(?!www\\.).+\\.${literal(host)}(:\\d+)?$" UPNORTH_TEST
+Header always set X-Robots-Tag "noindex, nofollow" env=UPNORTH_TEST
+</IfModule>
+</IfModule>
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteBase /
