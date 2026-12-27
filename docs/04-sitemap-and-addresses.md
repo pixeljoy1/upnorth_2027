@@ -33,7 +33,7 @@ These are on paper and can never break.
 They work only if the new site is at `https://upnorth.co.in`, at the top of the domain.
 
 ## All old addresses
-50 are listed in `src/data/redirects.json`. The build makes a small forwarding page for each. If the host allows real 301 redirects, use those as well. `npm test` checks that every one leads to a page.
+50 are listed in `src/data/redirects.json`. The build makes a small forwarding page for each, and `npm run build:live` also writes real 301 redirects for the hosting. `npm test` checks that every one leads to a page.
 
 Old packages with no page yet, sent to the nearest list: Hamta Pastures (4 days, 3,700 m, facts in `reference/content/old-site-packages.md`), Manali to Spiti and Shimla to Manali cycle tours, three motorbike tours, angling. None is in the 2027 brochure. Ask before adding them.
 

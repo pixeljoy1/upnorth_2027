@@ -9,8 +9,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:live": "node scripts/build-live.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "check:live": "node scripts/check-live.mjs",
     "check:content": "node scripts/check-content.mjs",
     "test": "node tests/check.mjs",
     "test:behaviour": "node tests/behaviour.mjs",

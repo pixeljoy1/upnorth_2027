@@ -1,0 +1,28 @@
+# Checks every pull request. Every push to main is checked too, then published at https://upnorth.co.in.
+# Publishing stays off until these are set (docs/10-handover.md, step 4), under Settings > Secrets and variables > Actions:
+#   Variable HOST_FOLDER, and secrets HOST_SERVER, HOST_USER, HOST_PASSWORD
+name: Check and publish
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "site-${{ github.ref }}", cancel-in-progress: false }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run check && npm run check:content && npm run build:live
+      - run: npx playwright install --with-deps chromium && npm test && npm run test:behaviour
+      - name: Publish
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.HOST_FOLDER != ''
+        env:
+          HOST_SERVER: ${{ secrets.HOST_SERVER }}
+          HOST_USER: ${{ secrets.HOST_USER }}
+          HOST_PASSWORD: ${{ secrets.HOST_PASSWORD }}
+          HOST_FOLDER: ${{ vars.HOST_FOLDER }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp && scripts/upload.sh && npm run check:live

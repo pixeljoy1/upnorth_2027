@@ -32,6 +32,8 @@ Plain, warm, short. Sentence case. A fact beats an adjective. No long dashes, no
 npm install
 npm run dev               http://localhost:4321
 npm run build
+npm run build:live        the version for upnorth.co.in, with its hosting rules
+npm run check:live        asks the published site whether every page and old address answers
 npm run check             types
 npm run check:content     what UpNorth still has to confirm, and the design rules
 npm test                  every page, desktop and phone (first time: npx playwright install chromium)
@@ -44,11 +46,19 @@ npm run place             rebuilds the ground and skyline around base camp
 ```
 Run build, both tests and `check:content` before you say something is finished, and look at the page yourself at 1360 px and 390 px wide.
 
+## Publishing
+The live site is https://upnorth.co.in, on UpNorth's cPanel hosting. A push to `main` runs every check and then publishes (`.github/workflows/publish.yml`), once the hosting details are set. See `docs/09-launch.md` and `docs/10-handover.md`.
+- The person looking after the site may not be a programmer. Explain in plain words, show the page before publishing, and push to `main` only when they say so.
+- Never ask for a password in chat. Hosting passwords go straight into GitHub's secrets, typed by the owner.
+- Never change name servers, MX or TXT records: UpNorth's email depends on them.
+- Never delete anything on the hosting outside `_astro/`: another website may share the folder.
+- `.htaccess` is made by `scripts/build-live.mjs`. Change that, or `src/data/redirects.json`.
+
 ## Where things are
 - `src/content/journeys/*.json`: one file per journey, 20 in all. The page is built from it.
 - `src/data/site.ts`: contact details, safety, stays, camps, quotes, what is included.
 - `src/styles/global.css`: design tokens at the top, then one block per component.
 - `src/components`, `src/pages`, `src/scripts/main.ts` (all behaviour), `src/scripts/route3d.ts`.
-- `reference/`: brochure, guideline, photos, codes, old site text. Never published, and not in this repository because it is public. It is in the original website package; copy it in locally, git ignores it.
+- `reference/`: brochure, guideline, photos, codes, old site text. Never published on the site, and never put in a public repository. If it is missing, it is in the handover package.
 - Astro, plain CSS, small TypeScript, three.js for the route only. Do not add a CSS framework, a component library, a scroll library or a CMS without asking.
 - `SITE_STAGE` is empty for previews (labels show, search engines stay out) and `live` for launch.
