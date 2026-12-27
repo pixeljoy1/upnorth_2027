@@ -27,4 +27,5 @@ Given by Joydeep on 26 and 27 December 2026 while the site was built. Read this 
 ## Facts and links
 - Where the brochure and the old website differ, the old website wins, except where `docs/07-content-status.md` says otherwise.
 - Instagram is @upnorthhimalaya and can be reached from every page. Links that leave the site open a new tab.
-- Open content questions do not hold up the launch. Chandan settles them after the handover, from the list in `docs/07-content-status.md`.
+- upnorth.co.in keeps the old site until UpNorth is totally confident in the updates, the final treks and the final shape. Until then the new site lives at newsite.upnorth.co.in only.
+- Chandan settles the open content questions after the handover, from the list in `docs/07-content-status.md`.

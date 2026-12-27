@@ -1,4 +1,5 @@
-# Checks every pull request. Every push to main is checked too, then published at https://upnorth.co.in.
+# Checks every pull request. Every push to main is checked too, then published: to the test copy at https://newsite.upnorth.co.in
+# until the variable SITE_ADDRESS says https://upnorth.co.in (docs/09-launch.md).
 # Publishing stays off until these are set (docs/10-handover.md, step 4), under Settings > Secrets and variables > Actions:
 #   Variable HOST_FOLDER, and secrets HOST_SERVER, HOST_USER, HOST_PASSWORD
 name: Check and publish
@@ -25,4 +26,5 @@ jobs:
           HOST_USER: ${{ secrets.HOST_USER }}
           HOST_PASSWORD: ${{ secrets.HOST_PASSWORD }}
           HOST_FOLDER: ${{ vars.HOST_FOLDER }}
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp && bash scripts/upload.sh && npm run check:live
+          SITE_ADDRESS: ${{ vars.SITE_ADDRESS || 'https://newsite.upnorth.co.in' }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp && bash scripts/upload.sh && npm run check:live -- "$SITE_ADDRESS"

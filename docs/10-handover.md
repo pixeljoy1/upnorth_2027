@@ -30,9 +30,9 @@ GitHub keeps every version safe and publishes the site. Make a free account at g
 > Create a private GitHub repository called upnorth-website in my account, push this folder's main branch to it, and tell me when its check is green.
 
 ### 4. Publishing to the hosting
-This makes every approved change go live by itself. Until it is done, changes can be uploaded by hand as in docs/09-launch.md.
+This makes every approved change appear by itself on the **test copy**, https://newsite.upnorth.co.in. The old site at upnorth.co.in is not touched. Moving to the main address comes later, when UpNorth is confident the site is final: docs/09-launch.md.
 
-1. In cPanel, FTP Accounts: make a new account only for this. Set its Directory to the document root of upnorth.co.in.
+1. In cPanel, FTP Accounts: make a new account only for this. Set its Directory to the Document Root of **newsite.upnorth.co.in**, as shown under Domains. Do not choose `public_html` or the folder of upnorth.co.in: that is the old site, still in use.
 2. On GitHub, in the repository: Settings, Secrets and variables, Actions. Type these yourself. Never paste a password into a chat, not even to Claude.
 
 | Tab | Name | Value |
@@ -42,15 +42,17 @@ This makes every approved change go live by itself. Until it is done, changes ca
 | Secrets | `HOST_PASSWORD` | its password |
 | Variables | `HOST_FOLDER` | `/` |
 
-3. Do this only after the launch in docs/09-launch.md, with the old site already moved out. Then tell Claude: "Run the publish workflow and check the live site."
+3. Tell Claude: "Run the publish workflow and check the test copy."
+
+As a safeguard, publishing stops without changing anything if it finds the old WordPress site in the folder.
 
 If it cannot connect, the hosting may be blocking GitHub, or want another server name. Tell Claude what the failed run says, or ask the hosting company: "Is FTP over TLS open to outside addresses, and what is the exact server name?"
 
 ## Every change after that
 1. Open the folder in Claude Code and say what you want.
 2. Look at it on your computer, wide and phone size.
-3. Say: "Run the checks and publish it." The site is live a few minutes after the push, and only if every check passes.
-4. Something wrong? Say: "Put the live site back to the version before this one."
+3. Say: "Run the checks and publish it." The change is on the test copy a few minutes after the push, and only if every check passes. After the move to upnorth.co.in it goes there instead.
+4. Something wrong? Say: "Put the published site back to the version before this one."
 
 Things you can say:
 - "Change the second phone number everywhere to ..."
@@ -67,7 +69,7 @@ Things you can say:
 - If the website changes hands, change the hosting, FTP, GitHub and Google passwords.
 
 ## Still open at handover
-These do not hold up the launch. Work through them with Claude: say "Take me through docs/07-content-status.md, five at a time." The full list is there. The ones visitors could trip over:
+Settle these before the move to upnorth.co.in. Work through them with Claude: say "Take me through docs/07-content-status.md, five at a time." The full list is there. The ones visitors could trip over:
 - **Terms:** the refund text speaks of credit cards and a hotel, while booking is by bank transfer or cash. No advance or cancellation terms are stated for treks, rides, climbs and jeep journeys.
 - **Privacy:** the text says visits are recorded automatically. This site records nothing.
 - **Figures:** heights of Hanuman Tibba and Jagatsukh Peak; distances on the Manali to Leh page; 27 or 28 years.

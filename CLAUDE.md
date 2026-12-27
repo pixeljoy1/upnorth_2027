@@ -35,7 +35,7 @@ npm install
 npm run dev               http://localhost:4321
 npm run build
 npm run build:live        the version for upnorth.co.in, with its hosting rules
-npm run check:live        asks the published site whether every page and old address answers
+npm run check:live -- https://newsite.upnorth.co.in   asks the published copy whether everything answers (no address: upnorth.co.in)
 npm run check             types
 npm run check:content     what UpNorth still has to confirm, and the design rules
 npm test                  every page, desktop and phone (first time: npx playwright install chromium)
@@ -49,7 +49,8 @@ npm run place             rebuilds the ground and skyline around base camp
 Run build, both tests and `check:content` before you say something is finished, and look at the page yourself at 1360 px and 390 px wide.
 
 ## Publishing
-The live site is https://upnorth.co.in, on UpNorth's cPanel hosting. A push to `main` runs every check and then publishes (`.github/workflows/publish.yml`), once the hosting details are set. See `docs/09-launch.md` and `docs/10-handover.md`.
+The new site is published at https://newsite.upnorth.co.in, a test copy on UpNorth's HostGator (cPanel) hosting. https://upnorth.co.in still runs the old site and must not be touched until the owner says the new one is final. A push to `main` runs every check and then publishes (`.github/workflows/publish.yml`), once the hosting details are set. See `docs/09-launch.md` and `docs/10-handover.md`.
+- Never set `SITE_ADDRESS`, `HOST_FOLDER` or an FTP account to upnorth.co.in's own folder before that decision.
 - The person looking after the site may not be a programmer. Explain in plain words, show the page before publishing, and push to `main` only when they say so.
 - Never ask for a password in chat. Hosting passwords go straight into GitHub's secrets, typed by the owner.
 - Never change name servers, MX or TXT records: UpNorth's email depends on them.
